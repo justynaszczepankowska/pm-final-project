@@ -8,29 +8,29 @@
 
 **Path:** _StreamLine Spotlight (B2C) · RouteLogic Velocity (B2B) · my own initiative_
 
-_One line on why you picked it._
+RouteLogic Velocity (B2B)
 
 ## 2. The strategic crisis
 
 _The big-picture business risk. If the company does nothing for 12 months, what happens to its market position?_
 
-> If we do nothing for 12 months, the company will…
+> If we do nothing for 12 months, the company will… The first accounts up for renewal negotiate hard, cut seats or leave. Each loss becomes a reference case for a competitor. Analysts and buyers start describing RouteLogic as "powerful but heavy," a label that takes years to shake.
 
 ## 3. The moment of misery
 
 _The specific point where the product fails the user, forcing a manual workaround (Google, spreadsheets, group texts, a competitor)._
 
-> The user is currently forced to…
+> The user is currently forced to… run the day from a shared spreadsheet, re-route drivers over WhatsApp and phone, and check ETAs in Google Maps, because changing a route in the tool takes too many screens and clicks. At the end of the shift they re-enter everything into RouteLogic just to keep reports and billing right.
 
 ## 4. Problem hook
 
 _One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
 
-> We must solve [business risk] by addressing [user pain]…
+> Our biggest competitor isn't another vendor; it's a spreadsheet called "FINAL_routes_v7," and it's winning.
 
 ## 5. Value proposition
 
-_Who it's for, the new value, and why it's urgent to launch now._
+For frontline coordinators managing the day as it changes, we will make fixing a disruption a matter of seconds inside RouteLogic, because every workaround they build is moving a renewal toward a leaner rival.
 
 > For **[who]**, we will **[value]** because **[urgent why]**.
 
