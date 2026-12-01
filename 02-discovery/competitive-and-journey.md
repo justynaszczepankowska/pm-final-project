@@ -15,7 +15,7 @@
 - **The evidence, a quote or behavior from the research:** The Executive Summary reports a sharp decline in usage among people responsible for real-time fleet coordination; a largest enterprise account is trialing a leaner competitor and describes RouteLogic as an administrative burden that slows time-sensitive work. No direct interview quote or specific bug report was provided in the supplied summary.
 - **Journey map, a shareable link or the map file you committed:** Not yet created. Build the map after validating the coordinator's actual workflow and points of delay.
 
-- 
+  
 **Persona from the RouteLogic Executive Summary:**
 The time-pressed fleet coordinator
 Role: A frontline coordinator at a regional delivery fleet who relies on RouteLogic to coordinate fleet operations in real time.
