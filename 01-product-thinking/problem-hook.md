@@ -30,7 +30,8 @@ _One urgent sentence fusing the business risk and the user pain, your pitch for 
 
 ## 5. Value proposition
 
-For frontline coordinators managing the day as it changes, we will make fixing a disruption a matter of seconds inside RouteLogic, because every workaround they build is moving a renewal toward a leaner rival.
+For frontline coordinators at enterprise accounts, we will make logistics work faster and easier to manage in Velocity, reducing the need for spreadsheet workarounds, because the current administrative burden is pushing customers toward leaner competitors.
+
 
 > For **[who]**, we will **[value]** because **[urgent why]**.
 
