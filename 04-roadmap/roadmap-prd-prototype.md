@@ -1,4 +1,5 @@
-<img width="1502" height="717" alt="Screenshot 2026-12-09 at 13 59 20" src="https://github.com/user-attachments/assets/f0385c4e-2b36-43c2-b560-8d8b1aedd366" />
+
+
 # Roadmap, PRD & Prototype
 
 > **Module 4 · ★ Deliverable 4.** Repo file `04-roadmap/roadmap-prd-prototype.md` — part of your submission.
@@ -7,8 +8,9 @@
 
 ## High-level product roadmap
 
-_Future direction, key milestones, and phased execution over time._
+_Future direction, key milestones, and phased execution over time._ 
 
+<img width="1502" height="717" alt="Screenshot 2026-12-09 at 13 59 20" src="https://github.com/user-attachments/assets/a08c78d7-d7c9-433b-9197-f54895329832" />
 _____
 
 ## PRD snippets
