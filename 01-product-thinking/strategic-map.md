@@ -15,3 +15,4 @@ The Step 1 baseline is not available here, so I can’t make a factual version-b
 
 The next discovery step is to interview frontline coordinators and examine workflow data to identify the administrative steps behind spreadsheet workarounds, how widespread and frequent the problem is, and what outcome can be measured reliably in a pilot. Keep the initiative focused on removing or simplifying those steps; revisit the value proposition and success measures once that evidence is available.
 
+<img width="847" height="843" alt="Screenshot 2026-12-09 at 14 03 55" src="https://github.com/user-attachments/assets/5e089c50-cfae-4cb6-acbe-0869b741836f" />
