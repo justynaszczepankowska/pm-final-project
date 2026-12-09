@@ -31,3 +31,5 @@ Goal: Keep time-sensitive fleet work moving smoothly, using the platform's core 
 Friction / moment of misery: RouteLogic's accumulated complexity and specialized feature layers make routine coordination administratively burdensome and slow. The summary connects this problem to declining frontline usage and an enterprise customer trialing a leaner competitor.
 This persona reflects the Executive Summary. The summary does not provide named interviewees, verbatim coordinator quotes, exact workflow steps, or specific bug reports, so those details should be validated rather than inferred.
 
+<img width="1248" height="722" alt="Screenshot 2026-12-09 at 14 04 57" src="https://github.com/user-attachments/assets/6859cec0-86b8-48eb-9150-0389acc8eb04" />
+
