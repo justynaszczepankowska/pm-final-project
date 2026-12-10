@@ -74,7 +74,11 @@ Holding **B1 (One-Click Compliance UI)** and **B5 (Step Progress)** out of the 2
 
 ## 🚦 Unified Shipping Criteria & Decision Rule (aligned with M3 & M6)
 
-- ✅ **Ship (Proceed to Tier M GA):** Shift Handoff completion reaches **≥65% (+34 pts)** with median duration trending toward **≤4.5 min** at p
+- ✅ **Ship (Proceed to Tier M GA):** Shift Handoff completion reaches **≥65%** (`+34 pts`) with median duration trending toward **≤4.5 min** at p < 0.05 (cluster-adjusted) **AND** Compliance audit completeness stays **≥99.5%** **AND** Manager Financial Reporting CSAT stays **≥4.3 / 5.0** after 28 days.
 
+- 🔁 **Iterate:** Statistically significant lift landing **50%–64%** (`+19 to +33 pts`), **OR** high Dispatch Board CTA clicks (`>70%`) paired with `>35%` Screen 2 (Exception Triage) drop-off — refine Audit Guard copy, quick-note chips, or stale-sync (`>15 min`) latency before GA.
 
+- ❌ **Kill / Pivot:** Completion stays **<50%** after Day 28 (exact match to M3 kill gate), **OR** either guardrail breaches its floor (`<99.5%` audit completeness or `<4.3` Manager CSAT) — halt rollout and pivot to fixing upstream driver capture reliability (`B11` / `B6`) first.
+
+> 🚫 **No peeking rule:** Primary readout is locked to **Day 28** (end of Week 4). Only automated guardrail circuit-breakers (audit completeness `<99.5%` or critical sync outage) are monitored continuously.
 _____
