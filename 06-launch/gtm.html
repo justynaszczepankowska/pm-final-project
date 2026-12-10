@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTM Launch Plan &amp; Success Dashboard | RouteLogic Velocity</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23C8F169'/%3E%3Cpath d='M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z' fill='%230E3B2C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --chalk: #FAF9F6;
+    --paper: #FFFFFF;
+    --limestone: #F0EFEA;
+    --limestone-soft: #F6F5F0;
+    --limestone-deep: #E5E3DC;
+    --spruce: #0E3B2C;
+    --spruce-mid: #164C3A;
+    --spruce-line: #235D49;
+    --spruce-border-hover: #3D8068;
+    --spruce-muted: #B6D6C9;
+    --spruce-ink: #E2EFE9;
+    --spruce-copy: #DCECE5;
+    --spruce-note: #C4DDD2;
+    --spruce-soft: #E3F1EA;
+    --hivis: #C8F169;
+    --hivis-hover: #D5F684;
+    --ink: #1B231F;
+    --ink-2: #44504A;
+    --muted: #58665F;
+    --rule: #DAD7CE;
+    --rule-strong: #C2BEB3;
+
+    --vermilion: #C8281D;
+    --vermilion-soft: #FDF2F1;
+    --vermilion-rule: #F2C4BF;
+    --ochre: #8F4400;
+    --ochre-soft: #FEF6EA;
+    --ochre-rule: #F0CFA3;
+    --clear: #126E47;
+    --clear-soft: #EDF8F2;
+    --clear-rule: #B6E1CC;
+    --plum: #5C2899;
+    --plum-soft: #F5F0FC;
+    --plum-rule: #D6C2F0;
+
+    --r-sm: 4px;
+    --r-md: 6px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--chalk);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--hivis); color: var(--spruce); }
+  button, input { font-family: inherit; }
+  .tabnum { font-variant-numeric: tabular-nums; }
+  .disp { font-family: 'Bricolage Grotesque', sans-serif; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  a { color: var(--spruce); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--clear); }
+
+  :focus-visible { outline: 2.5px solid var(--spruce); outline-offset: 2px; }
+  .spruce-zone :focus-visible { outline-color: var(--hivis); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+
+  /* ==================== TOP APPLICATION BAR ==================== */
+  .topbar {
+    background: var(--spruce);
+    color: var(--paper);
+    min-height: 56px;
+    padding-inline: 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    border-bottom: 1px solid var(--spruce-line);
+    position: sticky; top: 0; z-index: 40;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700; font-size: 15.5px; letter-spacing: -.02em; color: var(--paper);
+    white-space: nowrap; text-decoration: none; flex-shrink: 0;
+  }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: var(--r-sm);
+    background: var(--hivis); color: var(--spruce);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .brand-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px; font-weight: 500; color: var(--spruce-muted);
+    padding-inline-start: 10px; border-inline-start: 1px solid var(--spruce-line);
+  }
+
+  .artifact-nav {
+    display: flex; align-items: center; gap: 2px;
+    font-size: 13px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+  }
+  .artifact-nav::-webkit-scrollbar { display: none; }
+  .anav-link {
+    display: inline-flex; align-items: center;
+    color: var(--spruce-muted);
+    text-decoration: none;
+    padding: 7px 10px;
+    min-height: 38px;
+    border-radius: var(--r-sm);
+    font-weight: 500;
+    transition: background .15s, color .15s;
+    white-space: nowrap;
+  }
+  .anav-link:hover { color: var(--paper); background: rgba(255,255,255,.07); }
+  .anav-link.current {
+    color: var(--paper); font-weight: 600;
+    background: var(--spruce-mid);
+    box-shadow: inset 0 -2px 0 var(--hivis);
+  }
+
+  .top-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .btn-print {
+    background: transparent;
+    color: var(--spruce-ink);
+    border: 1px solid var(--spruce-line);
+    border-radius: var(--r-sm);
+    padding: 8px 14px; min-height: 38px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .btn-print:hover { background: var(--spruce-mid); border-color: var(--spruce-border-hover); color: var(--paper); }
+
+  .btn-hivis {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--hivis); color: var(--spruce);
+    border: none; border-radius: var(--r-sm);
+    padding: 8px 15px; min-height: 40px;
+    font-size: 13.5px; font-weight: 700;
+    text-decoration: none; cursor: pointer;
+    transition: background .15s; white-space: nowrap;
+  }
+  .btn-hivis:hover { background: var(--hivis-hover); color: var(--spruce); }
+
+  /* ==================== FULL-BLEED SPRUCE MASTHEAD ==================== */
+  .masthead {
+    background: var(--spruce);
+    color: var(--paper);
+    border-bottom: 3px solid var(--hivis);
+  }
+  .masthead-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 44px 32px 38px;
+  }
+  .doc-meta-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+    font-size: 13.5px; color: var(--spruce-muted);
+    margin-bottom: 16px;
+  }
+  .doc-id-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--spruce-mid);
+    border: 1px solid var(--spruce-line);
+    color: var(--hivis);
+    padding: 3px 10px; border-radius: var(--r-sm);
+    font-weight: 700; font-size: 13px;
+  }
+  .masthead h1 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(32px, 4.4vw, 48px);
+    font-weight: 800; line-height: 1.08; letter-spacing: -.03em;
+    margin: 0 0 14px; max-width: 24ch;
+  }
+  .masthead-lead {
+    font-size: 17px; line-height: 1.55; color: var(--spruce-copy);
+    max-width: 68ch; margin: 0 0 28px;
+  }
+  .masthead-cta-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    margin-bottom: 34px;
+  }
+  .btn-hivis-lg {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--hivis); color: var(--spruce);
+    border: none; border-radius: var(--r-sm);
+    padding: 11px 20px; min-height: 44px;
+    font-size: 14.5px; font-weight: 700;
+    text-decoration: none; cursor: pointer;
+    transition: background .15s;
+  }
+  .btn-hivis-lg:hover { background: var(--hivis-hover); color: var(--spruce); }
+
+  .btn-ghost-light {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--paper);
+    border: 1px solid var(--spruce-line); border-radius: var(--r-sm);
+    padding: 10px 18px; min-height: 44px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .btn-ghost-light:hover { background: var(--spruce-mid); border-color: var(--spruce-border-hover); color: var(--paper); }
+
+  .outcome-ledger {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--spruce-line);
+    padding-top: 22px; gap: 24px;
+  }
+  .ol-item {
+    border-inline-start: 2px solid var(--spruce-line);
+    padding-inline-start: 16px;
+  }
+  .ol-item.primary { border-inline-start-color: var(--hivis); }
+  .ol-label { font-size: 13px; color: var(--spruce-muted); font-weight: 500; margin-bottom: 4px; }
+  .ol-val {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 24px; font-weight: 800; letter-spacing: -.02em;
+    color: var(--paper); line-height: 1.15; font-variant-numeric: tabular-nums;
+  }
+  .ol-item.primary .ol-val { color: var(--hivis); }
+  .ol-note { font-size: 12.5px; color: var(--spruce-note); margin-top: 4px; line-height: 1.4; }
+
+  /* ==================== TWO-COLUMN EDITORIAL SHELL ==================== */
+  .shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 40px 32px 88px;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+  }
+
+  .toc { position: sticky; top: 84px; }
+  .toc-heading {
+    font-size: 12.5px; font-weight: 700; color: var(--muted);
+    padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 10px;
+  }
+  .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+  .toc-list a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 11px; min-height: 38px; border-radius: var(--r-sm);
+    text-decoration: none; color: var(--ink-2); font-size: 13.5px; font-weight: 500;
+    transition: background .12s, color .12s;
+  }
+  .toc-list a:hover { background: var(--limestone); color: var(--ink); }
+  .toc-list a.active { background: var(--spruce-soft); color: var(--spruce); font-weight: 700; }
+  .toc-num { font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muted); min-width: 18px; }
+  .toc-list a.active .toc-num { color: var(--spruce); }
+
+  .toc-meta {
+    margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 8px;
+  }
+  .toc-meta strong { color: var(--ink); font-weight: 600; display: block; }
+
+  /* ==================== DOCUMENT CONTENT ==================== */
+  .doc-body { max-width: 840px; min-width: 0; }
+
+  section.gtm-sec {
+    padding-top: 44px; margin-top: 44px;
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 76px;
+  }
+  section.gtm-sec:first-child { padding-top: 0; margin-top: 0; border-top: none; }
+
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+  .sec-idx {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 14px; font-weight: 700; color: var(--clear);
+    font-variant-numeric: tabular-nums; min-width: 24px;
+  }
+  .sec-head h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 26px; font-weight: 800; letter-spacing: -.025em;
+    line-height: 1.2; margin: 0; color: var(--ink);
+  }
+  .sec-sub {
+    margin: -10px 0 22px; margin-inline-start: 36px;
+    color: var(--muted); font-size: 14.5px; max-width: 66ch;
+  }
+
+  p { margin: 0 0 14px; max-width: 72ch; }
+  p:last-child { margin-bottom: 0; }
+
+  /* Editorial Callout / Goal Statement */
+  .goal-block {
+    background: var(--limestone);
+    border-inline-start: 4px solid var(--spruce);
+    padding: 20px 24px; margin-bottom: 24px;
+  }
+  .goal-label { font-size: 13px; font-weight: 700; color: var(--spruce); margin-bottom: 6px; }
+  .goal-text {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 20px; font-weight: 700; line-height: 1.38;
+    color: var(--ink); max-width: 60ch;
+  }
+
+  /* Two-column Audience Split */
+  .split-ledger {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    margin-bottom: 20px;
+  }
+  .sl-col { padding: 20px 0; padding-inline-end: 22px; }
+  .sl-col + .sl-col {
+    padding-inline-start: 22px; padding-inline-end: 0;
+    border-inline-start: 1px solid var(--rule);
+  }
+  .sl-role {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 700; color: var(--spruce);
+    background: var(--spruce-soft); padding: 2px 9px; border-radius: var(--r-sm);
+    margin-bottom: 8px;
+  }
+  .sl-role.sec { color: var(--ochre); background: var(--ochre-soft); }
+  .sl-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px; font-weight: 700; margin: 0 0 8px; color: var(--ink);
+  }
+  .sl-col p { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+
+  .note-strip {
+    background: var(--ochre-soft);
+    border: 1px solid var(--ochre-rule);
+    border-radius: var(--r-sm);
+    padding: 14px 18px;
+    font-size: 14px; color: var(--ink);
+  }
+  .note-strip strong { color: var(--ochre); }
+
+  /* ==================== LAUNCH TIER RULER ==================== */
+  .tier-ruler {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--rule); border-radius: var(--r-sm);
+    overflow: hidden; background: var(--paper); margin-bottom: 20px;
+  }
+  .tier-cell {
+    padding: 18px 16px;
+    border-inline-end: 1px solid var(--rule);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .tier-cell:last-child { border-inline-end: none; }
+  .tier-cell.active {
+    background: var(--spruce); color: var(--paper);
+    position: relative;
+  }
+  .tier-size {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 26px; font-weight: 800; line-height: 1;
+    color: var(--ink);
+  }
+  .tier-cell.active .tier-size { color: var(--hivis); }
+  .tier-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .tier-cell.active .tier-name { color: var(--paper); }
+  .tier-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .tier-cell.active .tier-desc { color: var(--spruce-copy); }
+  .tier-badge {
+    align-self: flex-start; margin-top: auto; padding-top: 6px;
+    font-size: 11.5px; font-weight: 700; color: var(--muted);
+  }
+  .tier-cell.active .tier-badge {
+    margin-top: 6px; padding: 2px 8px; border-radius: var(--r-sm);
+    background: var(--hivis); color: var(--spruce);
+  }
+
+  .tier-rationale {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .rat-box {
+    background: var(--limestone-soft);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+    padding: 16px 18px;
+  }
+  .rat-box h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 15.5px; font-weight: 700; margin: 0 0 6px; color: var(--ink);
+  }
+  .rat-box p { font-size: 14px; color: var(--ink-2); }
+
+  /* ==================== CHANNELS LEDGER ==================== */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .filter-btn {
+    background: var(--limestone); color: var(--ink-2);
+    border: 1px solid var(--rule); border-radius: var(--r-sm);
+    padding: 7px 14px; min-height: 36px;
+    font-size: 13.5px; font-weight: 600; cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
+  }
+  .filter-btn:hover { background: var(--limestone-deep); color: var(--ink); }
+  .filter-btn.active { background: var(--spruce); color: var(--paper); border-color: var(--spruce); }
+
+  .channel-list { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+  .channel-row {
+    display: grid; grid-template-columns: 110px minmax(0, 1fr);
+    gap: 20px; padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .channel-row.hidden { display: none; }
+  .ch-tag {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 4px 10px; border-radius: var(--r-sm);
+    font-size: 12.5px; font-weight: 700;
+  }
+  .ch-tag.owned { background: var(--spruce-soft); color: var(--spruce); border: 1px solid var(--clear-rule); }
+  .ch-tag.earned { background: var(--ochre-soft); color: var(--ochre); border: 1px solid var(--ochre-rule); }
+  .ch-num { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .ch-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 17.5px; font-weight: 700; margin: 0 0 6px; color: var(--ink);
+  }
+  .ch-body { font-size: 14.5px; color: var(--ink-2); margin-bottom: 8px; }
+  .ch-meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 14px; }
+  .ch-meta strong { color: var(--ink); font-weight: 600; }
+
+  .paid-zero {
+    margin-top: 16px; padding: 13px 16px;
+    background: var(--limestone); border-radius: var(--r-sm);
+    font-size: 13.5px; color: var(--ink-2);
+  }
+  .paid-zero strong { color: var(--spruce); }
+
+  /* ==================== ENABLEMENT CHECKLIST ==================== */
+  .check-header {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    padding: 12px 16px; background: var(--limestone); border-radius: var(--r-sm);
+    margin-bottom: 14px; font-size: 13.5px;
+  }
+  .check-meter { display: flex; align-items: center; gap: 12px; }
+  .meter-track {
+    width: 140px; height: 8px; background: var(--limestone-deep);
+    border-radius: 4px; overflow: hidden;
+  }
+  .meter-fill { height: 100%; width: 0%; background: var(--clear); transition: width .2s; }
+  .check-list { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+  .check-item {
+    display: grid; grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 14px; padding: 15px 4px; border-bottom: 1px solid var(--rule);
+    align-items: start; cursor: pointer;
+  }
+  .check-item:hover { background: var(--limestone-soft); }
+  .check-item input[type="checkbox"] {
+    width: 18px; height: 18px; margin-top: 2px;
+    accent-color: var(--spruce); cursor: pointer;
+  }
+  .ci-title { font-weight: 700; color: var(--ink); font-size: 14.5px; display: block; }
+  .ci-desc { font-size: 13.5px; color: var(--ink-2); display: block; margin-top: 2px; }
+  .check-item.done .ci-title { text-decoration: line-through; color: var(--muted); }
+  .ci-due {
+    font-size: 12.5px; font-weight: 600; color: var(--muted);
+    background: var(--limestone); padding: 3px 9px; border-radius: var(--r-sm);
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+
+  /* ==================== OWNERSHIP & TIMELINE ==================== */
+  .table-wrap { width: 100%; overflow-x: auto; margin-bottom: 22px; }
+  table.data-table {
+    width: 100%; border-collapse: collapse; font-size: 14px;
+    background: var(--paper); border: 1px solid var(--rule);
+  }
+  table.data-table th {
+    text-align: left; font-size: 12.5px; font-weight: 700; color: var(--muted);
+    background: var(--limestone); padding: 11px 14px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  table.data-table td {
+    padding: 12px 14px; border-bottom: 1px solid var(--rule);
+    vertical-align: top; color: var(--ink-2);
+  }
+  table.data-table tr:last-child td { border-bottom: none; }
+  table.data-table td:first-child { color: var(--ink); font-weight: 600; }
+
+  .timeline-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--rule); border-radius: var(--r-sm);
+    background: var(--paper); overflow: hidden; margin-top: 22px;
+  }
+  .tl-phase { padding: 20px 18px; border-inline-end: 1px solid var(--rule); }
+  .tl-phase:last-child { border-inline-end: none; }
+  .tl-bar { height: 4px; border-radius: 2px; margin-bottom: 12px; background: var(--spruce); }
+  .tl-phase.p2 .tl-bar { background: var(--clear); }
+  .tl-phase.p3 .tl-bar { background: var(--ochre); }
+  .tl-wk { font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tl-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 17px; font-weight: 700; margin: 4px 0 10px; color: var(--ink);
+  }
+  .tl-phase ul { margin: 0; padding-inline-start: 18px; font-size: 13.5px; color: var(--ink-2); }
+  .tl-phase li { margin-bottom: 6px; }
+  .tl-phase li:last-child { margin-bottom: 0; }
+
+  /* ==================== INTERACTIVE POST-LAUNCH DASHBOARD ==================== */
+  .dash-shell {
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-md);
+    background: var(--paper);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .dash-head {
+    background: var(--spruce);
+    color: var(--paper);
+    padding: 18px 22px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .dash-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 17px; font-weight: 700; margin: 0;
+  }
+  .dash-sub { font-size: 12.5px; color: var(--spruce-muted); margin-top: 2px; }
+  .scen-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .scen-btn {
+    background: var(--spruce-mid); color: var(--spruce-ink);
+    border: 1px solid var(--spruce-line); border-radius: var(--r-sm);
+    padding: 7px 12px; min-height: 36px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: background .12s, color .12s;
+  }
+  .scen-btn:hover { border-color: var(--spruce-border-hover); color: var(--paper); }
+  .scen-btn.active { background: var(--hivis); color: var(--spruce); border-color: var(--hivis); font-weight: 700; }
+
+  .verdict-banner {
+    padding: 15px 22px;
+    border-bottom: 1px solid var(--rule);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--limestone-soft);
+  }
+  .verdict-banner.win { background: var(--clear-soft); border-bottom-color: var(--clear-rule); }
+  .verdict-banner.warn { background: var(--ochre-soft); border-bottom-color: var(--ochre-rule); }
+  .verdict-banner.breach { background: var(--vermilion-soft); border-bottom-color: var(--vermilion-rule); }
+  .v-pill {
+    display: inline-flex; align-items: center;
+    padding: 3px 10px; border-radius: var(--r-sm);
+    font-size: 12.5px; font-weight: 700;
+    background: var(--limestone-deep); color: var(--ink);
+  }
+  .verdict-banner.win .v-pill { background: var(--clear); color: var(--paper); }
+  .verdict-banner.warn .v-pill { background: var(--ochre); color: var(--paper); }
+  .verdict-banner.breach .v-pill { background: var(--vermilion); color: var(--paper); }
+  .v-text { font-size: 14px; color: var(--ink); flex: 1; min-width: 240px; }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpi-cell {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--rule);
+    border-inline-end: 1px solid var(--rule);
+  }
+  .kpi-cell:nth-child(2n) { border-inline-end: none; }
+  .kpi-cell:nth-last-child(-n+2) { border-bottom: none; }
+  .kpi-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .kpi-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .kpi-role { font-size: 12px; color: var(--muted); }
+  .kpi-nums { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .kpi-val {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 28px; font-weight: 800; line-height: 1.1; color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-delta { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kpi-delta.good { color: var(--clear); }
+  .kpi-delta.warn { color: var(--ochre); }
+  .kpi-delta.bad { color: var(--vermilion); }
+  .kpi-delta.neutral { color: var(--muted); }
+
+  .bar-wrap { position: relative; height: 8px; background: var(--limestone); border-radius: 4px; margin-bottom: 8px; }
+  .bar-fill { height: 100%; border-radius: 4px; background: var(--spruce); transition: width .25s; }
+  .bar-fill.good { background: var(--clear); }
+  .bar-fill.warn { background: var(--ochre); }
+  .bar-fill.bad { background: var(--vermilion); }
+  .bar-target {
+    position: absolute; top: -3px; bottom: -3px; width: 2px;
+    background: var(--ink); border-radius: 1px;
+  }
+  .kpi-foot {
+    display: flex; justify-content: space-between; font-size: 12px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .funnel-diag {
+    padding: 16px 22px; background: var(--limestone-soft);
+    border-top: 1px solid var(--rule);
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  }
+  .fd-item { font-size: 13px; color: var(--muted); }
+  .fd-val {
+    display: block; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 19px; font-weight: 800; color: var(--ink); margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .fd-val.bad { color: var(--vermilion); }
+  .fd-val.good { color: var(--clear); }
+
+  /* Decision Rules Strip */
+  .decision-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    margin-top: 18px;
+  }
+  .dec-box {
+    border: 1px solid var(--rule);
+    padding: 16px; background: var(--paper);
+    border-top: 3px solid var(--clear);
+  }
+  .dec-box.iter { border-top-color: var(--ochre); }
+  .dec-box.inv { border-top-color: var(--vermilion); }
+  .dec-box h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 16px; font-weight: 700; margin: 0 0 6px; color: var(--ink);
+  }
+  .dec-box p { font-size: 13.5px; color: var(--ink-2); }
+
+  /* ==================== FOOTER ==================== */
+  .doc-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--limestone-soft);
+    padding: 28px 32px;
+  }
+  .footer-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    font-size: 13.5px; color: var(--muted);
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 1320px) {
+    .brand-sub { display: none; }
+  }
+  @media (max-width: 980px) {
+    .topbar { padding-inline: 18px; flex-wrap: wrap; padding-block: 10px; }
+    .masthead-inner { padding: 32px 18px 28px; }
+    .outcome-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .shell { grid-template-columns: 1fr; gap: 28px; padding: 28px 18px 64px; }
+    .toc { position: static; border-bottom: 1px solid var(--rule); padding-bottom: 18px; }
+    .toc-list { flex-direction: row; flex-wrap: wrap; }
+    .toc-meta { display: none; }
+    .tier-ruler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tier-cell { border-bottom: 1px solid var(--rule); }
+    .timeline-grid, .decision-grid { grid-template-columns: 1fr; }
+    .tl-phase { border-inline-end: none; border-bottom: 1px solid var(--rule); }
+    .tl-phase:last-child { border-bottom: none; }
+  }
+  @media (max-width: 640px) {
+    .brand-sub { display: none; }
+    .top-actions .btn-print { display: none; }
+    .outcome-ledger, .split-ledger, .tier-rationale, .kpi-grid, .funnel-diag { grid-template-columns: 1fr; }
+    .sl-col { padding-inline-end: 0; }
+    .sl-col + .sl-col { padding-inline-start: 0; border-inline-start: none; border-top: 1px solid var(--rule); }
+    .channel-row { grid-template-columns: 1fr; gap: 8px; }
+    .kpi-cell { border-inline-end: none; }
+    .kpi-cell:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule); }
+    .kpi-cell:last-child { border-bottom: none; }
+    .sec-sub { margin-inline-start: 0; }
+    .tier-ruler { grid-template-columns: 1fr; }
+    .tier-cell { border-inline-end: none; }
+  }
+
+  @media print {
+    .topbar, .toc, .masthead-cta-row, .filter-bar, .scen-tabs, .doc-footer { display: none !important; }
+    body { background: #FFFFFF; font-size: 13px; }
+    .shell { display: block; padding: 20px 0; }
+    .doc-body { max-width: 100%; }
+    .masthead { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar spruce-zone">
+  <a class="brand" href="../04-roadmap/roadmap.html">
+    <span class="brand-mark" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 28 28" fill="none">
+        <path d="M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z" fill="#0E3B2C"/>
+      </svg>
+    </span>
+    <span>RouteLogic Velocity</span>
+    <span class="brand-sub">Module 6 · GTM Launch</span>
+  </a>
+
+  <nav class="artifact-nav" aria-label="RouteLogic Velocity suite">
+    <a class="anav-link" href="../04-roadmap/roadmap.html">Roadmap</a>
+    <a class="anav-link" href="../04-roadmap/b1-prd.html">B1 Compliance</a>
+    <a class="anav-link" href="../04-roadmap/prd.html">B3 Handoff</a>
+    <a class="anav-link" href="../04-roadmap/b5-prd.html">B5 Step Bar</a>
+    <a class="anav-link" href="../04-roadmap/t1-prd.html">T1 Message Log</a>
+    <a class="anav-link current" href="gtm.html" aria-current="page">GTM Launch</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="btn-print" type="button" onclick="window.print()">Print / PDF</button>
+    <a class="btn-hivis" href="../04-roadmap/prototype.html">Open B3 Prototype</a>
+  </div>
+</header>
+
+<section class="masthead spruce-zone">
+  <div class="masthead-inner">
+    <div class="doc-meta-row">
+      <span class="doc-id-pill">Deliverable 6 · B3 Shift Handoff Wizard</span>
+      <span>Primary goal: Engagement</span>
+      <span>Launch tier: M (Targeted)</span>
+      <span>Paid media: $0</span>
+    </div>
+    <h1>GTM Launch Plan &amp; Success Dashboard</h1>
+    <p class="masthead-lead">
+      Targeted enterprise rollout converting daily Fleet Coordinators (91% Dispatch Board DAU, 69% post-assignment abandonment) from WhatsApp groups and 20-minute reconciliation calls into signed, auditable Shift Handoffs inside RouteLogic Velocity.
+    </p>
+    <div class="masthead-cta-row">
+      <a class="btn-hivis-lg" href="#sec-dashboard">Explore Success Dashboard</a>
+      <a class="btn-ghost-light" href="../04-roadmap/prototype.html">Launch B3 Prototype</a>
+      <a class="btn-ghost-light" href="../04-roadmap/prd.html">Read B3 PRD</a>
+    </div>
+
+    <div class="outcome-ledger">
+      <div class="ol-item primary">
+        <div class="ol-label">Primary engagement target</div>
+        <div class="ol-val">31% &rarr; &ge;65%</div>
+        <div class="ol-note">Shift Handoff completion within 30 days post-GA (+34 pts)</div>
+      </div>
+      <div class="ol-item">
+        <div class="ol-label">Handoff speed target</div>
+        <div class="ol-val">11.3m &rarr; &le;4.5m</div>
+        <div class="ol-note">Median end-of-shift time (matches workflow benchmark)</div>
+      </div>
+      <div class="ol-item">
+        <div class="ol-label">Audit guardrail floor</div>
+        <div class="ol-val">&ge;99.5%</div>
+        <div class="ol-note">Compliance completeness (max &minus;0.5 pt tolerance)</div>
+      </div>
+      <div class="ol-item">
+        <div class="ol-label">Buyer guardrail floor</div>
+        <div class="ol-val">&ge;4.3 / 5.0</div>
+        <div class="ol-note">Manager Financial Reporting CSAT (baseline 4.5)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-heading">Launch plan sections</div>
+    <ul class="toc-list">
+      <li><a href="#sec-goal" class="active"><span class="toc-num">01</span>Goal &amp; audience</a></li>
+      <li><a href="#sec-tier"><span class="toc-num">02</span>Launch tier (M)</a></li>
+      <li><a href="#sec-channels"><span class="toc-num">03</span>Top 3 channels</a></li>
+      <li><a href="#sec-enablement"><span class="toc-num">04</span>Enablement &amp; assets</a></li>
+      <li><a href="#sec-execution"><span class="toc-num">05</span>Owners &amp; timeline</a></li>
+      <li><a href="#sec-dashboard"><span class="toc-num">06</span>Success dashboard</a></li>
+    </ul>
+
+    <div class="toc-meta">
+      <div><strong>Feature under launch</strong>B3 Shift Handoff Wizard</div>
+      <div><strong>Experiment gate (M5)</strong>4-vs-4 depot split (8 depots) &middot; 28d &middot; +19 pt floor (&ge;50%)</div>
+      <div><strong>Lagging crisis target</strong>Coordinator NPS &minus;12 &rarr; &ge;+10</div>
+    </div>
+  </aside>
+
+  <main class="doc-body">
+
+    <!-- 01 GOAL & AUDIENCE -->
+    <section id="sec-goal" class="gtm-sec">
+      <div class="sec-head">
+        <span class="sec-idx">01</span>
+        <h2>Goal &amp; Target Audience</h2>
+      </div>
+      <p class="sec-sub">The goal determines the audience. Because B3 lives inside an already-adopted dispatch workspace, the launch focuses on converting active daily behavior—not chasing brand awareness.</p>
+
+      <div class="goal-block">
+        <div class="goal-label">Primary GTM goal: Engagement</div>
+        <div class="goal-text">Move active Fleet Coordinators out of WhatsApp and end-of-shift phone calls by lifting in-product Shift Handoff completion from 31% to &ge;65% within 30 days of GA.</div>
+      </div>
+
+      <div class="split-ledger">
+        <div class="sl-col">
+          <span class="sl-role">Primary audience</span>
+          <h3 class="sl-title">Existing Fleet Coordinators (Shift A &amp; Shift B)</h3>
+          <p>Dispatch leads at regional enterprise fleets running 40+ stops per route. They already open the Live Dispatch Board daily (91% DAU) and assign routes in RouteLogic (71%), then abandon mid-workflow (69% drop-off) to close shifts in WhatsApp and 20-minute handover calls.</p>
+        </div>
+        <div class="sl-col">
+          <span class="sl-role sec">Secondary champions &amp; buyers</span>
+          <h3 class="sl-title">Fleet Operations Managers &amp; CSMs</h3>
+          <p>Renewal-sensitive enterprise buyers (4 of the last 5 lost accounts cited product complexity) and their Customer Success Managers. They sponsor depot rollout and audit signed waybill receipts, provided their 4.5/5.0 Financial Reporting experience stays completely untouched.</p>
+        </div>
+      </div>
+
+      <div class="note-strip">
+        <strong>Why not Awareness?</strong> Awareness fits net-new market entry or brand repositioning. Here, 91% of our target persona already logs into RouteLogic every shift—our audience is internal to our active customer base, and success is measured by in-product workflow completion.
+      </div>
+    </section>
+
+    <!-- 02 LAUNCH TIER -->
+    <section id="sec-tier" class="gtm-sec">
+      <div class="sec-head">
+        <span class="sec-idx">02</span>
+        <h2>Launch Tier Sizing</h2>
+      </div>
+      <p class="sec-sub">Honest t-shirt sizing based on user reach, enterprise renewal revenue at stake, and what silence would risk.</p>
+
+      <div class="tier-ruler" role="list" aria-label="Launch tier comparison">
+        <div class="tier-cell" role="listitem">
+          <div class="tier-size">S</div>
+          <div class="tier-name">Minimal</div>
+          <div class="tier-desc">Release notes only; no proactive customer outreach.</div>
+          <div class="tier-badge">Too quiet</div>
+        </div>
+        <div class="tier-cell active" role="listitem" aria-current="true">
+          <div class="tier-size">M</div>
+          <div class="tier-name">Targeted</div>
+          <div class="tier-desc">In-app launch guidance + CS-led account rollout &amp; peer proof.</div>
+          <div class="tier-badge">Selected tier</div>
+        </div>
+        <div class="tier-cell" role="listitem">
+          <div class="tier-size">L</div>
+          <div class="tier-name">Multi-channel</div>
+          <div class="tier-desc">External webinars, press releases, and paid acquisition.</div>
+          <div class="tier-badge">Over-sized</div>
+        </div>
+        <div class="tier-cell" role="listitem">
+          <div class="tier-size">XL</div>
+          <div class="tier-name">Full GTM</div>
+          <div class="tier-desc">Category launch, flagship events, broad paid media.</div>
+          <div class="tier-badge">Wrong fit</div>
+        </div>
+      </div>
+
+      <div class="tier-rationale">
+        <div class="rat-box">
+          <h3>Why this is a launch, not a silent release (vs. Tier S)</h3>
+          <p>Dispatchers have an entrenched WhatsApp and phone habit (UXR-02, UXR-03). Shipping quietly risks zero habit change and leaves renewal-at-risk enterprise buyers unaware we solved their number-one complexity complaint.</p>
+        </div>
+        <div class="rat-box">
+          <h3>Why we stop at Tier M (vs. Tier L / XL)</h3>
+          <p>B3 upgrades an existing B2B fleet workflow rather than opening a net-new market. Paid social ads or PR events would burn budget outside our existing customer base instead of funding high-touch CS and in-app adoption.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 TOP 3 CHANNELS -->
+    <section id="sec-channels" class="gtm-sec">
+      <div class="sec-head">
+        <span class="sec-idx">03</span>
+        <h2>Top 3 Channels</h2>
+      </div>
+      <p class="sec-sub">Every channel meets Coordinators and Operations Managers where they already work—zero wasted paid reach.</p>
+
+      <div class="filter-bar" role="group" aria-label="Filter channels by type">
+        <button class="filter-btn active" type="button" data-ch-filter="all">All channels (3)</button>
+        <button class="filter-btn" type="button" data-ch-filter="owned">Owned (2)</button>
+        <button class="filter-btn" type="button" data-ch-filter="earned">Earned (1)</button>
+      </div>
+
+      <div class="channel-list">
+        <article class="channel-row" data-ch-type="owned">
+          <div>
+            <span class="ch-tag owned">Owned</span>
+            <span class="ch-num">Channel 01</span>
+          </div>
+          <div>
+            <h3 class="ch-title">In-app Dispatch Board prompt &amp; guided first-handoff banner</h3>
+            <p class="ch-body">Placed directly at the top of the Live Dispatch Board during shift changeover—the exact screen 91% of Fleet Coordinators already have open right before switching to WhatsApp. Launches straight into the 3-step wizard with zero external clicks.</p>
+            <div class="ch-meta">
+              <span><strong>Audience:</strong> Active Shift A &amp; B Coordinators</span>
+              <span><strong>Trigger:</strong> First 3 shifts post-GA</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="channel-row" data-ch-type="owned">
+          <div>
+            <span class="ch-tag owned">Owned</span>
+            <span class="ch-num">Channel 02</span>
+          </div>
+          <div>
+            <h3 class="ch-title">CSM-led account rollout kit &amp; Operations Manager launch email</h3>
+            <p class="ch-body">Equips Customer Success Managers to brief Fleet Operations Managers and Shift Leads at renewal-window accounts 5 days before GA. Leads with pilot proof and explicitly confirms Manager Financial Reporting remains completely unchanged.</p>
+            <div class="ch-meta">
+              <span><strong>Audience:</strong> Fleet Operations Managers &amp; Shift Leads</span>
+              <span><strong>Trigger:</strong> T&minus;5 days &amp; QBR check-ins</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="channel-row" data-ch-type="earned">
+          <div>
+            <span class="ch-tag earned">Earned</span>
+            <span class="ch-num">Channel 03</span>
+          </div>
+          <div>
+            <h3 class="ch-title">Pilot depot peer champions &amp; before/after customer brief</h3>
+            <p class="ch-body">Shift Leads from our 8 Q1 pilot depots (6 regional fleets) share real changeover numbers (11.3 min down to &le;4.5 min, zero end-of-shift phone calls) in Ops peer roundtables and customer QBRs—neutralizing veteran-dispatcher skepticism far better than vendor copy.</p>
+            <div class="ch-meta">
+              <span><strong>Audience:</strong> Veteran Coordinators &amp; regional Ops peers</span>
+              <span><strong>Trigger:</strong> Weeks 5&ndash;8 post-pilot read</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="paid-zero">
+        <strong>Why $0 Paid Media:</strong> Paid social or search ads target net-new buyers, not active B2B fleet dispatchers already logged into RouteLogic every shift. Concentrating on Owned + Earned keeps acquisition spend at zero while maximizing renewal retention.
+      </div>
+    </section>
+
+    <!-- 04 ENABLEMENT & ASSETS -->
+    <section id="sec-enablement" class="gtm-sec">
+      <div class="sec-head">
+        <span class="sec-idx">04</span>
+        <h2>Enablement &amp; Launch Assets</h2>
+      </div>
+      <p class="sec-sub">Concrete assets and internal briefings so Customer Success, Support, and Shift Leads speak the same language before Day 1. Click items to track launch readiness.</p>
+
+      <div class="check-header">
+        <span><strong>Launch asset readiness</strong> (interactive checklist)</span>
+        <div class="check-meter">
+          <div class="meter-track" aria-hidden="true"><div class="meter-fill" id="assetFill"></div></div>
+          <span class="tabnum" id="assetCount">0 / 5 ready</span>
+        </div>
+      </div>
+
+      <div class="check-list" id="assetList">
+        <label class="check-item">
+          <input type="checkbox">
+          <span>
+            <span class="ci-title">90-second interactive walkthrough video</span>
+            <span class="ci-desc">Recorded directly from the live B3 clickable prototype showing all 3 steps plus 0-exception 1-click sign-off. Owner: Product Designer + CS Lead.</span>
+          </span>
+          <span class="ci-due">T&minus;7 days</span>
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox">
+          <span>
+            <span class="ci-title">1-page Shift Lead desk card ("Zero-WhatsApp Handoff")</span>
+            <span class="ci-desc">Printable depot-desk quick reference: review exceptions, add 1-line note, sign &amp; lock immutable waybill receipt. Owner: Product Designer.</span>
+          </span>
+          <span class="ci-due">T&minus;7 days</span>
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox">
+          <span>
+            <span class="ci-title">Operations Manager renewal &amp; QBR proof one-pager</span>
+            <span class="ci-desc">Pilot completion lift, compliance audit seal integrity, and explicit guarantee that Manager Financial Reporting stays untouched. Owner: CS Lead.</span>
+          </span>
+          <span class="ci-due">T&minus;5 days</span>
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox">
+          <span>
+            <span class="ci-title">CS &amp; Support edge-case FAQ + live team briefing</span>
+            <span class="ci-desc">Covers Audit Guard rules (no verbal bypass on unverified holds), stale-sync (&gt;15 min) warning banners, off-shift overrides, and append-only addenda. Owner: Support Lead + PM.</span>
+          </span>
+          <span class="ci-due">T&minus;5 days</span>
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox">
+          <span>
+            <span class="ci-title">In-app Dispatch Board banner &amp; concise release note</span>
+            <span class="ci-desc">Contextual changeover cue inside Live Dispatch Board linking directly to the guided first handoff. Owner: Product Designer + Engineering Lead.</span>
+          </span>
+          <span class="ci-due">Launch Day</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 05 OWNERSHIP, BUDGET & TIMELINE -->
+    <section id="sec-execution" class="gtm-sec">
+      <div class="sec-head">
+        <span class="sec-idx">05</span>
+        <h2>Ownership, Budget &amp; Phased Timeline</h2>
+      </div>
+      <p class="sec-sub">Every launch activity has a single named owner (never an anonymous department), with resource gaps surfaced up front.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Named owner</th>
+              <th>Accountable deliverables</th>
+              <th>Budget / resource note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Product Manager (Justyna)</td>
+              <td>GTM launch plan, pilot-to-GA decision gates, weekly post-launch KPI dashboard &amp; Day 30 review.</td>
+              <td>Existing squad capacity ($0 extra)</td>
+            </tr>
+            <tr>
+              <td>CS Lead</td>
+              <td>Enterprise account rollout schedule, Ops Manager launch emails, QBR briefs &amp; pilot champion recruitment.</td>
+              <td>Optional ~$1.5k for pilot peer roundtable</td>
+            </tr>
+            <tr>
+              <td>Product Designer</td>
+              <td>In-app Dispatch Board banner, 1-page Shift Lead desk card &amp; 90-second prototype walkthrough recording.</td>
+              <td>Existing capacity; replaces external studio</td>
+            </tr>
+            <tr>
+              <td>Engineering Lead</td>
+              <td>Feature-flag rollout, funnel &amp; Screen 2 drop-off telemetry, stale-sync (&gt;15 min) alerting &amp; rollback readiness.</td>
+              <td>Existing pilot engineering allocation</td>
+            </tr>
+            <tr>
+              <td>Support Lead</td>
+              <td>Audit Guard, stale-sync &amp; append-only addendum FAQ readiness; launch-week escalation triage.</td>
+              <td>Briefed 1 week pre-GA ($0 extra)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-strip">
+        <strong>Resource gap surfaced upfront:</strong> The pilot squad has no dedicated Customer Marketing or Video Producer. Instead of slipping the schedule for agency production, the Product Designer and CS Lead record the 90-second walkthrough directly from the live B3 prototype. Total paid media budget: <strong>$0</strong>.
+      </div>
+
+      <div class="timeline-grid">
+        <div class="tl-phase p1">
+          <div class="tl-bar"></div>
+          <div class="tl-wk">Phase 1 &middot; Weeks 1&ndash;4</div>
+          <h3 class="tl-title">Pilot / Beta Validation</h3>
+          <ul>
+            <li>8 pilot depots across 6 fleets (&ge;328 shifts) on 4-vs-4 cluster split.</li>
+            <li>Validate &ge;65% GA target (+19 pt / &ge;50% floor, p &lt; 0.05) and &ge;99.5% audit floor.</li>
+            <li>Capture champion quotes &amp; real edge-case FAQs.</li>
+          </ul>
+        </div>
+        <div class="tl-phase p2">
+          <div class="tl-bar"></div>
+          <div class="tl-wk">Phase 2 &middot; Weeks 5&ndash;6</div>
+          <h3 class="tl-title">Tier M Launch Moment</h3>
+          <ul>
+            <li>Brief CS &amp; Support (T&minus;5d); send Ops Manager launch kit.</li>
+            <li>Feature-flag GA rollout across enterprise accounts.</li>
+            <li>Activate in-app Dispatch Board prompt &amp; release note.</li>
+          </ul>
+        </div>
+        <div class="tl-phase p3">
+          <div class="tl-bar"></div>
+          <div class="tl-wk">Phase 3 &middot; Weeks 7&ndash;10</div>
+          <h3 class="tl-title">Post-Launch &amp; Decision</h3>
+          <ul>
+            <li>Weekly cohort reviews (completion, speed, guardrails).</li>
+            <li>Segment by veteran vs. new Coordinators &amp; high-exception depots.</li>
+            <li>Formal Day 30 Double Down / Iterate gate.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 INTERACTIVE SUCCESS DASHBOARD -->
+    <section id="sec-dashboard" class="gtm-sec">
+      <div class="sec-head">
+        <span class="sec-idx">06</span>
+        <h2>Post-Launch Success Dashboard</h2>
+      </div>
+      <p class="sec-sub">Metrics matched directly to our Engagement goal, paired with hard guardrails and an early-warning diagnostic. Toggle scenarios below to see how the pre-committed decision rules respond.</p>
+
+      <div class="dash-shell">
+        <div class="dash-head spruce-zone">
+          <div>
+            <h3 class="dash-title">RouteLogic Velocity &middot; B3 GA Telemetry</h3>
+            <div class="dash-sub" id="dashWindow">Viewing Day 30 post-GA simulated readout &middot; 14 enterprise accounts</div>
+          </div>
+          <div class="scen-tabs" role="tablist" aria-label="Simulate post-launch telemetry">
+            <button class="scen-btn" type="button" role="tab" aria-selected="false" data-scen="baseline">Day 0 Baseline</button>
+            <button class="scen-btn active" type="button" role="tab" aria-selected="true" data-scen="win">Day 30 Target Win</button>
+            <button class="scen-btn" type="button" role="tab" aria-selected="false" data-scen="badsignal">Bad Signal (Screen 2)</button>
+            <button class="scen-btn" type="button" role="tab" aria-selected="false" data-scen="breach">Guardrail Breach</button>
+          </div>
+        </div>
+
+        <div class="verdict-banner win" id="verdictBanner" role="status" aria-live="polite">
+          <span class="v-pill" id="verdictPill">Decision: Double down</span>
+          <span class="v-text" id="verdictText">All engagement targets met and both guardrails intact. Greenlight Next-lane items (B6 Driver Alerts, B9 Audit Trail Export, and B11 pending T1).</span>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="funnel-diag" id="funnelDiag"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>KPI</th>
+              <th>Type</th>
+              <th>Baseline</th>
+              <th>Target / Floor</th>
+              <th>Window</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Shift Handoff completion rate</td>
+              <td>Primary (Engagement)</td>
+              <td class="tabnum">31%</td>
+              <td class="tabnum">&ge;65% (+34 pts)</td>
+              <td>Weekly, 30d post-GA</td>
+            </tr>
+            <tr>
+              <td>Median Shift Handoff duration</td>
+              <td>Primary (Speed)</td>
+              <td class="tabnum">11.3 min</td>
+              <td class="tabnum">&le;4.5 min</td>
+              <td>Weekly, 30d post-GA</td>
+            </tr>
+            <tr>
+              <td>Dual-shift account adoption</td>
+              <td>Adoption breadth</td>
+              <td class="tabnum">0% (new)</td>
+              <td class="tabnum">&ge;80% of accounts</td>
+              <td>30d post-GA</td>
+            </tr>
+            <tr>
+              <td>Compliance audit completeness</td>
+              <td>Guardrail (Integrity)</td>
+              <td class="tabnum">~100%</td>
+              <td class="tabnum">&ge;99.5% (&minus;0.5 pt max)</td>
+              <td>Continuous / weekly</td>
+            </tr>
+            <tr>
+              <td>Manager Financial Reporting CSAT</td>
+              <td>Guardrail (Buyer)</td>
+              <td class="tabnum">4.5 / 5.0</td>
+              <td class="tabnum">&ge;4.3 / 5.0 (&minus;0.2 max)</td>
+              <td>30d &amp; 60d post-GA</td>
+            </tr>
+            <tr>
+              <td>Daily workaround time (WhatsApp / phone)</td>
+              <td>Lagging health</td>
+              <td class="tabnum">31 min/day</td>
+              <td class="tabnum">&le;15 min/day</td>
+              <td>60&ndash;90d post-GA</td>
+            </tr>
+            <tr>
+              <td>Coordinator NPS</td>
+              <td>Lagging North Star</td>
+              <td class="tabnum">&minus;12</td>
+              <td class="tabnum">&ge;+10</td>
+              <td>60&ndash;90d post-GA</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="decision-grid">
+        <div class="dec-box">
+          <h3>Double down</h3>
+          <p><strong>Trigger:</strong> GA sustains &ge;65% completion, &le;4.5 min median handoff, and both guardrails intact at Day 30. <strong>Action:</strong> Move immediately into Next-lane items (B6, B9, and B11 if T1 confirms).</p>
+        </div>
+        <div class="dec-box iter">
+          <h3>Iterate UX / sync</h3>
+          <p><strong>Trigger:</strong> High Dispatch Board CTA clicks (&gt;70%) paired with &gt;35% Screen 2 drop-off, or completion lands 45&ndash;64%. <strong>Action:</strong> Streamline exception triage quick-notes and stale-sync recovery—do not blame comms.</p>
+        </div>
+        <div class="dec-box inv">
+          <h3>Investigate / pause</h3>
+          <p><strong>Trigger:</strong> Audit completeness drops &lt;99.5%, Manager CSAT dips &lt;4.3, or &lt;50% of Shift B leads open signed waybills. <strong>Action:</strong> Hold expansion, audit affected depots, and close the trust or compliance gap first.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="doc-footer">
+  <div class="footer-inner">
+    <span>RouteLogic Velocity &middot; Module 6 GTM Launch Plan &amp; Success Dashboard (B2B Scenario)</span>
+    <div class="footer-links">
+      <a href="../04-roadmap/roadmap.html">Product Roadmap</a>
+      <a href="../04-roadmap/prd.html">B3 PRD</a>
+      <a href="../04-roadmap/prototype.html">B3 Interactive Prototype</a>
+      <a href="gtm-and-dashboard.md">Source Markdown</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // 1. Channel filter
+  const filterBtns = document.querySelectorAll('[data-ch-filter]');
+  const chRows = document.querySelectorAll('.channel-row');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.chFilter;
+      chRows.forEach(row => {
+        row.classList.toggle('hidden', f !== 'all' && row.dataset.chType !== f);
+      });
+    });
+  });
+
+  // 2. Enablement asset checklist
+  const assetInputs = document.querySelectorAll('#assetList input[type="checkbox"]');
+  const assetFill = document.getElementById('assetFill');
+  const assetCount = document.getElementById('assetCount');
+  function updateAssets() {
+    let checked = 0;
+    assetInputs.forEach(inp => {
+      inp.closest('.check-item').classList.toggle('done', inp.checked);
+      if (inp.checked) checked++;
+    });
+    assetFill.style.width = ((checked / assetInputs.length) * 100) + '%';
+    assetCount.textContent = checked + ' / ' + assetInputs.length + ' ready';
+  }
+  assetInputs.forEach(inp => inp.addEventListener('change', updateAssets));
+
+  // 3. Interactive Post-Launch Success Dashboard
+  const SCENARIOS = {
+    baseline: {
+      window: 'Pre-launch baseline · Current legacy Shift Handoff workflow',
+      verdictClass: '',
+      pill: 'Baseline (Pre-GA)',
+      text: '69% of Coordinators abandon after route assignment; handoffs take 11.3 min and overflow to WhatsApp and 20-min phone calls.',
+      kpis: [
+        { name: 'Shift Handoff completion', role: 'Primary · Engagement', val: '31%', delta: 'Baseline', tone: 'neutral', pct: 31, targetPct: 65, footL: 'Target: ≥65%', footR: 'Weekly cohorts' },
+        { name: 'Median handoff duration', role: 'Primary · Speed', val: '11.3 min', delta: '+6.8m vs benchmark', tone: 'warn', pct: 25, targetPct: 75, footL: 'Target: ≤4.5 min', footR: 'Benchmark 4.5m' },
+        { name: 'Dual-shift account adoption', role: 'Adoption breadth', val: '0%', delta: 'Not yet launched', tone: 'neutral', pct: 0, targetPct: 80, footL: 'Target: ≥80% accounts', footR: 'Shift A & B active' },
+        { name: 'Compliance audit completeness', role: 'Guardrail · Integrity', val: '99.9%', delta: 'Healthy floor', tone: 'good', pct: 99, targetPct: 95, footL: 'Floor: ≥99.5%', footR: 'Continuous' },
+        { name: 'Manager Reporting CSAT', role: 'Guardrail · Buyer', val: '4.5 / 5.0', delta: 'Protected baseline', tone: 'good', pct: 90, targetPct: 86, footL: 'Floor: ≥4.3 / 5.0', footR: '30d & 60d survey' },
+        { name: 'Daily workaround time', role: 'Lagging health (60–90d)', val: '31 min', delta: '3.4× historical norm', tone: 'warn', pct: 28, targetPct: 70, footL: 'Target: ≤15 min/day', footR: 'NPS: −12' }
+      ],
+      funnel: [
+        { label: 'Dispatch Board CTA clicks', val: '—', cls: '' },
+        { label: 'Screen 2 (Exception Triage) drop-off', val: '69% legacy cliff', cls: 'bad' },
+        { label: 'Shift B signed-waybill open rate', val: '—', cls: '' }
+      ]
+    },
+    win: {
+      window: 'Day 30 post-GA simulated readout · 14 enterprise accounts (612 shifts)',
+      verdictClass: 'win',
+      pill: 'Decision: Double down',
+      text: 'Completion hit 72% (+41 pts), median handoff dropped to 3.9 min, and both guardrails stayed well above floor. Greenlight Next-lane roadmap (B6, B9, B11).',
+      kpis: [
+        { name: 'Shift Handoff completion', role: 'Primary · Engagement', val: '72%', delta: '+41 pts vs baseline', tone: 'good', pct: 72, targetPct: 65, footL: 'Target: ≥65%', footR: 'p < 0.001' },
+        { name: 'Median handoff duration', role: 'Primary · Speed', val: '3.9 min', delta: '−65% faster', tone: 'good', pct: 84, targetPct: 75, footL: 'Target: ≤4.5 min', footR: 'Beats 4.5m benchmark' },
+        { name: 'Dual-shift account adoption', role: 'Adoption breadth', val: '86%', delta: '12 of 14 accounts', tone: 'good', pct: 86, targetPct: 80, footL: 'Target: ≥80% accounts', footR: 'Both shifts active' },
+        { name: 'Compliance audit completeness', role: 'Guardrail · Integrity', val: '99.8%', delta: '−0.1 pt (within floor)', tone: 'good', pct: 98, targetPct: 95, footL: 'Floor: ≥99.5%', footR: 'Audit Guard intact' },
+        { name: 'Manager Reporting CSAT', role: 'Guardrail · Buyer', val: '4.5 / 5.0', delta: '0.0 change', tone: 'good', pct: 90, targetPct: 86, footL: 'Floor: ≥4.3 / 5.0', footR: 'Zero regressions' },
+        { name: 'Daily workaround time', role: 'Lagging health (Day 30 trend)', val: '14 min', delta: '−55% vs 31m baseline', tone: 'good', pct: 76, targetPct: 70, footL: 'Target: ≤15 min/day', footR: 'Early NPS: +11' }
+      ],
+      funnel: [
+        { label: 'Dispatch Board CTA click rate', val: '84%', cls: 'good' },
+        { label: 'Screen 2 (Exception Triage) drop-off', val: '14% (well under 35%)', cls: 'good' },
+        { label: 'Shift B signed-waybill open rate', val: '81% (high async trust)', cls: 'good' }
+      ]
+    },
+    badsignal: {
+      window: 'Day 14 early-warning readout · Bad signal detected on Screen 2',
+      verdictClass: 'warn',
+      pill: 'Decision: Iterate UX & sync',
+      text: '78% of Coordinators click "Start Shift Handoff", proving strong demand—but 41% abandon on Screen 2 during Audit Guard / stale-sync holds. Fix triage friction and sync latency; do not spend more on comms.',
+      kpis: [
+        { name: 'Shift Handoff completion', role: 'Primary · Engagement', val: '54%', delta: '+23 pts (50–64% Iterate band)', tone: 'warn', pct: 54, targetPct: 65, footL: 'Target: ≥65%', footR: 'Needs iteration' },
+        { name: 'Median handoff duration', role: 'Primary · Speed', val: '6.4 min', delta: 'Stalled on exception notes', tone: 'warn', pct: 58, targetPct: 75, footL: 'Target: ≤4.5 min', footR: '+1.9m over target' },
+        { name: 'Dual-shift account adoption', role: 'Adoption breadth', val: '64%', delta: '9 of 14 accounts', tone: 'warn', pct: 64, targetPct: 80, footL: 'Target: ≥80% accounts', footR: 'High-exception depots lag' },
+        { name: 'Compliance audit completeness', role: 'Guardrail · Integrity', val: '99.7%', delta: 'Floor intact', tone: 'good', pct: 97, targetPct: 95, footL: 'Floor: ≥99.5%', footR: 'No bypasses' },
+        { name: 'Manager Reporting CSAT', role: 'Guardrail · Buyer', val: '4.4 / 5.0', delta: '−0.1 (within floor)', tone: 'good', pct: 88, targetPct: 86, footL: 'Floor: ≥4.3 / 5.0', footR: 'Protected' },
+        { name: 'Daily workaround time', role: 'Lagging health (early)', val: '23 min', delta: 'WhatsApp fallback persists', tone: 'warn', pct: 48, targetPct: 70, footL: 'Target: ≤15 min/day', footR: 'Early NPS: −3' }
+      ],
+      funnel: [
+        { label: 'Dispatch Board CTA click rate', val: '78% (>70% demand)', cls: 'good' },
+        { label: 'Screen 2 (Exception Triage) drop-off', val: '41% (bad signal >35%)', cls: 'bad' },
+        { label: 'Shift B signed-waybill open rate', val: '68%', cls: '' }
+      ]
+    },
+    breach: {
+      window: 'Day 21 alert · Guardrail breach + Shift B async trust gap',
+      verdictClass: 'breach',
+      pill: 'Decision: Investigate & pause rollout',
+      text: 'Compliance audit completeness fell to 98.4% (below 99.5% floor) and only 42% of Shift B leads open signed waybills. Hold GA expansion, inspect depots where holds were cleared during stale sync, and patch Audit Guard enforcement.',
+      kpis: [
+        { name: 'Shift Handoff completion', role: 'Primary · Engagement', val: '67%', delta: 'Headline green, but unsafe', tone: 'warn', pct: 67, targetPct: 65, footL: 'Target: ≥65%', footR: 'Masked by guardrail hit' },
+        { name: 'Median handoff duration', role: 'Primary · Speed', val: '3.2 min', delta: 'Too fast — skips suspected', tone: 'warn', pct: 88, targetPct: 75, footL: 'Target: ≤4.5 min', footR: 'Investigate speed' },
+        { name: 'Dual-shift account adoption', role: 'Adoption breadth', val: '57%', delta: 'Shift B lagging badly', tone: 'bad', pct: 57, targetPct: 80, footL: 'Target: ≥80% accounts', footR: 'Async gap' },
+        { name: 'Compliance audit completeness', role: 'Guardrail · Integrity', val: '98.4%', delta: 'BREACH (−1.5 pts)', tone: 'bad', pct: 62, targetPct: 95, footL: 'Floor: ≥99.5%', footR: 'Trigger: pause GA' },
+        { name: 'Manager Reporting CSAT', role: 'Guardrail · Buyer', val: '4.1 / 5.0', delta: 'BREACH (−0.4 pts)', tone: 'bad', pct: 72, targetPct: 86, footL: 'Floor: ≥4.3 / 5.0', footR: 'Audit gaps flagged' },
+        { name: 'Daily workaround time', role: 'Lagging health (early)', val: '26 min', delta: 'Shift B still calling', tone: 'bad', pct: 38, targetPct: 70, footL: 'Target: ≤15 min/day', footR: 'Early NPS: −8' }
+      ],
+      funnel: [
+        { label: 'Dispatch Board CTA click rate', val: '81%', cls: '' },
+        { label: 'Screen 2 (Exception Triage) drop-off', val: '18%', cls: '' },
+        { label: 'Shift B signed-waybill open rate', val: '42% (bad signal <50%)', cls: 'bad' }
+      ]
+    }
+  };
+
+  const kpiGrid = document.getElementById('kpiGrid');
+  const funnelDiag = document.getElementById('funnelDiag');
+  const dashWindow = document.getElementById('dashWindow');
+  const verdictBanner = document.getElementById('verdictBanner');
+  const verdictPill = document.getElementById('verdictPill');
+  const verdictText = document.getElementById('verdictText');
+  const scenBtns = document.querySelectorAll('[data-scen]');
+
+  function renderScenario(key) {
+    const s = SCENARIOS[key];
+    dashWindow.textContent = s.window;
+    verdictBanner.className = 'verdict-banner' + (s.verdictClass ? ' ' + s.verdictClass : '');
+    verdictPill.textContent = s.pill;
+    verdictText.textContent = s.text;
+
+    kpiGrid.innerHTML = s.kpis.map(k => `
+      <div class="kpi-cell">
+        <div class="kpi-top">
+          <span class="kpi-name">${k.name}</span>
+          <span class="kpi-role">${k.role}</span>
+        </div>
+        <div class="kpi-nums">
+          <span class="kpi-val">${k.val}</span>
+          <span class="kpi-delta ${k.tone}">${k.delta}</span>
+        </div>
+        <div class="bar-wrap" aria-hidden="true">
+          <div class="bar-fill ${k.tone}" style="width:${k.pct}%"></div>
+          <div class="bar-target" style="left:${k.targetPct}%"></div>
+        </div>
+        <div class="kpi-foot">
+          <span>${k.footL}</span>
+          <span>${k.footR}</span>
+        </div>
+      </div>
+    `).join('');
+
+    funnelDiag.innerHTML = s.funnel.map(f => `
+      <div class="fd-item">
+        <span>${f.label}</span>
+        <span class="fd-val ${f.cls}">${f.val}</span>
+      </div>
+    `).join('');
+  }
+
+  scenBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      scenBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      renderScenario(btn.dataset.scen);
+    });
+  });
+  renderScenario('win');
+
+  // 4. Active TOC highlight on scroll
+  const sections = document.querySelectorAll('section.gtm-sec');
+  const tocLinks = document.querySelectorAll('.toc-list a');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach(s => io.observe(s));
+  }
+})();
+</script>
+</body>
+</html>

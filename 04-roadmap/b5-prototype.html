@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RouteLogic Velocity · Step Progress Indicator (B5)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23C8F169'/%3E%3Cpath d='M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z' fill='%230E3B2C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FFFFFF;
+    --chalk: #FAF9F6;
+    --limestone: #F0EFEA;
+    --limestone-deep: #E5E3DC;
+    --spruce: #0E3B2C;
+    --spruce-mid: #164C3A;
+    --spruce-hover: #1D5C47;
+    --spruce-line: #235D49;
+    --spruce-border-hover: #3D8068;
+    --spruce-muted: #B6D6C9;
+    --spruce-ink: #E4F0EA;
+    --spruce-copy: #C8DFD5;
+    --spruce-done: #CBEAD9;
+    --spruce-rule-dim: #7E9F93;
+    --spruce-soft: #E3F1EA;
+    --spruce-dock: #09251C;
+    --spruce-err-ink: #FECACA;
+    --spruce-err-soft: #FEE2E2;
+    --spruce-err-icon: #FCA5A5;
+    --spruce-err-border: #F87171;
+    --spruce-warn-ink: #FDE68A;
+    --spruce-warn-time: #FCD34D;
+    --locked-led: #7CC8FF;
+    --hivis: #C8F169;
+    --hivis-hover: #D5F684;
+    --ink: #1B231F;
+    --ink-2: #44504A;
+    --muted: #58665F;
+    --rule: #DAD7CE;
+    --rule-strong: #C2BEB3;
+    --rule-hover: #9A968B;
+
+    --vermilion: #C8281D;
+    --vermilion-ink: #7C1912;
+    --vermilion-bright: #F05248;
+    --vermilion-soft: #FDF2F1;
+    --vermilion-rule: #F2C4BF;
+    --ochre: #8F4400;
+    --ochre-ink: #6E3600;
+    --ochre-bar: #DE7A00;
+    --ochre-bright: #F59E0B;
+    --ochre-track: #FBBF24;
+    --ochre-soft: #FEF6EA;
+    --ochre-rule: #F0CFA3;
+    --clear: #126E47;
+    --clear-soft: #EDF8F2;
+    --clear-rule: #B6E1CC;
+    --plum: #5C2899;
+    --plum-soft: #F5F0FC;
+    --plum-rule: #D6C2F0;
+
+    --r-sm: 4px;
+    --r-md: 6px;
+    --check-cut: var(--white);
+  }
+
+  .spruce-zone,
+  .drawer-step-btn[aria-current="step"] {
+    --check-cut: var(--spruce);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--chalk);
+    color: var(--ink);
+    font-size: 14.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 58px;
+  }
+
+  ::selection { background: var(--hivis); color: var(--spruce); }
+  input, textarea { caret-color: var(--spruce); }
+  button, input, select, textarea { font-family: inherit; }
+  .tabnum { font-variant-numeric: tabular-nums; }
+  .disp { font-family: 'Bricolage Grotesque', sans-serif; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  :focus-visible { outline: 2.5px solid var(--spruce); outline-offset: 2px; }
+  .spruce-zone :focus-visible { outline-color: var(--hivis); }
+  h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .b5-step, .btn, .meter-fill, .tl-btn, .drawer-step-btn, .stage-panel { transition: none; animation: none; }
+  }
+
+  /* ==================== TOP APPLICATION BAR WITH LIVE B5 STEPPER ==================== */
+  .topbar {
+    background: var(--spruce);
+    color: var(--white);
+    min-height: 60px;
+    padding-inline: 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    border-bottom: 1px solid var(--spruce-line);
+    position: sticky; top: 0; z-index: 40;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700; font-size: 15.5px; letter-spacing: -.02em; color: var(--white);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: var(--r-sm);
+    background: var(--hivis); color: var(--spruce);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 12px; letter-spacing: -.04em;
+  }
+  .brand-depot {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px; font-weight: 500; color: var(--spruce-muted);
+    padding-inline-start: 10px; border-inline-start: 1px solid var(--spruce-line);
+  }
+
+  /* Interactive B5 Step Progress Bar */
+  .b5-stepper {
+    display: flex; align-items: center; gap: 4px;
+    min-width: 0;
+  }
+  .b5-stepper.preview-hidden { display: none; }
+  .b5-sep {
+    color: var(--spruce-line);
+    font-size: 12px;
+    user-select: none;
+    padding-inline: 1px;
+  }
+  .b5-step {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--r-sm);
+    padding: 6px 10px;
+    min-height: 40px;
+    color: var(--spruce-muted);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .14s, border-color .14s, color .14s;
+  }
+  .b5-step:hover {
+    background: rgba(255,255,255,.07);
+    color: var(--white);
+  }
+  .b5-step[aria-current="step"] {
+    background: var(--spruce-mid);
+    border-color: var(--spruce-border-hover);
+    color: var(--white);
+    font-weight: 700;
+    box-shadow: inset 0 -2px 0 var(--hivis);
+  }
+  .b5-step.st-complete { color: var(--spruce-done); }
+  .b5-step.st-attention {
+    color: var(--spruce-err-ink);
+    border-color: rgba(248,113,113,.38);
+    background: rgba(200,40,29,.18);
+  }
+  .b5-step.st-attention[aria-current="step"] {
+    border-color: var(--spruce-err-border);
+    box-shadow: inset 0 -2px 0 var(--spruce-err-border);
+    color: var(--white);
+  }
+  .b5-step.st-skipped {
+    color: var(--spruce-warn-ink);
+    border-color: rgba(251,191,36,.36);
+    background: rgba(245,158,11,.13);
+  }
+  .b5-step.st-skipped[aria-current="step"] {
+    border-color: var(--spruce-warn-time);
+    box-shadow: inset 0 -2px 0 var(--spruce-warn-time);
+    color: var(--white);
+  }
+
+  .step-ico { width: 12px; height: 12px; flex-shrink: 0; display: inline-block; }
+  .b5-step.st-complete .step-ico { color: var(--hivis); }
+  .b5-step[aria-current="step"] .step-ico { color: var(--hivis); }
+  .b5-step.st-attention .step-ico { color: var(--spruce-err-icon); }
+  .b5-step.st-skipped .step-ico { color: var(--spruce-warn-time); }
+
+  .step-badge {
+    display: inline-flex; align-items: center;
+    padding: 1px 6px; border-radius: var(--r-sm);
+    font-size: 11px; font-weight: 700; line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+  .sb-crit { background: rgba(240,82,72,.28); color: var(--spruce-err-soft); border: 1px solid rgba(252,165,165,.45); }
+  .sb-warn { background: rgba(245,158,11,.24); color: var(--spruce-warn-ink); border: 1px solid rgba(251,191,36,.42); }
+  .sb-neu  { background: rgba(255,255,255,.11); color: var(--spruce-ink); border: 1px solid var(--spruce-line); }
+
+  .top-right { display: flex; align-items: center; gap: 10px; white-space: nowrap; flex-shrink: 0; }
+  .countdown-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12.5px; font-weight: 600;
+    padding: 5px 10px; border-radius: var(--r-sm);
+    background: var(--spruce-mid); border: 1px solid var(--spruce-line);
+    color: var(--spruce-ink);
+  }
+  .countdown-pill.amber {
+    background: rgba(245,158,11,.17);
+    border-color: rgba(251,191,36,.48);
+    color: var(--spruce-warn-ink);
+  }
+  .countdown-pill.done {
+    background: rgba(200,241,105,.14);
+    border-color: rgba(200,241,105,.45);
+    color: var(--hivis);
+  }
+  .cd-ico { width: 10px; height: 10px; flex-shrink: 0; }
+  .op-user { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; color: var(--spruce-ink); }
+  .op-avatar {
+    width: 28px; height: 28px; border-radius: var(--r-sm);
+    background: var(--spruce-mid); border: 1px solid var(--spruce-line);
+    color: var(--white); font-size: 11.5px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+
+  /* ==================== MOBILE COMPACT STEP STRIP & EXPANDABLE DRAWER ==================== */
+  .mobile-strip-shell {
+    display: none;
+    position: sticky;
+    top: 60px;
+    z-index: 39;
+    background: var(--limestone);
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .mobile-strip-shell.preview-on { display: block; }
+  .mobile-strip-bar {
+    max-width: 1280px; margin: 0 auto;
+    padding: 8px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .ms-left {
+    display: flex; align-items: center; gap: 8px; min-width: 0;
+    font-size: 13px; font-weight: 700; color: var(--ink);
+  }
+  .ms-ico-wrap, .ds-ico-wrap {
+    display: inline-flex; align-items: center; flex-shrink: 0;
+  }
+  .ico-complete  { color: var(--clear); }
+  .ico-active    { color: var(--spruce); }
+  .ico-attention { color: var(--vermilion); }
+  .ico-skipped   { color: var(--ochre); }
+  .ico-upcoming  { color: var(--muted); }
+  .ms-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ms-right {
+    display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+  }
+  .ms-due {
+    font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .ms-due.amber { color: var(--ochre); }
+  .ms-due.done { color: var(--clear); }
+  .ms-toggle-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--white); color: var(--spruce);
+    border: 1px solid var(--rule-strong); border-radius: var(--r-sm);
+    padding: 6px 11px; min-height: 40px;
+    font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .ms-toggle-btn:hover { background: var(--spruce-soft); border-color: var(--spruce); }
+
+  .mobile-drawer {
+    display: none;
+    background: var(--white);
+    border-top: 1px solid var(--rule);
+    padding: 12px 20px 14px;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+  }
+  .mobile-drawer.open { display: block; }
+  .mobile-drawer-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  }
+  .drawer-step-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; text-align: start;
+    padding: 10px 12px; min-height: 44px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--rule-strong);
+    background: var(--chalk);
+    color: var(--ink);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: background .12s, border-color .12s;
+  }
+  .drawer-step-btn:hover { background: var(--limestone); border-color: var(--spruce); }
+  .drawer-step-btn[aria-current="step"] {
+    background: var(--spruce); color: var(--white); border-color: var(--spruce);
+  }
+  .drawer-step-btn[aria-current="step"] .ico-complete  { color: var(--hivis); }
+  .drawer-step-btn[aria-current="step"] .ico-active    { color: var(--hivis); }
+  .drawer-step-btn[aria-current="step"] .ico-attention { color: var(--spruce-err-icon); }
+  .drawer-step-btn[aria-current="step"] .ico-skipped   { color: var(--spruce-warn-time); }
+  .drawer-step-btn[aria-current="step"] .ico-upcoming  { color: var(--spruce-muted); }
+  .ds-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .ds-sub { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  .drawer-step-btn[aria-current="step"] .ds-sub { color: var(--spruce-muted); }
+
+  /* ==================== BUTTONS & SHAPE-CODED TAGS ==================== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px; border-radius: var(--r-sm);
+    font-size: 14px; font-weight: 700; letter-spacing: -.01em;
+    border: 1px solid transparent; cursor: pointer;
+    min-height: 42px; text-decoration: none;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .btn-hivis { background: var(--hivis); color: var(--spruce); border-color: var(--hivis); }
+  .btn-hivis:hover { background: var(--hivis-hover); border-color: var(--hivis-hover); }
+  .btn-spruce { background: var(--spruce); color: var(--white); border-color: var(--spruce); }
+  .btn-spruce:hover { background: var(--spruce-mid); color: var(--white); }
+  .btn-outline { background: var(--white); color: var(--ink); border-color: var(--rule-strong); }
+  .btn-outline:hover { background: var(--limestone); border-color: var(--rule-hover); color: var(--ink); }
+  .btn-warn { background: var(--ochre-soft); color: var(--ochre-ink); border-color: var(--ochre-rule); }
+  .btn-warn:hover { background: var(--limestone); border-color: var(--ochre); }
+  .btn-sm { padding: 7px 12px; font-size: 13px; font-weight: 600; min-height: 40px; }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 9px; border-radius: var(--r-sm);
+    font-size: 12px; font-weight: 600; line-height: 1.35; white-space: nowrap;
+  }
+  .st-ico { width: 10px; height: 10px; flex-shrink: 0; display: inline-block; }
+  .t-ok   { background: var(--clear-soft); color: var(--clear); border: 1px solid var(--clear-rule); }
+  .t-act  { background: var(--spruce-soft); color: var(--spruce); border: 1px solid var(--spruce); }
+  .t-crit { background: var(--vermilion-soft); color: var(--vermilion); border: 1px solid var(--vermilion-rule); }
+  .t-adv  { background: var(--ochre-soft); color: var(--ochre); border: 1px solid var(--ochre-rule); }
+  .t-neu  { background: var(--limestone); color: var(--ink-2); border: 1px solid var(--rule-strong); }
+
+  /* ==================== MAIN SPLIT WORKBENCH ==================== */
+  .split-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 396px;
+    max-width: 1280px;
+    margin-inline: auto;
+    min-height: calc(100vh - 118px);
+    align-items: stretch;
+  }
+
+  /* Left Chalk Stage Canvas */
+  .stage-pane {
+    padding: 30px 42px 68px 32px;
+    width: 100%;
+    min-width: 0;
+    min-width: 0;
+  }
+
+  .stage-kicker-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .stage-kicker {
+    font-size: 13px; font-weight: 700; color: var(--spruce);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stage-head {
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 20px;
+  }
+  .stage-head h1 {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(25px, 3vw, 31px);
+    font-weight: 800; letter-spacing: -.03em; line-height: 1.12;
+    color: var(--ink);
+  }
+  .stage-head p {
+    margin: 7px 0 0; font-size: 14.5px; color: var(--muted); max-width: 64ch;
+  }
+
+  /* Non-Blocking Risk Banner (full 1px border + semantic icon, zero side-tab) */
+  .inline-alert {
+    display: none;
+    gap: 11px; align-items: flex-start;
+    padding: 14px 16px; border-radius: var(--r-sm);
+    margin-bottom: 20px; font-size: 13.5px;
+    background: var(--ochre-soft); border: 1px solid var(--ochre-rule);
+    color: var(--ochre-ink);
+  }
+  .inline-alert.show { display: flex; }
+  .inline-alert.red {
+    background: var(--vermilion-soft); border-color: var(--vermilion-rule);
+    color: var(--vermilion-ink);
+  }
+  .alert-ico { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; color: var(--ochre); }
+  .inline-alert.red .alert-ico { color: var(--vermilion); }
+  .inline-alert-body { min-width: 0; flex: 1; }
+  .inline-alert-body strong { display: block; margin-bottom: 3px; font-size: 14px; }
+  .alert-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+  /* Stage Panel Content */
+  .stage-panel { display: block; }
+
+  .summary-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    background: var(--white);
+    margin-bottom: 22px;
+  }
+  .sg-cell { padding: 14px 16px; }
+  .sg-cell + .sg-cell { border-inline-start: 1px solid var(--rule); }
+  .sg-lbl { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .sg-val {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 22px; font-weight: 800; color: var(--ink);
+    line-height: 1.15; margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .sg-val.ok { color: var(--clear); }
+  .sg-val.crit { color: var(--vermilion); }
+  .sg-val.warn { color: var(--ochre); }
+  .sg-sub { font-size: 12px; color: var(--ink-2); margin-top: 3px; }
+
+  .sec-bar {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+    margin: 0 0 10px;
+  }
+  .sec-bar h2 {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 17.5px; font-weight: 700; letter-spacing: -.02em; color: var(--ink);
+  }
+  .sec-bar span { font-size: 13px; color: var(--muted); }
+
+  /* Square-edge editorial ledger rows (zero border-radius when using border-inline-start) */
+  .ledger-list {
+    border-top: 1px solid var(--rule-strong);
+    margin-bottom: 22px;
+  }
+  .ledger-row {
+    display: grid; grid-template-columns: 96px minmax(0, 1fr) auto;
+    gap: 14px; align-items: center;
+    padding: 14px 12px 14px 16px;
+    border-bottom: 1px solid var(--rule);
+    border-inline-start: 4px solid var(--rule-strong);
+    background: var(--white);
+  }
+  .ledger-row.crit { border-inline-start-color: var(--vermilion); }
+  .ledger-row.warn { border-inline-start-color: var(--ochre-bar); }
+  .ledger-row.ok   { border-inline-start-color: var(--clear); }
+  .lr-id {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 16px; font-weight: 800; color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .lr-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .lr-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .well-box {
+    background: var(--limestone);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    font-size: 13.5px;
+  }
+  .well-box strong { color: var(--ink); }
+
+  /* Form field (zero placeholder, visible label + persistent field-help) */
+  .form-block {
+    margin: 20px 0 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+  }
+  .form-block label {
+    display: block; font-size: 13.5px; font-weight: 700; color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .field-help {
+    margin: 0 0 8px; font-size: 12.5px; color: var(--muted); line-height: 1.4;
+  }
+  .note-in {
+    width: 100%; min-height: 76px; resize: vertical;
+    padding: 10px 13px; border-radius: var(--r-sm);
+    border: 1.5px solid var(--rule-strong);
+    font-size: 14px; color: var(--ink); background: var(--white);
+    line-height: 1.5;
+  }
+  .note-in:focus-visible { outline: 2.5px solid var(--spruce); outline-offset: 1px; border-color: var(--spruce); }
+
+  .action-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding-top: 8px;
+  }
+
+  /* Shift Complete Timeline Summary Box (full 1px border, zero side-tab) */
+  .complete-summary {
+    background: var(--clear-soft);
+    border: 1px solid var(--clear-rule);
+    border-radius: var(--r-sm);
+    padding: 18px 20px;
+    margin-top: 22px;
+  }
+  .complete-summary h3 {
+    margin: 0 0 6px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px; font-weight: 800; color: var(--spruce);
+  }
+  .complete-summary p {
+    margin: 0 0 14px; font-size: 13.5px; color: var(--ink-2);
+  }
+  .cs-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+  }
+  .cs-item {
+    background: var(--white); border: 1px solid var(--clear-rule);
+    border-radius: var(--r-sm); padding: 9px 11px;
+  }
+  .cs-item b { display: block; font-size: 12.5px; color: var(--spruce); }
+  .cs-item span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .cs-remark {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--clear-rule);
+    font-size: 13px; color: var(--ink);
+  }
+
+  /* ==================== RIGHT DEEP SPRUCE TELEMETRY & INSPECTOR RAIL ==================== */
+  .spruce-rail {
+    background: var(--spruce);
+    color: var(--white);
+    padding: 28px 26px 48px;
+    display: flex; flex-direction: column;
+  }
+  .rail-sticky { position: sticky; top: 82px; }
+
+  .rail-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    padding-bottom: 14px; margin-bottom: 16px;
+    border-bottom: 1px solid var(--spruce-line);
+  }
+  .rail-head h2 {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 19px; font-weight: 700; letter-spacing: -.02em; color: var(--white);
+  }
+  .rail-pill { font-size: 12.5px; font-weight: 700; color: var(--hivis); font-variant-numeric: tabular-nums; }
+
+  .meter-wrap { margin-bottom: 18px; }
+  .meter-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 12.5px; color: var(--spruce-muted); margin-bottom: 7px; font-weight: 500;
+  }
+  .meter-top b { color: var(--white); font-weight: 700; }
+  .meter-bar { height: 7px; background: var(--spruce-mid); border-radius: 3px; overflow: hidden; }
+  .meter-fill { height: 100%; width: 25%; background: var(--hivis); transition: width .22s ease; }
+
+  /* Interactive Stage Timeline */
+  .tl-list {
+    list-style: none; margin: 0 0 22px; padding: 0;
+    border-top: 1px solid var(--spruce-line);
+  }
+  .tl-list li { border-bottom: 1px solid var(--spruce-line); }
+  .tl-btn {
+    width: 100%; background: transparent; border: none;
+    padding: 10px 6px; min-height: 44px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    color: var(--spruce-ink); text-align: start; cursor: pointer;
+    border-radius: var(--r-sm);
+    transition: background .12s;
+  }
+  .tl-btn:hover { background: var(--spruce-mid); }
+  .tl-btn.is-active { background: var(--spruce-mid); }
+  .tl-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .tl-name { font-size: 13px; font-weight: 600; color: var(--white); display: block; }
+  .tl-sub { font-size: 11.5px; color: var(--spruce-muted); display: block; font-variant-numeric: tabular-nums; }
+  .tl-state {
+    font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    padding: 2px 7px; border-radius: var(--r-sm);
+  }
+  .ts-done { background: rgba(200,241,105,.18); color: var(--hivis); }
+  .ts-act  { background: rgba(255,255,255,.14); color: var(--white); }
+  .ts-attn { background: rgba(240,82,72,.28); color: var(--spruce-err-soft); }
+  .ts-skip { background: rgba(245,158,11,.22); color: var(--spruce-warn-ink); }
+  .ts-up   { background: rgba(255,255,255,.06); color: var(--spruce-muted); }
+
+  /* Funnel Guardrail Readout */
+  .rail-subhead {
+    margin: 0 0 10px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 15px; font-weight: 700; color: var(--white);
+  }
+  .guardrail-box {
+    background: var(--spruce-mid);
+    border: 1px solid var(--spruce-line);
+    border-radius: var(--r-sm);
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    font-size: 12.5px; color: var(--spruce-copy);
+  }
+  .gr-row {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--spruce-line);
+  }
+  .gr-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .gr-row:first-child { padding-top: 0; }
+  .gr-val { font-weight: 700; color: var(--hivis); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .gr-val.warn { color: var(--spruce-warn-ink); }
+
+  /* Live Pilot Event Log */
+  .event-log {
+    background: var(--spruce-dock);
+    border: 1px solid var(--spruce-line);
+    border-radius: var(--r-sm);
+    padding: 10px 12px;
+    max-height: 196px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+    font-size: 12px; color: var(--spruce-copy);
+  }
+  .ev-item {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--spruce-line);
+    line-height: 1.4;
+  }
+  .ev-item:last-child { border-bottom: none; }
+  .ev-ts { color: var(--hivis); font-weight: 700; font-variant-numeric: tabular-nums; margin-inline-end: 6px; }
+  .ev-kind { color: var(--spruce-warn-ink); font-weight: 700; margin-inline-end: 5px; }
+
+  .rail-foot {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .btn-copy-log {
+    width: 100%;
+    background: var(--hivis); color: var(--spruce);
+    border: none; border-radius: var(--r-sm);
+    padding: 10px 14px; min-height: 42px;
+    font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .btn-copy-log:hover { background: var(--hivis-hover); }
+  .copy-ok {
+    font-size: 12.5px; font-weight: 600; color: var(--hivis);
+    display: none;
+  }
+  .copy-ok.show { display: inline; }
+
+  /* ==================== QUARANTINED PROTOTYPE DOCK ==================== */
+  .proto-dock {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+    min-height: 50px;
+    background: var(--spruce-dock); color: var(--spruce-muted);
+    border-top: 1px solid var(--spruce-line);
+    padding: 6px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12.5px;
+  }
+  .proto-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .proto-label { font-size: 12px; font-weight: 700; color: var(--hivis); white-space: nowrap; }
+  .proto-sim { display: inline-flex; gap: 5px; flex-wrap: wrap; }
+  .proto-sim button {
+    border: 1px solid var(--spruce-line); background: var(--spruce); color: var(--spruce-ink);
+    padding: 6px 10px; border-radius: var(--r-sm); font-size: 12px; font-weight: 600;
+    cursor: pointer; min-height: 40px; white-space: nowrap;
+  }
+  .proto-sim button[aria-pressed="true"] {
+    background: var(--hivis); color: var(--spruce); border-color: var(--hivis);
+  }
+  .proto-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .proto-btn, .proto-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--spruce-line); background: transparent; color: var(--spruce-ink);
+    padding: 6px 10px; border-radius: var(--r-sm); font-size: 12px; font-weight: 600;
+    cursor: pointer; min-height: 40px; white-space: nowrap; text-decoration: none;
+  }
+  .proto-btn:hover, .proto-link:hover { background: var(--spruce-mid); color: var(--white); }
+  .proto-btn[aria-pressed="true"] {
+    background: var(--spruce-mid); border-color: var(--hivis); color: var(--hivis);
+  }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 1180px) {
+    .brand-depot, .b5-stepper { display: none; }
+    .mobile-strip-shell { display: block; }
+    .mobile-drawer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #btn-toggle-mobile-preview { display: none; }
+  }
+  @media (max-width: 980px) {
+    .split-workbench { grid-template-columns: 1fr; }
+    .stage-pane { max-width: none; margin: 0; padding: 24px 22px 34px; }
+    .spruce-rail { padding: 26px 22px 44px; }
+    .rail-sticky { position: static; }
+    .cs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    html, body { overflow-x: clip; }
+    body { padding-bottom: 64px; }
+    .topbar { padding-inline: 14px; min-height: 52px; gap: 8px; }
+    .brand { font-size: 14px; gap: 7px; }
+    .op-user { display: none; }
+    .countdown-pill { font-size: 11.5px; padding: 4px 8px; }
+    .mobile-strip-shell { top: 52px; }
+    .mobile-strip-bar { padding: 8px 14px; gap: 8px; }
+    .ms-toggle-btn { min-height: 44px; padding: 8px 11px; }
+    .mobile-drawer { padding: 10px 14px 12px; }
+    .mobile-drawer-inner { grid-template-columns: 1fr; }
+    .stage-pane { padding: 18px 14px 28px; }
+    .spruce-rail { padding: 22px 14px 36px; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .sg-cell + .sg-cell { border-inline-start: none; border-top: 1px solid var(--rule); }
+    .ledger-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 10px 12px 12px; }
+    .btn, .btn-sm, .btn-copy-log { min-height: 44px; }
+    .action-row .btn { width: 100%; }
+    .cs-grid { grid-template-columns: 1fr; }
+    .proto-dock { padding: 6px 10px; overflow-x: auto; flex-wrap: nowrap; gap: 6px; }
+    .proto-label { display: none; }
+    .proto-sim { flex-wrap: nowrap; gap: 4px; }
+    .proto-sim button, .proto-btn, .proto-link { min-height: 44px; padding: 6px 9px; font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar spruce-zone">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true"><path d="M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z" fill="currentColor"/></svg></div>
+    <span>RouteLogic Velocity</span>
+    <span class="brand-depot">Depot North</span>
+  </div>
+
+  <!-- REAL Interactive B5 Step Progress Indicator -->
+  <nav class="b5-stepper" id="desktop-stepper" aria-label="Shift A workflow stages"></nav>
+
+  <div class="top-right">
+    <span class="countdown-pill tabnum" id="countdown-pill">
+      <svg class="cd-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 2.5V5.2L6.8 6.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <span id="countdown-text">42 min to Shift B</span>
+    </span>
+    <div class="op-user">
+      <div class="op-avatar">JS</div>
+      <span>Justyna S.</span>
+    </div>
+  </div>
+</header>
+
+<!-- Compact Mobile Step Strip (auto on <=1180px/<=640px, toggleable on desktop for testing) -->
+<div class="mobile-strip-shell" id="mobile-strip-shell">
+  <div class="mobile-strip-bar">
+    <div class="ms-left">
+      <span class="ms-ico-wrap" id="ms-state-icon" aria-hidden="true"></span>
+      <span class="ms-label tabnum" id="ms-label">Step 2 of 4 &middot; Compliance</span>
+    </div>
+    <div class="ms-right">
+      <span class="ms-due tabnum" id="ms-due">Due 14:00</span>
+      <button type="button" class="ms-toggle-btn" id="btn-mobile-drawer" aria-expanded="false" aria-controls="mobile-drawer">All stages</button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div class="mobile-drawer-inner" id="mobile-drawer-list" role="navigation" aria-label="Compact stage switcher"></div>
+  </div>
+</div>
+
+<!-- ==================== MAIN SPLIT WORKBENCH ==================== -->
+<div class="split-workbench">
+
+  <!-- Left Chalk Stage Canvas -->
+  <main class="stage-pane">
+    <div class="stage-kicker-row">
+      <span class="stage-kicker" id="stage-kicker">Step 2 of 4 &middot; B5 Live Stage Canvas</span>
+      <span id="stage-state-badge"></span>
+    </div>
+
+    <div class="stage-head">
+      <h1 id="stage-h1" tabindex="-1">Compliance verification (B1)</h1>
+      <p id="stage-subtitle">Verify cold-chain sensors and proof-of-delivery holds before Shift A handoff.</p>
+    </div>
+
+    <!-- Calm Non-Blocking Skipped-Prerequisite / Sensor-Stall Risk Banner -->
+    <div class="inline-alert" id="risk-banner" role="alert">
+      <svg class="alert-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5L14.5 13.5H1.5L8 1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6V9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.5" r=".85" fill="currentColor"/></svg>
+      <div class="inline-alert-body">
+        <strong id="risk-title"></strong>
+        <span id="risk-desc"></span>
+        <div class="alert-jumps" id="risk-jumps"></div>
+      </div>
+    </div>
+
+    <!-- Active Stage Dynamic Canvas -->
+    <div class="stage-panel" id="stage-canvas"></div>
+  </main>
+
+  <!-- Right Deep Spruce Telemetry & State Inspector Rail -->
+  <aside class="spruce-rail spruce-zone" aria-label="Shift telemetry and state inspector">
+    <div class="rail-sticky">
+      <div class="rail-head">
+        <h2>Shift stage timeline</h2>
+        <span class="rail-pill" id="rail-progress-pill">1 / 4 complete</span>
+      </div>
+
+      <div class="meter-wrap">
+        <div class="meter-top">
+          <span>Shift A workflow progress</span>
+          <b class="tabnum" id="meter-pct">25% complete</b>
+        </div>
+        <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+      </div>
+
+      <ul class="tl-list" id="timeline-list"></ul>
+
+      <h3 class="rail-subhead">Pilot funnel guardrail readout</h3>
+      <div class="guardrail-box">
+        <div class="gr-row">
+          <span>Drop-off before Handoff</span>
+          <span class="gr-val">69% &rarr; &le;35%</span>
+        </div>
+        <div class="gr-row">
+          <span>Current shift reach</span>
+          <span class="gr-val" id="gr-reach">Stage 2 of 4</span>
+        </div>
+        <div class="gr-row">
+          <span>Open upstream risk</span>
+          <span class="gr-val warn" id="gr-risk">2 B1 holds open</span>
+        </div>
+        <div class="gr-row">
+          <span>Navigation overhead</span>
+          <span class="gr-val">&lt;0.1s &middot; 0 modals</span>
+        </div>
+      </div>
+
+      <h3 class="rail-subhead">Live telemetry event log</h3>
+      <div class="event-log" id="event-log" aria-live="polite"></div>
+
+      <div class="rail-foot">
+        <button type="button" class="btn-copy-log" id="btn-copy-log">Copy shift progress log</button>
+        <span class="copy-ok" id="copy-ok" role="status">Copied shift progress log</span>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- Quarantined Bottom Prototype Dock -->
+<footer class="proto-dock spruce-zone" aria-label="Prototype test controls">
+  <div class="proto-left">
+    <span class="proto-label">B5 Scenarios</span>
+    <div class="proto-sim" role="group" aria-label="B5 prototype presets">
+      <button type="button" data-sc="midshift" aria-pressed="true">Mid-shift (Step 2)</button>
+      <button type="button" data-sc="blocked" aria-pressed="false">Sensor stall (Step 2)</button>
+      <button type="button" data-sc="jump" aria-pressed="false">Out-of-order jump</button>
+      <button type="button" data-sc="complete" aria-pressed="false">All 4 complete</button>
+    </div>
+  </div>
+  <div class="proto-right">
+    <button type="button" class="proto-btn" id="btn-toggle-clock" aria-pressed="false">&lt;15m clock</button>
+    <button type="button" class="proto-btn" id="btn-toggle-mobile-preview" aria-pressed="false">Mobile strip</button>
+    <button type="button" class="proto-btn" id="btn-reset">Reset demo</button>
+    <a class="proto-link" href="b5-prd.html">B5 PRD</a>
+    <a class="proto-link" href="roadmap.html">Roadmap</a>
+  </div>
+</footer>
+
+<script>
+const STAGE_META = [
+  { id: 1, key: 'assign',   short: 'Assign routes', title: 'Assign Shift A routes', target: '2m target' },
+  { id: 2, key: 'comp',     short: 'Compliance',    title: 'Compliance verification (B1)', target: '3m target' },
+  { id: 3, key: 'handoff',  short: 'Shift handoff', title: 'Shift handoff readiness (B3)', target: '4.5m target' },
+  { id: 4, key: 'report',   short: 'Daily report',  title: 'Shift A daily report', target: '1.5m target' }
+];
+
+const ICONS = {
+  complete: '<svg class="step-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="currentColor"/><path d="M3.6 6.2L5.2 7.8L8.5 4.4" fill="none" stroke="var(--check-cut, var(--white))" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  active:   '<svg class="step-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="6" r="2.1" fill="currentColor"/></svg>',
+  attention:'<svg class="step-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.3" fill="none" stroke="currentColor" stroke-width="2.1"/></svg>',
+  skipped:  '<svg class="step-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 1.4 A4.6 4.6 0 0 0 6 10.6 Z" fill="currentColor"/></svg>',
+  upcoming: '<svg class="step-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
+};
+
+const TAG_ICONS = {
+  ok:   '<svg class="st-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="currentColor"/><path d="M3.6 6.2L5.2 7.8L8.5 4.4" fill="none" stroke="var(--check-cut, var(--white))" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  act:  '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="5" r="1.8" fill="currentColor"/></svg>',
+  crit: '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  adv:  '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg>',
+  neu:  '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
+};
+
+const state = {
+  preset: 'midshift',
+  activeStage: 2,
+  highestVisited: 2,
+  assignDone: true,
+  compDone: false,
+  sensorStall: false,
+  wasCompDoneBeforeStall: false,
+  compCompletedAtBeforeStall: null,
+  compElapsedBeforeStall: null,
+  handoffDone: false,
+  reportDone: false,
+  shiftMinsLeft: 42,
+  closingRemark: '',
+  completedAt: { 1: '06:14:22', 2: null, 3: null, 4: null },
+  elapsed: { 1: '1m 24s', 2: null, 3: null, 4: null },
+  events: [],
+  drawerOpen: false,
+  mobilePreview: false
+};
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function nowStamp() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function logEvent(kind, message) {
+  state.events.unshift({ ts: nowStamp(), kind, message });
+  if (state.events.length > 24) state.events.pop();
+}
+
+function isStageComplete(id) {
+  if (id === 1) return state.assignDone;
+  if (id === 2) return state.compDone && !state.sensorStall;
+  if (id === 3) return state.handoffDone;
+  if (id === 4) return state.reportDone;
+  return false;
+}
+
+function getStageStatus(id) {
+  if (isStageComplete(id)) return 'complete';
+  if (id === 2 && (state.sensorStall || !state.compDone)) {
+    if (state.sensorStall) return 'attention';
+    if (state.activeStage > 2) return 'skipped';
+    return 'attention';
+  }
+  if (id === 1 && !state.assignDone) {
+    if (state.activeStage > 1) return 'skipped';
+    return state.activeStage === 1 ? 'active' : 'upcoming';
+  }
+  if (id === 3 && !state.handoffDone) {
+    if (state.activeStage > 3) return 'skipped';
+    return state.activeStage === 3 ? 'active' : 'upcoming';
+  }
+  if (id === 4 && !state.reportDone) {
+    return state.activeStage === 4 ? 'active' : 'upcoming';
+  }
+  return id === state.activeStage ? 'active' : 'upcoming';
+}
+
+function getStageBadge(id) {
+  if (id === 1 && !state.assignDone) return { text: '2 open', cls: 'sb-warn' };
+  if (id === 2 && state.sensorStall) return { text: 'Sensor stall', cls: 'sb-crit' };
+  if (id === 2 && !state.compDone) return { text: '2 holds', cls: 'sb-crit' };
+  if (id === 3 && !state.handoffDone) return { text: '3 exceptions', cls: 'sb-neu' };
+  return null;
+}
+
+function getUnfinishedUpstream(targetId) {
+  const list = [];
+  for (let i = 1; i < targetId; i++) {
+    if (!isStageComplete(i)) {
+      const m = STAGE_META[i - 1];
+      let reason = 'not completed';
+      if (i === 1) reason = '2 routes still unassigned (RT-116, RT-118)';
+      if (i === 2) reason = state.sensorStall
+        ? 'sensor stall active (22m lag) + 2 open holds'
+        : '2 compliance holds open (RT-112, RT-119)';
+      if (i === 3) reason = 'Shift A handoff not yet locked for Maya Lin';
+      list.push({ id: i, short: m.short, reason });
+    }
+  }
+  return list;
+}
+
+function statusBadgeHTML(kind, label) {
+  const clsMap = { complete: 'ok', active: 'act', attention: 'crit', skipped: 'adv', upcoming: 'neu' };
+  const c = clsMap[kind] || 'neu';
+  return `<span class="tag t-${c}">${TAG_ICONS[c]}${escapeHtml(label)}</span>`;
+}
+
+function statusHumanLabel(st) {
+  if (st === 'complete') return 'Complete';
+  if (st === 'active') return 'Active';
+  if (st === 'attention') return state.sensorStall ? 'Attention: Sensor stall' : 'Attention: 2 holds';
+  if (st === 'skipped') return 'Skipped / Open';
+  return 'Upcoming';
+}
+
+function isMobileStepperActive() {
+  return state.mobilePreview || (window.matchMedia && window.matchMedia('(max-width: 1180px)').matches);
+}
+
+function getStageSublabel(id) {
+  const m = STAGE_META[id - 1];
+  if (isStageComplete(id) && state.completedAt[id]) {
+    return `Done ${state.completedAt[id]} \u00B7 ${state.elapsed[id] || m.target}`;
+  }
+  let live;
+  if (id === 1) {
+    if (1 < state.activeStage) live = 'Skipped (2 open)';
+    else if (state.activeStage === 1) live = 'In progress';
+    else live = 'Upcoming';
+  } else if (id === 2) {
+    if (state.sensorStall) live = 2 < state.activeStage ? 'Skipped (sensor stall)' : 'Sensor stall';
+    else if (2 < state.activeStage) live = 'Skipped (2 holds)';
+    else live = 'Blocked: 2 holds';
+  } else if (id === 3) {
+    if (3 < state.activeStage) live = 'Skipped (3 exceptions)';
+    else if (state.activeStage === 3) live = 'In progress';
+    else live = 'Upcoming';
+  } else {
+    live = state.activeStage === 4 ? 'In progress' : 'Upcoming';
+  }
+  return `${live} \u00B7 ${m.target}`;
+}
+
+function loadPreset(presetKey) {
+  state.preset = presetKey;
+  state.events = [];
+  state.closingRemark = '';
+  state.drawerOpen = false;
+  state.wasCompDoneBeforeStall = false;
+  state.compCompletedAtBeforeStall = null;
+  state.compElapsedBeforeStall = null;
+
+  if (presetKey === 'midshift') {
+    state.activeStage = 2;
+    state.highestVisited = 2;
+    state.assignDone = true;
+    state.compDone = false;
+    state.sensorStall = false;
+    state.handoffDone = false;
+    state.reportDone = false;
+    state.shiftMinsLeft = 42;
+    state.completedAt = { 1: '06:14:22', 2: null, 3: null, 4: null };
+    state.elapsed = { 1: '1m 24s', 2: null, 3: null, 4: null };
+    logEvent('STAGE', 'Loaded Mid-shift (Step 2) — 18/18 assigned, 2 B1 holds open (42 min to Shift B).');
+  } else if (presetKey === 'blocked') {
+    state.activeStage = 2;
+    state.highestVisited = 2;
+    state.assignDone = true;
+    state.compDone = false;
+    state.sensorStall = true;
+    state.handoffDone = false;
+    state.reportDone = false;
+    state.shiftMinsLeft = 14;
+    state.completedAt = { 1: '06:14:22', 2: null, 3: null, 4: null };
+    state.elapsed = { 1: '1m 24s', 2: null, 3: null, 4: null };
+    logEvent('ALERT', 'B1 sensor stall triggered (22m lag) — Step 2 flagged Attention (14 min to Shift B).');
+  } else if (presetKey === 'jump') {
+    state.activeStage = 4;
+    state.highestVisited = 4;
+    state.assignDone = true;
+    state.compDone = false;
+    state.sensorStall = false;
+    state.handoffDone = false;
+    state.reportDone = false;
+    state.shiftMinsLeft = 12;
+    state.completedAt = { 1: '06:14:22', 2: null, 3: null, 4: null };
+    state.elapsed = { 1: '1m 24s', 2: null, 3: null, 4: null };
+    logEvent('JUMP', 'Non-blocking jump to Step 4 (Daily report) past unfinished Steps 2 & 3 (12 min to Shift B).');
+  } else if (presetKey === 'complete') {
+    state.activeStage = 4;
+    state.highestVisited = 4;
+    state.assignDone = true;
+    state.compDone = true;
+    state.sensorStall = false;
+    state.handoffDone = true;
+    state.reportDone = true;
+    state.shiftMinsLeft = 14;
+    state.closingRemark = 'All 18 Shift A routes closed cleanly; Shift B lead Maya Lin briefed on RT-112 sensor check.';
+    state.completedAt = { 1: '06:14:22', 2: '13:38:10', 3: '13:45:04', 4: '13:47:19' };
+    state.elapsed = { 1: '1m 24s', 2: '2m 41s', 3: '3m 52s', 4: '1m 12s' };
+    logEvent('COMPLETE', 'All 4 Shift A stages completed before 14:00 changeover.');
+  }
+
+  $$('.proto-sim button').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.sc === presetKey ? 'true' : 'false');
+  });
+
+  renderAll(false);
+}
+
+function goToStage(id, focusHeading) {
+  const prev = state.activeStage;
+  state.activeStage = id;
+  if (id > state.highestVisited) state.highestVisited = id;
+  state.drawerOpen = false;
+
+  const meta = STAGE_META[id - 1];
+  const upstream = getUnfinishedUpstream(id);
+  if (prev !== id) {
+    if (upstream.length > 0) {
+      logEvent('JUMP', `Jumped to Step ${id} (${meta.short}) with ${upstream.length} unfinished upstream step(s) — non-blocking.`);
+    } else {
+      logEvent('NAV', `Opened Step ${id} (${meta.short}).`);
+    }
+  }
+
+  renderAll(focusHeading);
+}
+
+function renderStepper() {
+  const nav = $('#desktop-stepper');
+  const mobileActive = isMobileStepperActive();
+  nav.classList.toggle('preview-hidden', state.mobilePreview);
+  const html = [];
+  STAGE_META.forEach((m, idx) => {
+    const st = getStageStatus(m.id);
+    const isCur = m.id === state.activeStage;
+    const badge = getStageBadge(m.id);
+    const cls = ['b5-step', `st-${st}`].join(' ');
+    const ariaCur = isCur && !mobileActive ? ' aria-current="step"' : '';
+    html.push(`
+      <button type="button" class="${cls}" data-stage="${m.id}"${ariaCur} title="Step ${m.id}: ${escapeHtml(m.short)} (${escapeHtml(statusHumanLabel(st))})">
+        ${ICONS[st]}
+        <span>${m.id}. ${escapeHtml(m.short)}</span>
+        ${badge ? `<span class="step-badge ${badge.cls}">${escapeHtml(badge.text)}</span>` : ''}
+      </button>
+    `);
+    if (idx < STAGE_META.length - 1) {
+      html.push('<span class="b5-sep" aria-hidden="true">/</span>');
+    }
+  });
+  nav.innerHTML = html.join('');
+
+  // Countdown pill (neutral >=15 min, calm amber <15 min, hi-vis done when 4/4)
+  const allDone = [1, 2, 3, 4].every(isStageComplete);
+  const isNearChangeover = state.shiftMinsLeft < 15;
+  const pill = $('#countdown-pill');
+  const pillText = $('#countdown-text');
+  if (allDone) {
+    pill.className = 'countdown-pill done tabnum';
+    pillText.textContent = 'Shift A closed (4/4)';
+  } else if (isNearChangeover) {
+    pill.className = 'countdown-pill amber tabnum';
+    pillText.textContent = `${state.shiftMinsLeft} min to Shift B`;
+  } else {
+    pill.className = 'countdown-pill tabnum';
+    pillText.textContent = `${state.shiftMinsLeft} min to Shift B`;
+  }
+
+  const clockBtn = $('#btn-toggle-clock');
+  if (clockBtn) {
+    clockBtn.setAttribute('aria-pressed', isNearChangeover ? 'true' : 'false');
+    clockBtn.textContent = isNearChangeover ? '<15m clock (amber)' : '<15m clock';
+  }
+}
+
+function renderMobileStrip() {
+  const curMeta = STAGE_META[state.activeStage - 1];
+  const curState = getStageStatus(state.activeStage);
+  const allDone = [1, 2, 3, 4].every(isStageComplete);
+  const isNearChangeover = state.shiftMinsLeft < 15;
+  const mobileActive = isMobileStepperActive();
+
+  $('#mobile-strip-shell').classList.toggle('preview-on', state.mobilePreview);
+  const msIcon = $('#ms-state-icon');
+  msIcon.className = `ms-ico-wrap ico-${curState}`;
+  msIcon.innerHTML = TAG_ICONS[curState === 'complete' ? 'ok' : curState === 'attention' ? 'crit' : curState === 'skipped' ? 'adv' : curState === 'active' ? 'act' : 'neu'];
+  $('#ms-label').textContent = `Step ${curMeta.id} of 4 \u00B7 ${curMeta.short}`;
+
+  const due = $('#ms-due');
+  due.className = allDone ? 'ms-due done tabnum' : isNearChangeover ? 'ms-due amber tabnum' : 'ms-due tabnum';
+  due.textContent = allDone ? '4/4 Complete' : 'Due 14:00';
+
+  const toggleBtn = $('#btn-mobile-drawer');
+  toggleBtn.setAttribute('aria-expanded', state.drawerOpen ? 'true' : 'false');
+  $('#mobile-drawer').classList.toggle('open', state.drawerOpen);
+
+  $('#mobile-drawer-list').innerHTML = STAGE_META.map(m => {
+    const st = getStageStatus(m.id);
+    const isCur = m.id === state.activeStage;
+    const badge = getStageBadge(m.id);
+    const icoKey = st === 'complete' ? 'ok' : st === 'attention' ? 'crit' : st === 'skipped' ? 'adv' : st === 'active' ? 'act' : 'neu';
+    const ariaCur = isCur && mobileActive ? ' aria-current="step"' : '';
+    return `
+      <button type="button" class="drawer-step-btn" data-stage="${m.id}"${ariaCur}>
+        <span class="ds-left">
+          <span class="ds-ico-wrap ico-${st}" aria-hidden="true">${TAG_ICONS[icoKey]}</span>
+          <span>
+            <span>${m.id}. ${escapeHtml(m.short)}</span>
+            <span class="ds-sub">${escapeHtml(statusHumanLabel(st))}</span>
+          </span>
+        </span>
+        ${badge ? `<span class="tag t-${badge.cls === 'sb-crit' ? 'crit' : badge.cls === 'sb-warn' ? 'adv' : 'neu'}">${escapeHtml(badge.text)}</span>` : ''}
+      </button>
+    `;
+  }).join('');
+}
+
+function renderRiskBanner() {
+  const banner = $('#risk-banner');
+  const upstream = getUnfinishedUpstream(state.activeStage);
+
+  if (state.activeStage === 2 && state.sensorStall) {
+    banner.className = 'inline-alert red show';
+    if (upstream.length > 0) {
+      const names = upstream.map(u => `Step ${u.id} (${u.short})`).join(' and ');
+      $('#risk-title').innerHTML = `<span class="sr-only">Warning: </span>Compliance sensor stall (22 min lag) + unfinished ${escapeHtml(names)}`;
+      $('#risk-desc').textContent = 'Cold-chain telemetry last updated at 13:24; auto-clearance is paused until holds are manually documented or feed recovers. Also unfinished upstream: ' + upstream.map(u => `Step ${u.id}: ${u.reason}.`).join(' ') + ' You can jump back or inspect other stages without being locked.';
+      $('#risk-jumps').innerHTML = `
+        <button type="button" class="btn btn-spruce btn-sm" data-action="resolve-comp">Document holds &amp; clear stall</button>
+        ${upstream.map(u => `<button type="button" class="btn btn-outline btn-sm" data-jump-stage="${u.id}">Jump back to Step ${u.id} (${escapeHtml(u.short)})</button>`).join('')}
+      `;
+    } else {
+      $('#risk-title').innerHTML = '<span class="sr-only">Warning: </span>Compliance sensor stall detected (22 min lag)';
+      $('#risk-desc').textContent = 'Cold-chain telemetry last updated at 13:24. Auto-clearance is paused until holds are manually documented or feed recovers. You can still inspect other stages without being locked.';
+      $('#risk-jumps').innerHTML = `
+        <button type="button" class="btn btn-spruce btn-sm" data-action="resolve-comp">Document holds &amp; clear stall</button>
+      `;
+    }
+    return;
+  }
+
+  if (upstream.length > 0) {
+    banner.className = 'inline-alert show';
+    const names = upstream.map(u => `Step ${u.id} (${u.short})`).join(' and ');
+    $('#risk-title').innerHTML = `<span class="sr-only">Warning: </span>Non-blocking jump: ${escapeHtml(names)} still unfinished`;
+    $('#risk-desc').textContent = upstream.map(u => `Step ${u.id}: ${u.reason}.`).join(' ') + ' You can review or draft here freely, then jump back before 14:00 changeover.';
+    $('#risk-jumps').innerHTML = upstream.map(u => `
+      <button type="button" class="btn btn-outline btn-sm" data-jump-stage="${u.id}">Jump back to Step ${u.id} (${escapeHtml(u.short)})</button>
+    `).join('');
+    return;
+  }
+
+  banner.className = 'inline-alert';
+}
+
+function renderStageCanvas() {
+  const id = state.activeStage;
+  const meta = STAGE_META[id - 1];
+  const st = getStageStatus(id);
+
+  $('#stage-kicker').textContent = `Step ${id} of 4 \u00B7 Shift A (06:00\u201314:00)`;
+  $('#stage-state-badge').innerHTML = statusBadgeHTML(st, statusHumanLabel(st));
+  $('#stage-h1').textContent = meta.title;
+
+  const canvas = $('#stage-canvas');
+
+  if (id === 1) {
+    $('#stage-subtitle').textContent = 'Assign drivers to all 18 Shift A routes before moving into Compliance verification.';
+    const assignedCount = state.assignDone ? 18 : 16;
+    const unassignedCount = state.assignDone ? 0 : 2;
+    canvas.innerHTML = `
+      <div class="summary-grid tabnum">
+        <div class="sg-cell">
+          <div class="sg-lbl">Routes assigned</div>
+          <div class="sg-val ${state.assignDone ? 'ok' : ''}">${assignedCount} / 18</div>
+          <div class="sg-sub">${state.assignDone ? 'Full Shift A roster covered' : '2 routes awaiting driver confirmation'}</div>
+        </div>
+        <div class="sg-cell">
+          <div class="sg-lbl">Unassigned routes</div>
+          <div class="sg-val ${unassignedCount ? 'warn' : 'ok'}">${unassignedCount}</div>
+          <div class="sg-sub">${unassignedCount ? 'RT-116 & RT-118 queued' : 'Zero dispatch gaps'}</div>
+        </div>
+        <div class="sg-cell">
+          <div class="sg-lbl">Step 1 status</div>
+          <div class="sg-val ${state.assignDone ? 'ok' : ''}">${state.assignDone ? 'Done' : 'Open'}</div>
+          <div class="sg-sub">${state.completedAt[1] ? 'Completed ' + escapeHtml(state.completedAt[1]) : 'Target <2 min'}</div>
+        </div>
+      </div>
+
+      <div class="sec-bar">
+        <h2>Route dispatch queue</h2>
+        <span>${state.assignDone ? 'All 18 routes dispatched' : '2 remaining routes to assign'}</span>
+      </div>
+
+      <div class="ledger-list">
+        <div class="ledger-row ${state.assignDone ? 'ok' : 'warn'}">
+          <div class="lr-id">RT-116</div>
+          <div>
+            <div class="lr-title">Zone North-B &middot; 40 stops</div>
+            <div class="lr-meta">${state.assignDone ? 'Assigned to P. Kowalski (Bay 4)' : 'Suggested driver: P. Kowalski (available, Bay 4)'}</div>
+          </div>
+          <div>${statusBadgeHTML(state.assignDone ? 'complete' : 'skipped', state.assignDone ? 'Assigned' : 'Unassigned')}</div>
+        </div>
+        <div class="ledger-row ${state.assignDone ? 'ok' : 'warn'}">
+          <div class="lr-id">RT-118</div>
+          <div>
+            <div class="lr-title">Zone North-C &middot; 45 stops</div>
+            <div class="lr-meta">${state.assignDone ? 'Assigned to E. Johansson (Bay 7)' : 'Suggested driver: E. Johansson (available, Bay 7)'}</div>
+          </div>
+          <div>${statusBadgeHTML(state.assignDone ? 'complete' : 'skipped', state.assignDone ? 'Assigned' : 'Unassigned')}</div>
+        </div>
+      </div>
+
+      <div class="well-box">
+        <span><strong>16 core routes (RT-101 to RT-125)</strong> already assigned at 06:05 dispatch open.</span>
+        ${statusBadgeHTML('complete', '16 assigned')}
+      </div>
+
+      <div class="action-row">
+        ${state.assignDone
+          ? `<button type="button" class="btn btn-spruce" data-jump-stage="2">Proceed to Compliance (Step 2)</button>
+             <button type="button" class="btn btn-outline" data-action="reopen-assign">Reopen 2 unassigned routes</button>`
+          : `<button type="button" class="btn btn-spruce" data-action="complete-assign">Assign remaining 2 routes</button>`
+        }
+      </div>
+    `;
+    return;
+  }
+
+  if (id === 2) {
+    $('#stage-subtitle').textContent = 'Live compliance feed synced from B1. Document open holds or test a sensor stall to watch the B5 step bar react.';
+    const holdCount = state.compDone && !state.sensorStall ? 0 : 2;
+    canvas.innerHTML = `
+      <div class="summary-grid tabnum">
+        <div class="sg-cell">
+          <div class="sg-lbl">Auto-verified routes</div>
+          <div class="sg-val ${state.sensorStall ? 'warn' : 'ok'}">${state.compDone && !state.sensorStall ? '18 / 18' : '14 auto-verified'}</div>
+          <div class="sg-sub">${state.sensorStall ? 'Last sync 22m ago (paused)' : (holdCount ? '2 open holds · 2 in-transit checks' : 'Cold-chain & POD feeds locked')}</div>
+        </div>
+        <div class="sg-cell">
+          <div class="sg-lbl">Open B1 holds</div>
+          <div class="sg-val ${holdCount ? 'crit' : 'ok'}">${holdCount}</div>
+          <div class="sg-sub">${holdCount ? 'RT-112 & RT-119 flagged' : 'All holds documented'}</div>
+        </div>
+        <div class="sg-cell">
+          <div class="sg-lbl">Feed status</div>
+          <div class="sg-val ${state.sensorStall ? 'crit' : 'ok'}">${state.sensorStall ? 'Stalled' : 'Healthy'}</div>
+          <div class="sg-sub">${state.sensorStall ? '22 min telemetry lag' : 'Synced 3 min ago'}</div>
+        </div>
+      </div>
+
+      <div class="sec-bar">
+        <h2>Compliance holds requiring review</h2>
+        <span>${holdCount ? '2 open holds visible on Step 2 badge' : 'Step 2 complete — badge cleared'}</span>
+      </div>
+
+      <div class="ledger-list">
+        <div class="ledger-row ${holdCount ? 'crit' : 'ok'}">
+          <div class="lr-id">RT-112</div>
+          <div>
+            <div class="lr-title">Cold-chain temperature log missing on Stop #39</div>
+            <div class="lr-meta">Driver: Marcus Lind &middot; ${holdCount ? (state.sensorStall ? 'Sensor feed stalled (22m lag)' : 'Awaiting sensor re-sync or documented hold') : 'Hold documented & queued for Shift B check'}</div>
+          </div>
+          <div>${statusBadgeHTML(holdCount ? 'attention' : 'complete', holdCount ? 'Temp hold' : 'Documented')}</div>
+        </div>
+        <div class="ledger-row ${holdCount ? 'crit' : 'ok'}">
+          <div class="lr-id">RT-119</div>
+          <div>
+            <div class="lr-title">Offline Proof of Delivery upload queued</div>
+            <div class="lr-meta">Driver: Sofia Berg &middot; ${holdCount ? 'Underground loading bay — mobile POD pending' : 'Offline POD hold documented for Shift B'}</div>
+          </div>
+          <div>${statusBadgeHTML(holdCount ? 'attention' : 'complete', holdCount ? 'Offline POD' : 'Documented')}</div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        ${holdCount
+          ? `<button type="button" class="btn btn-spruce" data-action="resolve-comp">Mark holds documented &amp; lock B1</button>`
+          : `<button type="button" class="btn btn-spruce" data-jump-stage="3">Proceed to Shift handoff (Step 3)</button>`
+        }
+        ${state.sensorStall
+          ? `<button type="button" class="btn btn-outline" data-action="clear-stall">Recover sensor feed</button>`
+          : `<button type="button" class="btn btn-warn" data-action="trigger-stall">Trigger sensor stall</button>`
+        }
+        <a class="btn btn-outline" href="b1-prototype.html">Open full B1 Prototype</a>
+      </div>
+    `;
+    return;
+  }
+
+  if (id === 3) {
+    $('#stage-subtitle').textContent = 'Async Shift A \u2192 Shift B handoff pulls live status from Steps 1 and 2 so Coordinators never re-key routes.';
+    const compCleared = isStageComplete(2);
+    canvas.innerHTML = `
+      <div class="summary-grid tabnum">
+        <div class="sg-cell">
+          <div class="sg-lbl">Incoming Shift B lead</div>
+          <div class="sg-val">Maya Lin</div>
+          <div class="sg-sub">Pre-selected from 14:00 roster</div>
+        </div>
+        <div class="sg-cell">
+          <div class="sg-lbl">Upstream B1 status</div>
+          <div class="sg-val ${compCleared ? 'ok' : 'warn'}">${compCleared ? 'Locked' : '2 holds open'}</div>
+          <div class="sg-sub">${compCleared ? 'Synced into handoff snapshot' : 'Flagged in non-blocking alert above'}</div>
+        </div>
+        <div class="sg-cell">
+          <div class="sg-lbl">Handoff exceptions</div>
+          <div class="sg-val ${state.handoffDone ? 'ok' : ''}">${state.handoffDone ? '0 open' : '3 items'}</div>
+          <div class="sg-sub">${state.handoffDone ? 'Audit seal locked' : '2 critical + 1 advisory'}</div>
+        </div>
+      </div>
+
+      <div class="sec-bar">
+        <h2>Live handoff snapshot (synced from B1 &amp; B3)</h2>
+        <span>${state.handoffDone ? 'Signed off asynchronously to Shift B' : 'Ready for Coordinator review'}</span>
+      </div>
+
+      <div class="ledger-list">
+        <div class="ledger-row ${state.handoffDone ? 'ok' : 'crit'}">
+          <div class="lr-id">RT-112</div>
+          <div>
+            <div class="lr-title">Carry over cold-chain sensor verification to Shift B</div>
+            <div class="lr-meta">Marcus Lind &middot; ${state.handoffDone ? 'Recorded on locked handoff waybill' : 'Action note queued for Shift B 14:15 check'}</div>
+          </div>
+          <div>${statusBadgeHTML(state.handoffDone ? 'complete' : 'attention', state.handoffDone ? 'Locked' : 'Critical')}</div>
+        </div>
+        <div class="ledger-row ${state.handoffDone ? 'ok' : 'crit'}">
+          <div class="lr-id">RT-119</div>
+          <div>
+            <div class="lr-title">Confirm mobile POD upload when driver exits bay</div>
+            <div class="lr-meta">Sofia Berg &middot; ${state.handoffDone ? 'Recorded on locked handoff waybill' : 'Action note queued for Shift B'}</div>
+          </div>
+          <div>${statusBadgeHTML(state.handoffDone ? 'complete' : 'attention', state.handoffDone ? 'Locked' : 'Critical')}</div>
+        </div>
+        <div class="ledger-row ${state.handoffDone ? 'ok' : 'warn'}">
+          <div class="lr-id">RT-125</div>
+          <div>
+            <div class="lr-title">14 min ring-road ETA advisory (within SLA)</div>
+            <div class="lr-meta">Priya Nair &middot; Receiver notified automatically</div>
+          </div>
+          <div>${statusBadgeHTML(state.handoffDone ? 'complete' : 'skipped', state.handoffDone ? 'Logged' : 'Advisory')}</div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        ${state.handoffDone
+          ? `<button type="button" class="btn btn-spruce" data-jump-stage="4">Proceed to Daily report (Step 4)</button>`
+          : `<button type="button" class="btn btn-spruce" data-action="complete-handoff">Complete Shift A handoff</button>`
+        }
+        <a class="btn btn-outline" href="prototype.html">Open full B3 Prototype</a>
+      </div>
+    `;
+    return;
+  }
+
+  // Stage 4 · Daily report
+  $('#stage-subtitle').textContent = 'Auto-aggregated Shift A report for Depot Management. View or draft at any time, even when upstream steps remain open.';
+  const compOk = isStageComplete(2);
+  const handoffOk = isStageComplete(3);
+  const allFourDone = [1, 2, 3, 4].every(isStageComplete);
+
+  canvas.innerHTML = `
+    <div class="summary-grid tabnum">
+      <div class="sg-cell">
+        <div class="sg-lbl">Routes covered</div>
+        <div class="sg-val ${state.assignDone ? 'ok' : 'warn'}">${state.assignDone ? '18 / 18' : '16 / 18'}</div>
+        <div class="sg-sub">${state.assignDone ? '100% assigned' : '2 routes unassigned'}</div>
+      </div>
+      <div class="sg-cell">
+        <div class="sg-lbl">Compliance (B1)</div>
+        <div class="sg-val ${compOk ? 'ok' : 'crit'}">${compOk ? 'Verified' : '2 holds open'}</div>
+        <div class="sg-sub">${compOk ? 'Audit guardrail intact' : 'Click banner to jump to Step 2'}</div>
+      </div>
+      <div class="sg-cell">
+        <div class="sg-lbl">Shift handoff (B3)</div>
+        <div class="sg-val ${handoffOk ? 'ok' : 'warn'}">${handoffOk ? 'Locked' : 'Pending'}</div>
+        <div class="sg-sub">${handoffOk ? 'Queued for Maya Lin' : 'Click banner to jump to Step 3'}</div>
+      </div>
+    </div>
+
+    <div class="sec-bar">
+      <h2>Shift A closing summary</h2>
+      <span>Feeds Manager Financial Reporting (CSAT guardrail &ge;4.3)</span>
+    </div>
+
+    <div class="ledger-list">
+      <div class="ledger-row ${state.assignDone ? 'ok' : 'warn'}">
+        <div class="lr-id">Step 1</div>
+        <div>
+          <div class="lr-title">Route assignment coverage</div>
+          <div class="lr-meta">${state.assignDone ? '18/18 active routes assigned and dispatched.' : '2 routes still open in Assign routes.'}</div>
+        </div>
+        <div>${statusBadgeHTML(state.assignDone ? 'complete' : 'skipped', state.assignDone ? 'Complete' : 'Open')}</div>
+      </div>
+      <div class="ledger-row ${compOk ? 'ok' : 'crit'}">
+        <div class="lr-id">Step 2</div>
+        <div>
+          <div class="lr-title">Compliance &amp; cold-chain verification</div>
+          <div class="lr-meta">${compOk ? 'All holds documented and locked in B1.' : 'Unfinished B1 holds remain open on RT-112 and RT-119.'}</div>
+        </div>
+        <div>${statusBadgeHTML(compOk ? 'complete' : 'attention', compOk ? 'Complete' : '2 holds')}</div>
+      </div>
+      <div class="ledger-row ${handoffOk ? 'ok' : 'warn'}">
+        <div class="lr-id">Step 3</div>
+        <div>
+          <div class="lr-title">Shift A &rarr; Shift B handoff record</div>
+          <div class="lr-meta">${handoffOk ? 'Immutable audit waybill queued for Maya Lin.' : 'Shift A handoff has not been locked yet.'}</div>
+        </div>
+        <div>${statusBadgeHTML(handoffOk ? 'complete' : 'skipped', handoffOk ? 'Locked' : 'Pending')}</div>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <label for="closing-remark">Coordinator closing remark (optional)</label>
+      <p class="field-help" id="help-closing-remark">Record dock delays, late sensor uploads, or operational context for Depot Management.</p>
+      <textarea class="note-in" id="closing-remark" aria-describedby="help-closing-remark"></textarea>
+    </div>
+
+    <div class="action-row">
+      <button type="button" class="btn btn-spruce" data-action="submit-report">${state.reportDone ? 'Update Shift A Daily Report' : 'Submit Shift A Daily Report'}</button>
+      ${!compOk ? `<button type="button" class="btn btn-outline" data-jump-stage="2">Review Step 2 Compliance</button>` : ''}
+      ${!handoffOk ? `<button type="button" class="btn btn-outline" data-jump-stage="3">Review Step 3 Handoff</button>` : ''}
+    </div>
+
+    ${state.reportDone ? `
+      <div class="complete-summary" role="status">
+        <h3>${allFourDone ? 'Shift A complete (4 / 4 stages locked)' : 'Daily Report submitted (upstream items flagged)'}</h3>
+        <p>${allFourDone
+          ? 'Every Shift A stage is logged with exact completion timestamps before the 14:00 Shift B changeover.'
+          : 'Your Daily Report draft is saved and timestamped. Unfinished upstream stages remain flagged above so compliance completeness stays protected.'}</p>
+        <div class="cs-grid">
+          ${STAGE_META.map(m => `
+            <div class="cs-item">
+              <b>${m.id}. ${escapeHtml(m.short)}</b>
+              <span>${state.completedAt[m.id] ? 'Done ' + escapeHtml(state.completedAt[m.id]) : 'Still open'}</span>
+            </div>
+          `).join('')}
+        </div>
+        ${state.closingRemark.trim() ? `<div class="cs-remark"><strong>Closing remark:</strong> ${escapeHtml(state.closingRemark.trim())}</div>` : ''}
+      </div>
+    ` : ''}
+  `;
+
+  const remarkEl = $('#closing-remark');
+  if (remarkEl) remarkEl.value = state.closingRemark;
+}
+
+function renderRail() {
+  const completedCount = [1, 2, 3, 4].filter(isStageComplete).length;
+  const pct = Math.round((completedCount / 4) * 100);
+  $('#rail-progress-pill').textContent = `${completedCount} / 4 complete`;
+  $('#meter-pct').textContent = `${pct}% complete`;
+  $('#meter-fill').style.width = `${pct}%`;
+
+  const tlHtml = STAGE_META.map(m => {
+    const st = getStageStatus(m.id);
+    const isCur = m.id === state.activeStage;
+    const badgeCls = st === 'complete' ? 'ts-done' : st === 'attention' ? 'ts-attn' : st === 'skipped' ? 'ts-skip' : st === 'active' ? 'ts-act' : 'ts-up';
+    const tsLine = getStageSublabel(m.id);
+    return `
+      <li>
+        <button type="button" class="tl-btn${isCur ? ' is-active' : ''}" data-stage="${m.id}">
+          <span class="tl-l">
+            <span aria-hidden="true" style="color:${st === 'complete' ? 'var(--hivis)' : st === 'attention' ? 'var(--spruce-err-icon)' : st === 'skipped' ? 'var(--spruce-warn-time)' : 'var(--spruce-muted)'}">${ICONS[st]}</span>
+            <span>
+              <span class="tl-name">${m.id}. ${escapeHtml(m.short)}</span>
+              <span class="tl-sub">${escapeHtml(tsLine)}</span>
+            </span>
+          </span>
+          <span class="tl-state ${badgeCls}">${escapeHtml(statusHumanLabel(st))}</span>
+        </button>
+      </li>
+    `;
+  }).join('');
+  $('#timeline-list').innerHTML = tlHtml;
+
+  // Funnel Guardrail Readout
+  $('#gr-reach').textContent = `Stage ${state.highestVisited} of 4 reached`;
+  const openRisks = [];
+  if (!state.assignDone) openRisks.push('2 unassigned');
+  if (state.sensorStall) openRisks.push('B1 sensor stall');
+  else if (!state.compDone) openRisks.push('2 B1 holds');
+  if (!state.handoffDone) openRisks.push('B3 unsigned');
+  const riskEl = $('#gr-risk');
+  if (openRisks.length === 0) {
+    riskEl.className = 'gr-val';
+    riskEl.textContent = '0 blockers open';
+  } else {
+    riskEl.className = 'gr-val warn';
+    riskEl.textContent = openRisks.join(', ');
+  }
+
+  // Live Telemetry Event Log (strictly HTML-escaped)
+  $('#event-log').innerHTML = state.events.map(ev => `
+    <div class="ev-item">
+      <span class="ev-ts">${escapeHtml(ev.ts)}</span>
+      <span class="ev-kind">[${escapeHtml(ev.kind)}]</span>
+      <span>${escapeHtml(ev.message)}</span>
+    </div>
+  `).join('');
+}
+
+function renderAll(focusHeading) {
+  renderStepper();
+  renderMobileStrip();
+  renderRiskBanner();
+  renderStageCanvas();
+  renderRail();
+
+  if (focusHeading) {
+    const h1 = $('#stage-h1');
+    if (h1) h1.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }
+}
+
+/* ==================== EVENT DELEGATION ==================== */
+$('#desktop-stepper').addEventListener('click', (ev) => {
+  const btn = ev.target.closest('button[data-stage]');
+  if (!btn) return;
+  goToStage(Number(btn.dataset.stage), true);
+});
+
+// Keyboard ArrowLeft / ArrowRight / Home / End navigation across B5 stepper (S3)
+$('#desktop-stepper').addEventListener('keydown', (ev) => {
+  const btns = $$('#desktop-stepper button[data-stage]');
+  const idx = btns.indexOf(document.activeElement);
+  if (idx === -1) return;
+  let nextIdx = -1;
+  if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % btns.length;
+  else if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + btns.length) % btns.length;
+  else if (ev.key === 'Home') nextIdx = 0;
+  else if (ev.key === 'End') nextIdx = btns.length - 1;
+  if (nextIdx !== -1) {
+    ev.preventDefault();
+    btns[nextIdx].focus();
+  }
+});
+
+$('#btn-mobile-drawer').addEventListener('click', () => {
+  state.drawerOpen = !state.drawerOpen;
+  renderMobileStrip();
+});
+
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && state.drawerOpen) {
+    state.drawerOpen = false;
+    renderMobileStrip();
+    const toggleBtn = $('#btn-mobile-drawer');
+    if (toggleBtn) toggleBtn.focus();
+  }
+});
+
+$('#mobile-drawer-list').addEventListener('click', (ev) => {
+  const btn = ev.target.closest('button[data-stage]');
+  if (!btn) return;
+  goToStage(Number(btn.dataset.stage), true);
+});
+
+$('#timeline-list').addEventListener('click', (ev) => {
+  const btn = ev.target.closest('button[data-stage]');
+  if (!btn) return;
+  goToStage(Number(btn.dataset.stage), true);
+});
+
+document.addEventListener('click', (ev) => {
+  if (state.drawerOpen && !ev.target.closest('#mobile-strip-shell')) {
+    state.drawerOpen = false;
+    renderMobileStrip();
+    const toggleBtn = $('#btn-mobile-drawer');
+    if (toggleBtn) toggleBtn.focus({ preventScroll: true });
+  }
+
+  const jumpBtn = ev.target.closest('[data-jump-stage]');
+  if (jumpBtn) {
+    goToStage(Number(jumpBtn.dataset.jumpStage), true);
+    return;
+  }
+
+  const actBtn = ev.target.closest('[data-action]');
+  if (!actBtn) return;
+  const action = actBtn.dataset.action;
+
+  if (action === 'complete-assign') {
+    state.assignDone = true;
+    state.completedAt[1] = nowStamp();
+    state.elapsed[1] = '1m 18s';
+    logEvent('DONE', 'Step 1 (Assign routes) completed — RT-116 & RT-118 assigned (18/18).');
+    renderAll(false);
+  } else if (action === 'reopen-assign') {
+    state.assignDone = false;
+    state.completedAt[1] = null;
+    state.elapsed[1] = null;
+    logEvent('REOPEN', 'Step 1 reopened — 2 routes unassigned (RT-116, RT-118).');
+    renderAll(false);
+  } else if (action === 'resolve-comp') {
+    state.compDone = true;
+    state.sensorStall = false;
+    state.wasCompDoneBeforeStall = false;
+    state.compCompletedAtBeforeStall = null;
+    state.compElapsedBeforeStall = null;
+    state.completedAt[2] = nowStamp();
+    state.elapsed[2] = '2m 34s';
+    logEvent('DONE', 'Step 2 (Compliance) locked — RT-112 & RT-119 holds documented; badge cleared.');
+    renderAll(false);
+  } else if (action === 'trigger-stall') {
+    state.wasCompDoneBeforeStall = state.compDone;
+    state.compCompletedAtBeforeStall = state.completedAt[2];
+    state.compElapsedBeforeStall = state.elapsed[2];
+    state.sensorStall = true;
+    state.compDone = false;
+    state.completedAt[2] = null;
+    state.elapsed[2] = null;
+    logEvent('ALERT', 'Simulated B1 sensor stall (22m lag) — Step 2 flipped to Attention state.');
+    renderAll(false);
+  } else if (action === 'clear-stall') {
+    state.sensorStall = false;
+    if (state.wasCompDoneBeforeStall) {
+      state.compDone = true;
+      state.completedAt[2] = state.compCompletedAtBeforeStall || nowStamp();
+      state.elapsed[2] = state.compElapsedBeforeStall || '2m 34s';
+      state.wasCompDoneBeforeStall = false;
+      state.compCompletedAtBeforeStall = null;
+      state.compElapsedBeforeStall = null;
+      logEvent('SYNC', 'B1 sensor feed recovered — prior compliance sign-off cleanly restored.');
+    } else {
+      logEvent('SYNC', 'B1 sensor feed recovered — 2 holds still awaiting documentation.');
+    }
+    renderAll(false);
+  } else if (action === 'complete-handoff') {
+    state.handoffDone = true;
+    state.completedAt[3] = nowStamp();
+    state.elapsed[3] = '3m 48s';
+    logEvent('DONE', 'Step 3 (Shift handoff) locked asynchronously for Maya Lin (Shift B 14:00).');
+    renderAll(false);
+  } else if (action === 'submit-report') {
+    state.reportDone = true;
+    state.completedAt[4] = nowStamp();
+    state.elapsed[4] = '1m 09s';
+    const remarkNote = state.closingRemark.trim()
+      ? ` Remark saved: "${state.closingRemark.trim()}"`
+      : '';
+    logEvent('DONE', `Step 4 (Daily report) submitted.${remarkNote}`);
+    renderAll(false);
+  }
+});
+
+$('#stage-canvas').addEventListener('input', (ev) => {
+  if (ev.target && ev.target.id === 'closing-remark') {
+    state.closingRemark = ev.target.value;
+  }
+});
+
+$('#btn-copy-log').addEventListener('click', () => {
+  const completedCount = [1, 2, 3, 4].filter(isStageComplete).length;
+  const lines = [
+    `RouteLogic Velocity — B5 Shift A Progress Log (${completedCount}/4 Complete)`,
+    `Active Stage: Step ${state.activeStage} (${STAGE_META[state.activeStage - 1].short})`,
+    '',
+    'Stage Timeline:'
+  ];
+  STAGE_META.forEach(m => {
+    const st = statusHumanLabel(getStageStatus(m.id));
+    lines.push(`- Step ${m.id} (${m.short}): ${st} | ${getStageSublabel(m.id)}`);
+  });
+  if (state.closingRemark.trim()) {
+    lines.push('', `Closing Remark: ${state.closingRemark.trim()}`);
+  }
+  lines.push('', 'Telemetry Events:');
+  state.events.forEach(ev => lines.push(`- [${ev.ts}] [${ev.kind}] ${ev.message}`));
+
+  const out = lines.join('\n');
+  window.__lastCopiedB5Log = out;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(out).catch(() => {});
+  }
+  $('#copy-ok').classList.add('show');
+  setTimeout(() => $('#copy-ok').classList.remove('show'), 2500);
+});
+
+$$('.proto-sim button').forEach(btn => {
+  btn.addEventListener('click', () => loadPreset(btn.dataset.sc));
+});
+
+$('#btn-toggle-clock').addEventListener('click', () => {
+  state.shiftMinsLeft = state.shiftMinsLeft < 15 ? 42 : 14;
+  logEvent('CLOCK', `Changeover countdown set to ${state.shiftMinsLeft} min to Shift B (${state.shiftMinsLeft < 15 ? 'calm amber <15 min threshold' : 'neutral ≥15 min'}).`);
+  renderAll(false);
+});
+
+$('#btn-toggle-mobile-preview').addEventListener('click', () => {
+  state.mobilePreview = !state.mobilePreview;
+  state.drawerOpen = false;
+  $('#btn-toggle-mobile-preview').setAttribute('aria-pressed', state.mobilePreview ? 'true' : 'false');
+  renderStepper();
+  renderMobileStrip();
+});
+
+$('#btn-reset').addEventListener('click', () => {
+  state.mobilePreview = false;
+  state.drawerOpen = false;
+  $('#btn-toggle-mobile-preview').setAttribute('aria-pressed', 'false');
+  loadPreset('midshift');
+});
+
+if (window.matchMedia) {
+  const mq = window.matchMedia('(max-width: 1180px)');
+  const onViewportChange = () => {
+    renderStepper();
+    renderMobileStrip();
+  };
+  if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+  else if (mq.addListener) mq.addListener(onViewportChange);
+}
+
+loadPreset('midshift');
+</script>
+</body>
+</html>

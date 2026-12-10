@@ -1,8 +1,7 @@
 # Strategic Discovery Map
 
-> **Module 1 · Lab 1.** Repo file `01-product-thinking/strategic-map.md` — part of your submission.
-> Do the lab in the **Module 1 · Exercise 1 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It's the discovery groundwork behind your `problem-hook.md`.
+> **Module 1 · Lab 1.** Discovery groundwork behind [`problem-hook.md`](problem-hook.md).
+> **Interactive strategic map:** [Open the strategic map](https://justynaszczepankowska.github.io/pm-final-project/01-product-thinking/routelogic-strategic-map.html)
 
 ## 🎯 Core Strategic Bet
 

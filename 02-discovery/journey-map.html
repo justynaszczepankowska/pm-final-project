@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic Velocity: Future-State Driver Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E7ECF2; --ink:#121B26; --muted:#5A6878; --cobalt:#2456D3; --cobalt-ink:#0F2F86; --green:#1E8E5A;
+  --crimson:#C8372D; --paper:#FFFFFF; --wa:#DCF8C6; --rule:#C7D1DC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{padding:44px 56px 8px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end}
+h1{font-size:clamp(34px,4.2vw,58px);line-height:1.02;font-weight:700;letter-spacing:-1.4px;max-width:14ch}
+.lede{font-size:16px;color:var(--muted);max-width:46ch}
+.lede strong{color:var(--ink);font-weight:600}
+
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:36px 56px 0;position:relative}
+.story::before{content:"";position:absolute;left:56px;right:56px;top:262px;height:2px;background:repeating-linear-gradient(90deg,var(--cobalt) 0 10px,transparent 10px 18px);z-index:0}
+.frame{min-width:0;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.when{font-size:13px;font-weight:600;color:var(--cobalt-ink);background:var(--bg);padding:0 10px;margin-bottom:10px}
+.phone{width:100%;max-width:236px;aspect-ratio:9/18.5;background:#0D1218;border-radius:34px;padding:9px;box-shadow:0 30px 50px -28px rgba(13,30,60,.55)}
+.screen{height:100%;border-radius:26px;background:#F7F9FC;overflow:hidden;display:flex;flex-direction:column;font-family:Roboto,sans-serif;position:relative}
+.sbar{display:flex;justify-content:space-between;font-size:10.5px;padding:8px 16px 4px;color:#333;font-weight:500}
+.appbar{padding:6px 14px 10px;font-size:15px;font-weight:500;color:#1A1F27}
+.appbar small{display:block;font-size:11px;color:#6A7684;font-weight:400}
+.body{flex:1;padding:4px 12px;display:flex;flex-direction:column;gap:7px}
+.row{background:#fff;border-radius:10px;padding:8px 10px;font-size:11.5px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 0 #E1E6EC}
+.row b{font-weight:500}
+.chip{font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px;background:#E3ECFF;color:var(--cobalt-ink)}
+.chip.ok{background:#DDF3E8;color:#12623D}
+.cta{margin:auto 12px 18px;background:var(--cobalt);color:#fff;border-radius:18px;padding:16px 12px;text-align:center;font-weight:700;font-size:15px;letter-spacing:.2px}
+.cta small{display:block;font-weight:400;font-size:11px;opacity:.85;margin-top:2px}
+.map{height:118px;margin:0 12px;border-radius:12px;background:
+  linear-gradient(115deg,transparent 46%,#fff 46% 50%,transparent 50%),
+  linear-gradient(25deg,transparent 60%,#fff 60% 63%,transparent 63%),#D7E4D4;position:relative}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.push{margin:0 10px;background:#1A2230;color:#fff;border-radius:14px;padding:10px 12px;font-size:11.5px}
+.push b{display:block;font-size:12.5px;margin-bottom:2px}
+.push .btns{display:flex;gap:8px;margin-top:8px}
+.push .btns span{flex:1;text-align:center;padding:6px;border-radius:9px;background:var(--cobalt);font-weight:500}
+.push .btns span.ghost{background:transparent;border:1px solid #47546A;color:#B9C4D4}
+.photo{height:84px;margin:0 12px;border-radius:12px;background:linear-gradient(135deg,#B6977A,#7C6046);position:relative}
+.photo span{position:absolute;left:8px;bottom:8px;font-size:10px;background:rgba(0,0,0,.55);color:#fff;padding:2px 7px;border-radius:8px}
+.thumb{position:absolute;right:-70px;bottom:-70px;width:230px;height:230px;border-radius:50%;border:2px dashed rgba(36,86,211,.45);pointer-events:none}
+.done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 16px}
+.done .big{font-size:40px;font-weight:700;color:var(--green);line-height:1}
+.done p{font-size:12px;color:#4A5664}
+
+.caption{margin-top:18px;max-width:250px;width:100%}
+.caption h2{font-size:19px;font-weight:700;letter-spacing:-.3px}
+.caption .ab{font-size:14px;margin-top:4px}
+.caption .ab em{font-style:normal;color:var(--cobalt);font-weight:700;white-space:nowrap}
+.caption .feel{font-size:13px;color:var(--muted);margin-top:6px}
+.caption .fix{font-size:13px;margin-top:8px;padding-top:8px;border-top:1px solid var(--rule)}
+.caption .fix b{font-weight:600}
+
+.hacks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:30px 56px 34px;margin-top:30px;background:var(--paper);border-top:1px solid var(--rule)}
+.hacks-title{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.hacks-title h2{font-size:22px;letter-spacing:-.4px}
+.hacks-title p{font-size:13.5px;color:var(--muted)}
+.hack{display:grid;grid-template-rows:auto 1fr auto;gap:8px}
+.artifact{height:92px;border-radius:6px;position:relative;overflow:hidden}
+.paper{background:#fff;border:1px solid #D5D9DE;transform:rotate(-1.6deg);box-shadow:2px 3px 0 #E5E8EC;padding:10px 12px;font-family:Caveat,cursive;font-size:17px;line-height:1.05;color:#2B3440}
+.paper s{color:var(--crimson)}
+.wa{background:#ECE5DD;padding:10px;display:flex;flex-direction:column;gap:5px;font-size:11.5px}
+.wa span{background:#fff;border-radius:8px;padding:4px 8px;align-self:flex-start;max-width:90%}
+.wa span.me{background:var(--wa);align-self:flex-end}
+.retake{background:#2A2F36;display:flex;gap:6px;padding:10px;align-items:center}
+.retake i{flex:1;height:64px;border-radius:5px;background:linear-gradient(135deg,#8A7560,#4E3F31);position:relative}
+.retake i::after{content:"failed";position:absolute;left:4px;bottom:4px;font-style:normal;font-size:9.5px;color:#fff;background:var(--crimson);padding:1px 5px;border-radius:6px}
+.retake i:last-child::after{content:"sent?";background:#6A7480}
+.call{background:#1C2530;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:12px}
+.call b{font-size:26px;font-weight:600;font-family:Roboto}
+.hack p{font-size:13.5px;color:#3A2522}
+.hack .ev{font-size:12px;color:var(--muted)}
+
+.moat{padding:30px 56px 44px;display:grid;grid-template-columns:240px repeat(3,1fr);gap:28px;background:var(--ink);color:#DCE4EE}
+.moat h2{font-size:22px;color:#fff;letter-spacing:-.3px}
+.moat h3{font-size:16px;color:#fff;margin-bottom:4px}
+.moat p{font-size:13.5px;color:#9FB0C4}
+@media(max-width:980px){
+  header,.story,.hacks,.moat{padding-left:20px;padding-right:20px}
+  header{grid-template-columns:1fr}
+  .story,.hacks{grid-template-columns:repeat(2,1fr)}
+  .story::before{display:none}
+  .moat{grid-template-columns:1fr}
+}
+@media(max-width:640px){.story,.hacks{grid-template-columns:1fr}.phone{max-width:260px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>One shift, four screens, zero workarounds</h1>
+  <p class="lede">The future-state RouteLogic Velocity app through the eyes of a <strong>frontline driver running 40+ stops on Android</strong>. Each screen replaces a hack drivers use today, while buyers keep the enterprise reporting they renew for.</p>
+</header>
+
+<section class="story" aria-label="Future-state screens">
+  <div class="frame">
+    <span class="when">06:45 at the depot</span>
+    <div class="phone"><div class="screen">
+      <div class="sbar"><span>06:45</span><span>Wi-Fi</span></div>
+      <div class="appbar">Today's route<small>Thu, 44 stops, Route 12-North</small></div>
+      <div class="body">
+        <div class="row"><b>1. Storgatan 4</b><span class="chip">07:10</span></div>
+        <div class="row"><b>2. Industrivägen 9</b><span class="chip">07:22</span></div>
+        <div class="row"><b>3. Dock B, Lagerhus</b><span class="chip">07:31</span></div>
+        <div class="row"><b>44 stops</b><span class="chip ok">Saved offline</span></div>
+      </div>
+      <div class="cta">Start route<small>Works without signal</small></div>
+    </div></div>
+    <div class="caption"><h2>Shift start</h2><p class="ab">Tap Start Route once <em>-&gt;</em> every stop saved offline.</p><p class="feel">Calm. The route will hold in tunnels and dead zones.</p><p class="fix"><b>Fixes:</b> Start Route buried in menus, blank stop list offline.</p></div>
+  </div>
+
+  <div class="frame">
+    <span class="when">09:40 en route</span>
+    <div class="phone"><div class="screen">
+      <div class="sbar"><span>09:40</span><span>4G</span></div>
+      <div class="appbar">Stop 14 of 44<small>Next: Hamnvägen 22</small></div>
+      <div class="map"><svg viewBox="0 0 200 118" aria-hidden="true"><path d="M20 100 C60 80 70 40 110 50 S170 30 185 14" fill="none" stroke="#2456D3" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="100" r="6" fill="#2456D3"/><circle cx="185" cy="14" r="6" fill="#fff" stroke="#2456D3" stroke-width="3"/></svg></div>
+      <div class="body" style="justify-content:flex-end;padding-bottom:16px">
+        <div class="push"><b>Dispatch moved stop 15</b>Your dock B override is kept.<div class="btns"><span>Accept</span><span class="ghost">View</span></div></div>
+      </div>
+    </div></div>
+    <div class="caption"><h2>En route</h2><p class="ab">Accept the reroute in one tap <em>-&gt;</em> overrides kept.</p><p class="feel">Focused. Eyes on the road, not on chat threads.</p><p class="fix"><b>Fixes:</b> 8–15 min reroute lag, lost dock overrides.</p></div>
+  </div>
+
+  <div class="frame">
+    <span class="when">12:15 at the door, raining</span>
+    <div class="phone"><div class="screen">
+      <div class="sbar"><span>12:15</span><span>No signal</span></div>
+      <div class="appbar">Stop 23: Ekgatan 7<small>2 parcels, leave at door</small></div>
+      <div class="photo"><span>Photo saved, sends when signal returns</span></div>
+      <div class="body"><div class="row"><b>Parcel 1 of 2</b><span class="chip ok">Scanned</span></div><div class="row"><b>Parcel 2 of 2</b><span class="chip ok">Scanned</span></div><div class="row"><b>Signature</b><span class="chip">Not needed</span></div></div>
+      <div class="cta">Mark delivered<small>One tap, thumb reach</small></div>
+      <div class="thumb" aria-hidden="true"></div>
+    </div></div>
+    <div class="caption"><h2>Doorstep</h2><p class="ab">Tap Mark Delivered, snap photo <em>-&gt;</em> upload retries itself.</p><p class="feel">Fast. Done holding a parcel in the rain.</p><p class="fix"><b>Fixes:</b> 3-screen delivery tap, ~35% silent photo failures.</p></div>
+  </div>
+
+  <div class="frame">
+    <span class="when">14:54 last stop</span>
+    <div class="phone"><div class="screen">
+      <div class="sbar"><span>14:54</span><span>4G</span></div>
+      <div class="done"><span class="big">44/44</span><strong>Shift complete</strong><p>All photos uploaded. Dispatch board and customer reports are up to date.</p></div>
+      <div class="body" style="flex:0;padding-bottom:4px"><div class="row"><b>Photos uploaded</b><span class="chip ok">44 of 44</span></div><div class="row"><b>Calls to dispatch</b><span class="chip ok">0</span></div><div class="row"><b>Paper manifest</b><span class="chip ok">Not printed</span></div></div>
+      <div class="cta" style="background:var(--green)">End shift</div>
+    </div></div>
+    <div class="caption"><h2>Shift close</h2><p class="ab">Finish the final stop <em>-&gt;</em> dispatch and reports update live.</p><p class="feel">Relieved. No reconciliation calls tonight.</p><p class="fix"><b>Fixes:</b> crashes past 40 stops, 20–60 min dispatch board lag.</p></div>
+  </div>
+</section>
+
+<section class="hacks" aria-label="Workarounds replaced">
+  <div class="hacks-title"><h2>What each screen replaces</h2><p>Workarounds observed in driver interviews and bug reports.</p></div>
+  <div class="hack">
+    <div class="artifact paper">Route 12-N<br>1 Storgatan 4 ✓<br><s>2 Industriv. 9</s> → dock B?<br>3 …</div>
+    <p>Printed backup manifests and morning screenshots.</p><span class="ev">5 of 7 drivers. BUG-2050, BUG-2079, UXR-06, UXR-12</span>
+  </div>
+  <div class="hack">
+    <div class="artifact wa"><span>Stop 15 moved?? app says nothing</span><span class="me">which dock, B or C</span><span>B. ignore the app</span></div>
+    <p>A WhatsApp group as "the real system".</p><span class="ev">8–15 min reroute lag. BUG-2044, BUG-2068, UXR-02</span>
+  </div>
+  <div class="hack">
+    <div class="artifact retake"><i></i><i></i><i></i></div>
+    <p>Retaking delivery photos up to 3 times on the doorstep.</p><span class="ev">~35% silent upload failures. BUG-2055, BUG-2061, UXR-07</span>
+  </div>
+  <div class="hack">
+    <div class="artifact call"><b>20:14</b>Call with dispatch</div>
+    <p>20-minute calls to rebuild stops lost in a crash.</p><span class="ev">Crash past 40 stops. BUG-2031, BUG-2072, UXR-03</span>
+  </div>
+</section>
+
+<footer class="moat">
+  <h2>Why drivers switch and buyers renew</h2>
+  <div><h3>Zero double-entry</h3><p>One doorstep tap feeds dispatch and enterprise audit reports.</p></div>
+  <div><h3>Offline past 40 stops</h3><p>Crash-safe caching and background retries survive dead zones.</p></div>
+  <div><h3>Speed and depth</h3><p>Drivers see the 5% they need; ops keep the reporting buyers pay for.</p></div>
+</footer>
+</body>
+</html>

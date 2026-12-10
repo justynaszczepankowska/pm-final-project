@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RouteLogic Velocity · Shift Handoff</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23C8F169'/%3E%3Cpath d='M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z' fill='%230E3B2C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Named Studio Palette — European Freight Gantry & Depot Manifest */
+    --chalk: #FAF9F6;
+    --limestone: #F0EFEA;
+    --limestone-deep: #E5E3DC;
+    --spruce: #0E3B2C;
+    --spruce-mid: #164C3A;
+    --spruce-hover: #1D5C47;
+    --spruce-line: #235D49;
+    --spruce-muted: #B6D6C9;
+    --spruce-ink: #E4F0EA;
+    --spruce-copy: #C8DFD5;
+    --spruce-done: #CBEAD9;
+    --spruce-dock: #09251C;
+    --spruce-err-ink: #FECACA;
+    --spruce-err-soft: #FEE2E2;
+    --spruce-err-icon: #FCA5A5;
+    --spruce-err-border: #F87171;
+    --spruce-warn-ink: #FDE68A;
+    --spruce-warn-time: #FCD34D;
+    --locked-led: #7CC8FF;
+    --hivis: #C8F169;
+    --hivis-hover: #D5F684;
+    --ink: #1B231F;
+    --ink-2: #44504A;
+    --muted: #58665F;
+    --rule: #DAD7CE;
+    --rule-strong: #C2BEB3;
+    --rule-hover: #9A968B;
+
+    /* Operational Semantic Colors (all >= 4.5:1 AA on their paired surfaces) */
+    --vermilion: #C8281D;
+    --vermilion-ink: #7C1912;
+    --vermilion-bright: #F05248;
+    --vermilion-soft: #FDF2F1;
+    --vermilion-bg-err: #FFF8F7;
+    --vermilion-rule: #F2C4BF;
+    --ochre: #8F4400;
+    --ochre-ink: #6E3600;
+    --ochre-bar: #DE7A00;
+    --ochre-bright: #F59E0B;
+    --ochre-track: #FBBF24;
+    --ochre-soft: #FEF6EA;
+    --ochre-rule: #F0CFA3;
+    --clear: #126E47;
+    --clear-soft: #EDF8F2;
+    --clear-rule: #B6E1CC;
+    --plum: #5C2899;
+    --plum-soft: #F5F0FC;
+    --plum-rule: #D6C2F0;
+
+    --r-sm: 4px;
+    --r-md: 6px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--chalk);
+    color: var(--ink);
+    font-size: 14.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 54px;
+  }
+
+  ::selection { background: var(--hivis); color: var(--spruce); }
+  input, textarea { caret-color: var(--spruce); }
+  button, input, select, textarea { font-family: inherit; }
+  .tabnum { font-variant-numeric: tabular-nums; }
+  .disp { font-family: 'Bricolage Grotesque', sans-serif; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  :focus-visible { outline: 2.5px solid var(--spruce); outline-offset: 2px; }
+  .spruce-zone :focus-visible { outline-color: var(--hivis); }
+  h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }
+  .note-in, .sp-select { scroll-margin-top: 96px; }
+
+  /* ==================== TOP APPLICATION BAR ==================== */
+  .topbar {
+    background: var(--spruce);
+    color: #FFFFFF;
+    height: 56px;
+    padding-inline: 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    border-bottom: 1px solid var(--spruce-line);
+    position: sticky; top: 0; z-index: 30;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 11px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700; font-size: 16px; letter-spacing: -.02em; color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: var(--r-sm);
+    background: var(--hivis); color: var(--spruce);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 12px; letter-spacing: -.04em;
+  }
+  .brand-depot {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500; color: var(--spruce-muted);
+    padding-inline-start: 11px; border-inline-start: 1px solid var(--spruce-line);
+  }
+
+  /* Sequential Shift Workflow (real 4-step sequence) */
+  .nav-steps {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; white-space: nowrap;
+  }
+  .nstep {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: var(--r-sm);
+    color: var(--spruce-muted); font-weight: 500;
+  }
+  .nstep .ndot {
+    width: 18px; height: 18px; border-radius: 999px;
+    display: grid; place-items: center;
+    font-size: 11px; font-weight: 700;
+    border: 1px solid var(--spruce-line); color: var(--spruce-muted);
+  }
+  .nstep.done { color: var(--spruce-done); }
+  .nstep.done .ndot { background: rgba(200,241,105,.16); border-color: rgba(200,241,105,.45); color: var(--hivis); }
+  .nstep.active {
+    color: #FFFFFF; font-weight: 600;
+    background: var(--spruce-mid);
+  }
+  .nstep.active .ndot { background: var(--hivis); border-color: var(--hivis); color: var(--spruce); }
+  .nsep { color: var(--spruce-line); }
+
+  .top-right { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+  .shift-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 500; color: var(--spruce-ink);
+    padding: 5px 11px; border-radius: var(--r-sm);
+    background: var(--spruce-mid); border: 1px solid var(--spruce-line);
+  }
+  .s-led { width: 7px; height: 7px; border-radius: 50%; background: var(--hivis); }
+  .s-led.locked { background: var(--locked-led); }
+  .op-user { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--spruce-ink); }
+  .op-avatar {
+    width: 28px; height: 28px; border-radius: var(--r-sm);
+    background: var(--spruce-mid); border: 1px solid var(--spruce-line);
+    color: #FFFFFF; font-size: 11.5px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+
+  .mobile-step-strip { display: none; }
+
+  /* ==================== BUTTONS (Active verbs, zero trailing arrows) ==================== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border-radius: var(--r-sm);
+    font-size: 14px; font-weight: 700; letter-spacing: -.01em;
+    border: 1px solid transparent; cursor: pointer;
+    min-height: 44px; text-decoration: none;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .btn-hivis {
+    background: var(--hivis); color: var(--spruce); border-color: var(--hivis);
+  }
+  .btn-hivis:hover { background: var(--hivis-hover); border-color: var(--hivis-hover); }
+  .btn-spruce {
+    background: var(--spruce); color: #FFFFFF; border-color: var(--spruce);
+  }
+  .btn-spruce:hover { background: var(--spruce-mid); }
+  .btn-outline {
+    background: var(--chalk); color: var(--ink); border-color: var(--rule-strong);
+  }
+  .btn-outline:hover { background: var(--limestone); border-color: var(--rule-hover); }
+  .btn-ghost {
+    background: transparent; color: var(--ink-2); border-color: transparent;
+  }
+  .btn-ghost:hover { background: var(--limestone); color: var(--ink); }
+  .btn-sm { padding: 8px 14px; font-size: 13px; font-weight: 600; min-height: 38px; }
+
+  /* ==================== STATUS TAGS (Color + Shape Icons per WCAG 1.4.1) ==================== */
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 9px; border-radius: var(--r-sm);
+    font-size: 12px; font-weight: 600; line-height: 1.35; white-space: nowrap;
+  }
+  .st-ico { width: 10px; height: 10px; flex-shrink: 0; display: inline-block; }
+  .t-crit { background: var(--vermilion-soft); color: var(--vermilion); border: 1px solid var(--vermilion-rule); }
+  .t-adv  { background: var(--ochre-soft); color: var(--ochre); border: 1px solid var(--ochre-rule); }
+  .t-ok   { background: var(--clear-soft); color: var(--clear); border: 1px solid var(--clear-rule); }
+  .t-esc  { background: var(--plum-soft); color: var(--plum); border: 1px solid var(--plum-rule); }
+  .t-neu  { background: var(--limestone); color: var(--ink-2); border: 1px solid var(--rule); }
+
+  /* ==================== SCREEN CONTAINERS ==================== */
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn .16s ease-out; }
+  @keyframes fadeIn { from { opacity: .65; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .screen.active { animation: none; }
+    .comp-seg, .meter-fill, .ex-entry { transition: none; }
+  }
+
+  /* ==================== ALERT BANDS (Structured Icon + Message Type) ==================== */
+  .alert-band {
+    display: none;
+    background: var(--ochre-soft);
+    border-bottom: 1px solid var(--ochre-rule);
+    padding: 12px 32px;
+    font-size: 13.5px; color: var(--ochre-ink);
+  }
+  .alert-band.show { display: block; }
+  .alert-band.red { background: var(--vermilion-soft); border-color: var(--vermilion-rule); color: var(--vermilion-ink); }
+  .alert-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+  .alert-ico { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; color: var(--ochre); }
+  .alert-band.red .alert-ico { color: var(--vermilion); }
+  .alert-band strong { font-weight: 700; }
+
+  /* ==================== SCREEN 1: FULL-BLEED CHANGEOVER STAGE + HAIRLINE LEDGER ==================== */
+  .stage-band {
+    background: var(--spruce);
+    color: #FFFFFF;
+    padding: 36px 32px 30px;
+  }
+  .stage-band.locked { border-bottom: 4px solid var(--hivis); }
+  .stage-band.stale  { border-bottom: 4px solid var(--ochre-bar); }
+  .stage-inner { max-width: 1200px; margin: 0 auto; }
+
+  .stage-top {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 28px; flex-wrap: wrap;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--spruce-line);
+  }
+  .stage-copy { max-width: 660px; }
+  .stage-time {
+    font-size: 13.5px; font-weight: 500; color: var(--hivis);
+    margin-bottom: 8px;
+  }
+  .stage-band.stale .stage-time { color: var(--spruce-warn-time); }
+  .stage-copy h1 {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(30px, 3.6vw, 42px);
+    font-weight: 800; letter-spacing: -.035em; line-height: 1.05;
+    color: #FFFFFF;
+  }
+  .stage-copy p {
+    margin: 12px 0 0; font-size: 15px; color: var(--spruce-copy); max-width: 58ch; line-height: 1.5;
+  }
+
+  .stage-cta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+  .stage-cta .btn { min-height: 50px; padding: 12px 26px; font-size: 15px; }
+  .stage-cta-note { font-size: 12.5px; color: var(--spruce-muted); }
+
+  /* Live Fleet Composition Strip (shape + color coded) */
+  .fleet-bar-wrap { padding-top: 22px; }
+  .fleet-legend {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .fleet-counts { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+  .fc-item { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--spruce-ink); }
+  .fc-item strong {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 20px; font-weight: 700; color: #FFFFFF; letter-spacing: -.02em;
+  }
+  .fc-shape { display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; flex-shrink: 0; }
+  .sw-clear { color: var(--hivis); }
+  .sw-stale { color: var(--ochre-bright); }
+  .sw-crit  { color: var(--vermilion-bright); }
+  .sw-adv   { color: var(--ochre-track); }
+  .fleet-total { font-size: 13px; color: var(--spruce-muted); }
+
+  .comp-track {
+    display: flex; width: 100%; height: 10px;
+    background: var(--spruce-mid); border-radius: 3px;
+    overflow: hidden; gap: 2px;
+  }
+  .comp-seg { height: 100%; transition: width .25s ease; }
+  .seg-clear { background: var(--hivis); }
+  .seg-stale { background: var(--ochre-bright); }
+  .seg-crit  { background: var(--vermilion-bright); }
+  .seg-adv   { background: var(--ochre-track); }
+
+  /* Full-bleed Chalk Paper Manifest Sheet */
+  .sheet-wrap { max-width: 1200px; margin: 0 auto; padding: 32px 32px 60px; }
+
+  .sheet-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .sheet-head h2 {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 20px; font-weight: 700; letter-spacing: -.025em;
+  }
+  .sheet-sub { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .filter-tabs { display: inline-flex; gap: 4px; }
+  .filter-tabs button {
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    padding: 8px 14px; border-radius: var(--r-sm);
+    font-size: 13px; font-weight: 600; cursor: pointer; min-height: 40px;
+  }
+  .filter-tabs button:hover { color: var(--ink); background: var(--limestone); }
+  .filter-tabs button[aria-pressed="true"] {
+    background: var(--spruce); color: #FFFFFF;
+  }
+
+  table.manifest { width: 100%; border-collapse: collapse; }
+  table.manifest th {
+    text-align: start; padding: 12px 14px 10px;
+    font-size: 12.5px; font-weight: 600; color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+  }
+  table.manifest th:first-child, table.manifest td:first-child { padding-inline-start: 14px; }
+  table.manifest td {
+    padding: 14px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: middle; font-size: 14px;
+  }
+  table.manifest tbody tr:hover td { background: var(--limestone); }
+  table.manifest tr.row-ex td:first-child { box-shadow: inset 4px 0 0 var(--vermilion); }
+  table.manifest tr.row-adv td:first-child { box-shadow: inset 4px 0 0 var(--ochre-bar); }
+  table.manifest tr.row-more td, table.manifest tr.row-empty td {
+    color: var(--muted); font-size: 13.5px; padding: 16px 14px; background: var(--limestone);
+  }
+
+  .rt-code {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700; font-size: 15.5px; letter-spacing: -.015em; color: var(--ink);
+  }
+  .rt-note { display: block; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+
+  .stop-cell { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--ink-2); }
+  .stop-track { display: inline-block; width: 48px; height: 5px; background: var(--limestone-deep); border-radius: 2px; overflow: hidden; }
+  .stop-fill { display: block; height: 100%; background: var(--clear); }
+  .stop-fill.warn { background: var(--vermilion); }
+
+  /* ==================== SCREEN 2: FULL-BLEED ASYMMETRIC SPLIT WORKBENCH ==================== */
+  .split-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 390px;
+    max-width: 1264px;
+    margin-inline: auto;
+    min-height: calc(100vh - 104px);
+    align-items: stretch;
+  }
+
+  /* Left Chalk Paper Workbench — hairline ruled, zero nested SaaS cards */
+  .triage-pane {
+    padding: 32px 44px 72px 32px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: none; border: none; padding: 6px 0; margin-bottom: 10px; min-height: 36px;
+    font-size: 13.5px; font-weight: 600; color: var(--spruce); cursor: pointer;
+    text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14,59,44,.35);
+  }
+  .back-link:hover { text-decoration-color: var(--spruce); }
+
+  .triage-head {
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 22px;
+  }
+  .triage-head h1 {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
+  }
+  .triage-head p { margin: 6px 0 0; font-size: 14.5px; color: var(--muted); }
+  .req-legend { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); font-weight: 500; }
+  .req-star { color: var(--vermilion); font-weight: 700; }
+  .spruce-zone .req-star { color: var(--hivis); }
+
+  /* Inline Alert (1px full border + leading semantic icon — zero side-tab) */
+  .inline-alert {
+    display: none;
+    gap: 10px; align-items: flex-start;
+    padding: 13px 16px; border-radius: var(--r-sm);
+    margin-bottom: 18px; font-size: 13.5px;
+    background: var(--ochre-soft); border: 1px solid var(--ochre-rule);
+    color: var(--ochre-ink);
+  }
+  .inline-alert.show { display: flex; }
+  .inline-alert.red {
+    background: var(--vermilion-soft); border-color: var(--vermilion-rule);
+    color: var(--vermilion-ink);
+  }
+  .inline-alert .alert-ico { color: var(--ochre); }
+  .inline-alert.red .alert-ico { color: var(--vermilion); }
+  .inline-alert-body strong { display: block; margin-bottom: 2px; }
+
+  /* Collapsed Cleared Routes Drawer (Limestone well, not a floating card) */
+  .cleared-well {
+    background: var(--limestone);
+    border-radius: var(--r-sm);
+    padding: 12px 16px;
+    margin-bottom: 28px;
+  }
+  .cw-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .cw-left { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .cleared-grid {
+    display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule);
+    grid-template-columns: repeat(3, 1fr); gap: 8px;
+  }
+  .cleared-grid.open { display: grid; }
+  .cg-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    padding: 6px 10px; border-radius: var(--r-sm);
+    background: var(--chalk); border: 1px solid var(--rule); font-size: 12.5px;
+  }
+  .cg-item b { font-family: 'Bricolage Grotesque', sans-serif; color: var(--ink); }
+
+  .sec-bar {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin: 0 0 8px; gap: 10px; flex-wrap: wrap;
+  }
+  .sec-bar h2 {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px; font-weight: 700; letter-spacing: -.02em;
+  }
+  .sec-bar span { font-size: 13px; color: var(--muted); }
+
+  /* HAIRLINE EXCEPTION ROWS — Square Architectural Ledger (zero rounded side-tab) */
+  .ex-entry {
+    padding: 24px 0 26px;
+    padding-inline-start: 20px;
+    border-top: 1px solid var(--rule);
+    border-inline-start: 4px solid var(--vermilion);
+    margin-top: 12px;
+    transition: border-color .15s;
+  }
+  .ex-entry:first-child { margin-top: 6px; }
+  .ex-entry.advisory { border-inline-start-color: var(--ochre-bar); }
+  .ex-entry.advisory.compact { padding: 14px 0; padding-inline-start: 20px; }
+  .ex-entry.ready { border-inline-start-color: var(--clear); }
+  .ex-entry.has-err { background: var(--vermilion-bg-err); padding-inline-end: 16px; }
+
+  .ex-top {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .ex-route-col .rb-id {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 28px; font-weight: 800; letter-spacing: -.04em; line-height: 1;
+    color: var(--ink);
+  }
+  .ex-route-col .rb-driver { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-top: 6px; }
+  .ex-route-col .rb-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .ex-route-col .rb-hold { font-size: 12.5px; font-weight: 600; color: var(--vermilion); margin-top: 4px; }
+  .ex-entry.advisory .ex-route-col .rb-hold { color: var(--clear); }
+
+  .ex-body-col { min-width: 0; }
+  .ex-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  .ex-title {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; color: var(--ink);
+  }
+  .ex-detail { margin: 5px 0 0; font-size: 14px; color: var(--ink-2); max-width: 62ch; }
+
+  .guard-note {
+    margin-top: 12px; padding: 9px 12px; border-radius: var(--r-sm);
+    background: var(--limestone); font-size: 13px; color: var(--ink-2);
+    max-width: 64ch;
+  }
+  .guard-note strong { color: var(--ink); }
+
+  .ex-controls { margin-top: 18px; }
+  .ctrl-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .ctrl-lbl { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+
+  .seg-group {
+    display: inline-flex;
+    background: var(--limestone);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-sm);
+    padding: 3px; gap: 3px;
+  }
+  .seg-btn {
+    border: none; background: transparent; color: var(--ink-2);
+    padding: 8px 14px; border-radius: 3px;
+    font-size: 13px; font-weight: 600; cursor: pointer; min-height: 40px;
+  }
+  .seg-btn:hover { color: var(--ink); background: rgba(14,59,44,.06); }
+  .seg-btn[aria-pressed="true"] { background: var(--spruce); color: #FFFFFF; }
+  .seg-btn.esc-opt[aria-pressed="true"] { background: var(--plum); color: #FFFFFF; }
+  .seg-btn.res-opt[aria-pressed="true"] { background: var(--clear); color: #FFFFFF; }
+
+  .esc-owner-tag {
+    display: none; font-size: 12.5px; font-weight: 600; color: var(--plum);
+    padding: 5px 10px; background: var(--plum-soft); border: 1px solid var(--plum-rule);
+    border-radius: var(--r-sm);
+  }
+  .esc-owner-tag.show { display: inline-flex; align-items: center; }
+
+  .qchips-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .qchips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .qchip {
+    border: 1px solid var(--rule-strong); background: var(--chalk); color: var(--ink);
+    padding: 8px 12px; border-radius: var(--r-sm);
+    font-size: 12.5px; font-weight: 500; cursor: pointer; min-height: 40px;
+    text-align: start; max-width: 100%; white-space: normal; line-height: 1.35;
+  }
+  .qchip:hover { background: var(--limestone); border-color: var(--spruce); }
+  .qchip.used { background: var(--spruce); color: #FFFFFF; border-color: var(--spruce); }
+
+  .note-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
+  .note-label { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .field-help { margin: 0 0 7px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .char-hint { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .char-hint.short { color: var(--ochre); }
+  .char-hint.ok { color: var(--clear); }
+
+  .note-in {
+    width: 100%; min-height: 70px; resize: vertical;
+    padding: 10px 13px; border-radius: var(--r-sm);
+    border: 1.5px solid var(--rule-strong);
+    font-size: 14px; color: var(--ink); background: #FFFFFF;
+    line-height: 1.5;
+  }
+  .note-in:focus-visible { outline: 2.5px solid var(--spruce); outline-offset: 1px; border-color: var(--spruce); }
+  .ex-entry.has-err .note-in { border-color: var(--vermilion); }
+
+  .err-msg { display: none; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--vermilion); }
+  .ex-entry.has-err .err-msg, .sp-field.has-err .err-msg { display: block; }
+
+  /* Compact Advisory Row */
+  .adv-compact {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .adv-compact-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-2); }
+  .adv-rt { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 15px; color: var(--ink); }
+
+  /* All-clear state (full 1px border — zero side-tab) */
+  .clear-hero {
+    background: var(--clear-soft); border: 1px solid var(--clear-rule);
+    padding: 20px 22px; margin: 12px 0 22px; border-radius: var(--r-sm);
+  }
+  .clear-hero h3 { margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; color: var(--spruce); }
+  .clear-hero p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+  /* General Shift Note */
+  .gen-block {
+    margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--rule);
+  }
+  .gen-block label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+  .gen-block .note-in { min-height: 58px; }
+
+  /* ==================== RIGHT SIGNAL SPRUCE SIGN-OFF CONSOLE ==================== */
+  .spruce-rail {
+    background: var(--spruce);
+    color: #FFFFFF;
+    padding: 32px 28px 48px;
+    display: flex; flex-direction: column;
+  }
+  .rail-sticky { position: sticky; top: 84px; }
+
+  .rail-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    padding-bottom: 18px; margin-bottom: 20px;
+    border-bottom: 1px solid var(--spruce-line);
+  }
+  .rail-head h2 {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 22px; font-weight: 700; letter-spacing: -.025em; color: #FFFFFF;
+  }
+  .due-tag { font-size: 13px; font-weight: 600; color: var(--hivis); }
+
+  /* Readiness Meter */
+  .meter-wrap { margin-bottom: 22px; }
+  .meter-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 13px; color: var(--spruce-muted); margin-bottom: 8px; font-weight: 500;
+  }
+  .meter-top b { color: #FFFFFF; font-weight: 700; }
+  .meter-bar {
+    height: 7px; background: var(--spruce-mid); border-radius: 3px;
+    overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%; width: 33%; background: var(--hivis);
+    transition: width .22s ease;
+  }
+
+  .sp-checklist {
+    list-style: none; margin: 0 0 24px; padding: 0;
+    border-top: 1px solid var(--spruce-line);
+  }
+  .sp-checklist li {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--spruce-line);
+    font-size: 13.5px; color: var(--spruce-ink);
+  }
+  .sp-l { display: flex; align-items: center; gap: 10px; }
+  .sp-dot {
+    width: 20px; height: 20px; border-radius: 999px;
+    display: grid; place-items: center; font-size: 11px; font-weight: 700;
+    background: var(--spruce-mid); color: var(--spruce-muted); flex-shrink: 0;
+  }
+  .sp-checklist li.ck-ok .sp-dot { background: rgba(200,241,105,.2); color: var(--hivis); }
+  .sp-checklist li.ck-err .sp-dot { background: rgba(240,82,72,.28); color: var(--spruce-err-icon); }
+  .sp-checklist li.ck-err { color: var(--spruce-err-ink); }
+
+  .sp-field { margin-bottom: 20px; }
+  .sp-field label { display: block; font-size: 13px; font-weight: 600; color: var(--spruce-ink); margin-bottom: 7px; }
+  .sp-select {
+    width: 100%; padding: 10px 12px; border-radius: var(--r-sm);
+    border: 1.5px solid var(--spruce-line); background: var(--spruce-mid); color: #FFFFFF;
+    font-size: 14px; min-height: 44px;
+  }
+  .sp-select option, .sp-select optgroup { background: var(--spruce); color: #FFFFFF; }
+  .sp-field.has-err .sp-select { border-color: var(--spruce-err-border); }
+  .sp-field .err-msg { color: var(--spruce-err-ink); }
+  .sp-roster { display: block; margin-top: 7px; font-size: 12.5px; color: var(--hivis); font-weight: 500; }
+
+  .sp-offshift {
+    display: none; margin-top: 10px; padding: 11px 13px; border-radius: var(--r-sm);
+    background: rgba(245,158,11,.14); border: 1px solid rgba(251,191,36,.45);
+    font-size: 13px; color: var(--spruce-warn-ink); line-height: 1.45;
+  }
+  .sp-offshift.show { display: block; }
+
+  .sp-rail-err {
+    display: none; margin-bottom: 16px; padding: 12px 14px;
+    border-radius: var(--r-sm); background: rgba(200,40,29,.28);
+    border: 1px solid rgba(252,165,165,.5); color: var(--spruce-err-soft);
+    font-size: 13px; line-height: 1.45;
+  }
+  .sp-rail-err.show { display: block; }
+  .rail-err-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .err-jump {
+    background: rgba(255,255,255,.12); border: 1px solid rgba(254,202,202,.45); color: #FFFFFF;
+    border-radius: var(--r-sm); padding: 7px 11px; min-height: 36px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .err-jump:hover { background: var(--vermilion); border-color: var(--vermilion); }
+
+  .signoff-btn {
+    width: 100%; padding: 14px 18px; font-size: 15px; font-weight: 700;
+    min-height: 50px; white-space: normal; text-align: center; line-height: 1.3;
+  }
+  .signoff-btn.pending {
+    background: var(--spruce-mid); color: var(--spruce-ink); border: 1px solid var(--spruce-line);
+  }
+  .signoff-btn.pending:hover { background: var(--spruce-hover); color: #FFFFFF; }
+  .sp-async {
+    margin: 13px 0 0; font-size: 12.5px; color: var(--spruce-muted); line-height: 1.5;
+  }
+
+  @media (min-width: 981px) {
+    #mobile-err-banner { display: none !important; }
+  }
+  .mobile-bar { display: none; }
+
+  /* ==================== SCREEN 3: FULL-BLEED SIGNED WAYBILL ==================== */
+  .wb-header {
+    background: var(--spruce);
+    color: #FFFFFF;
+    padding: 36px 32px 32px;
+    border-bottom: 4px solid var(--hivis);
+  }
+  .wb-header-inner {
+    max-width: 1020px; margin: 0 auto;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  }
+  .wb-header h1 {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(28px, 3.2vw, 38px); font-weight: 800; letter-spacing: -.03em; line-height: 1.08;
+    color: #FFFFFF;
+  }
+  .wb-header p { margin: 8px 0 0; font-size: 14.5px; color: var(--spruce-copy); }
+  .wb-delivery {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 12px; font-size: 13.5px; font-weight: 600; color: var(--hivis);
+  }
+
+  .seal {
+    border: 1.5px solid var(--hivis);
+    border-radius: var(--r-sm);
+    padding: 12px 16px;
+    text-align: end;
+    background: rgba(200,241,105,.07);
+    flex-shrink: 0;
+  }
+  .seal-kicker { display: block; font-size: 12px; font-weight: 700; color: var(--hivis); }
+  .seal-id {
+    display: block; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 17px; font-weight: 700; color: #FFFFFF; margin-top: 2px; letter-spacing: -.01em;
+  }
+  .seal-ts { display: block; font-size: 12px; color: var(--spruce-muted); margin-top: 2px; }
+
+  .wb-body { max-width: 1020px; margin: 0 auto; padding: 28px 32px 64px; }
+
+  .wb-flags { margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .wb-flags:empty { display: none; }
+
+  .wb-meta-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 32px;
+  }
+  .wb-cell {
+    padding: 18px 20px;
+    border-inline-end: 1px solid var(--rule);
+  }
+  .wb-cell:first-child { padding-inline-start: 0; }
+  .wb-cell:last-child { border-inline-end: none; }
+  .wb-cell span { display: block; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .wb-cell b {
+    display: block; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 19px; font-weight: 700; color: var(--ink); margin-top: 4px; letter-spacing: -.015em;
+  }
+  .wb-cell small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .wb-sec { padding: 0 0 28px; margin-bottom: 28px; border-bottom: 1px solid var(--rule); }
+  .wb-sec h2 {
+    margin: 0 0 14px; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px; font-weight: 700; letter-spacing: -.02em;
+  }
+  .rec-row {
+    padding: 15px 0; border-top: 1px solid var(--rule);
+    display: grid; grid-template-columns: 145px minmax(0, 1fr) auto; gap: 18px; align-items: start;
+  }
+  .rec-row:first-of-type { border-top: none; padding-top: 2px; }
+  .rec-row p { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); max-width: 62ch; }
+
+  .add-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .add-list { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .add-row {
+    padding: 11px 14px;
+    background: var(--limestone);
+    border-inline-start: 3px solid var(--spruce); font-size: 13.5px;
+  }
+  .add-row time { font-size: 12px; color: var(--muted); display: block; margin-bottom: 3px; }
+  .add-form { display: none; margin-top: 14px; flex-direction: column; gap: 6px; }
+  .add-form.open { display: flex; }
+  .add-label { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .add-input-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .add-form input {
+    flex: 1; min-width: 240px; padding: 10px 12px; border-radius: var(--r-sm);
+    border: 1.5px solid var(--rule-strong); background: #FFFFFF; font-size: 14px; min-height: 44px;
+  }
+
+  .wb-foot {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .copy-ok { font-size: 13px; font-weight: 600; color: var(--clear); display: none; }
+  .copy-ok.show { display: inline; }
+
+  /* ==================== QUARANTINED PROTOTYPE DOCK ==================== */
+  .proto-dock {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    min-height: 48px;
+    background: var(--spruce-dock); color: var(--spruce-muted);
+    border-top: 1px solid var(--spruce-line);
+    padding: 6px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 12.5px;
+  }
+  .proto-left { display: flex; align-items: center; gap: 10px; }
+  .proto-label { font-size: 12px; font-weight: 600; color: var(--hivis); }
+  .proto-sim { display: inline-flex; gap: 6px; }
+  .proto-sim button {
+    border: 1px solid var(--spruce-line); background: var(--spruce); color: var(--spruce-ink);
+    padding: 6px 12px; border-radius: var(--r-sm); font-size: 12px; font-weight: 600;
+    cursor: pointer; min-height: 36px; white-space: nowrap;
+  }
+  .proto-sim button.on { background: var(--hivis); color: var(--spruce); border-color: var(--hivis); }
+  .proto-reset {
+    border: 1px solid var(--spruce-line); background: transparent; color: var(--spruce-ink);
+    padding: 6px 12px; border-radius: var(--r-sm); font-size: 12px; font-weight: 600;
+    cursor: pointer; min-height: 36px; white-space: nowrap;
+  }
+  .proto-reset:hover { background: var(--spruce-mid); color: #FFFFFF; }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 1120px) {
+    .brand-depot, .nav-steps { display: none; }
+    .mobile-step-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--limestone); border-bottom: 1px solid var(--rule);
+      padding: 8px 20px; font-size: 13px; font-weight: 600; color: var(--ink);
+    }
+  }
+  @media (max-width: 980px) {
+    .split-workbench { grid-template-columns: 1fr; }
+    .triage-pane { max-width: none; margin: 0; padding: 24px 24px 36px; }
+    .spruce-rail { padding: 28px 24px 48px; }
+    .rail-sticky { position: static; }
+    .wb-meta-grid { grid-template-columns: repeat(2, 1fr); }
+    .wb-cell { padding: 14px 14px 14px 0; border-inline-end: none; border-bottom: 1px solid var(--rule); }
+    .cleared-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    html, body { overflow-x: clip; }
+    body { padding-bottom: 126px; }
+    .topbar { padding-inline: 12px; height: 50px; gap: 6px; }
+    .brand { font-size: 13.5px; gap: 7px; min-width: 0; }
+    .op-user { display: none; }
+    .shift-pill { font-size: 11px; padding: 3px 7px; gap: 5px; }
+    .mobile-step-strip { padding: 8px 14px; }
+    .stage-band, .wb-header { padding: 22px 16px; }
+    .stage-cta { align-items: stretch; width: 100%; }
+    .stage-cta .btn { width: 100%; }
+    .sheet-wrap, .wb-body { padding: 20px 16px 40px; }
+    .split-workbench { display: block; width: 100%; }
+    .triage-pane { padding: 18px 14px 28px; width: 100%; min-width: 0; }
+    .spruce-rail { padding: 24px 14px 44px; width: 100%; }
+    .triage-head h1 { font-size: 24px; }
+    .ex-entry { padding: 18px 0 20px; padding-inline-start: 12px; min-width: 0; }
+    .ex-top { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .ex-route-col { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px; }
+    .ex-route-col .rb-id { font-size: 22px; }
+    .ex-route-col .rb-driver, .ex-route-col .rb-meta, .ex-route-col .rb-hold { margin-top: 0; }
+    .ex-head { flex-direction: column; gap: 6px; }
+    .seg-group { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .seg-btn { min-height: 44px; padding: 8px 6px; text-align: center; font-size: 12.5px; }
+    .qchip { min-height: 44px; padding: 8px 10px; width: 100%; }
+    .filter-tabs button { min-height: 44px; }
+    .cleared-grid, .wb-meta-grid, .rec-row { grid-template-columns: 1fr; }
+    .rec-row { gap: 6px; }
+    table.manifest th:nth-child(4), table.manifest td:nth-child(4) { display: none; }
+    table.manifest th, table.manifest td { padding: 11px 10px; }
+
+    /* Sticky mobile sign-off bar cleanly above 48px prototype dock */
+    .mobile-bar.show {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 48px; z-index: 35;
+      background: var(--spruce); color: #FFFFFF;
+      border-top: 1px solid var(--spruce-line);
+      padding: 10px 12px;
+    }
+    .mb-status { font-size: 12.5px; font-weight: 600; color: #FFFFFF; line-height: 1.25; min-width: 0; }
+    .mb-status small { display: block; font-weight: 400; color: var(--spruce-muted); font-size: 11.5px; }
+    .mb-status.err { color: var(--spruce-err-ink); }
+    .mobile-bar .btn-sm { padding: 8px 12px; font-size: 12.5px; flex-shrink: 0; min-height: 40px; }
+    .proto-dock { padding: 6px 8px; gap: 6px; overflow-x: auto; flex-wrap: nowrap; }
+    .proto-label { display: none; }
+    .proto-sim { gap: 4px; }
+    .proto-sim button, .proto-reset { padding: 5px 7px; font-size: 11px; min-height: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar spruce-zone">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true"><path d="M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z" fill="currentColor"/></svg></div>
+    <span>RouteLogic Velocity</span>
+    <span class="brand-depot">Depot North</span>
+  </div>
+
+  <nav class="nav-steps" aria-label="Shift workflow">
+    <span class="nstep done" id="step-assign"><span class="ndot">✓</span>Assign routes</span>
+    <span class="nsep">/</span>
+    <span class="nstep done" id="step-comp"><span class="ndot">✓</span>Compliance</span>
+    <span class="nsep">/</span>
+    <span class="nstep active" id="step-handoff"><span class="ndot">3</span>Shift handoff</span>
+    <span class="nsep">/</span>
+    <span class="nstep" id="step-report"><span class="ndot">4</span>Daily report</span>
+  </nav>
+
+  <div class="top-right">
+    <span class="shift-pill tabnum"><span class="s-led" id="chrome-dot"></span><span id="chrome-shift-lbl">Shift A (06:00–14:00)</span></span>
+    <div class="op-user">
+      <div class="op-avatar">JS</div>
+      <span>Justyna S.</span>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-step-strip">
+  <span id="steps-mobile">Step 3 of 4: Shift handoff</span>
+  <span class="tabnum" id="subbar-shift-time">Due 14:00</span>
+</div>
+
+<!-- ==================== SCREEN 1: DISPATCH BOARD ==================== -->
+<section class="screen active" id="screen-1" aria-labelledby="s1-h1">
+
+  <div class="alert-band" id="s1-stale-banner" role="alert">
+    <div class="alert-inner">
+      <svg class="alert-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5L14.5 13.5H1.5L8 1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6V9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.5" r=".85" fill="currentColor"/></svg>
+      <div>
+        <span class="sr-only">Warning: </span>
+        <strong>Compliance sync is 22 minutes old.</strong>
+        <span>Live status feeds last updated at 13:24. Unverified holds cannot be auto-cleared during handoff.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-band spruce-zone" id="s1-hero">
+    <div class="stage-inner">
+      <div class="stage-top">
+        <div class="stage-copy">
+          <div class="stage-time tabnum" id="s1-kicker">Shift A closes in 14 min (14:00 changeover to Shift B)</div>
+          <h1 id="s1-h1" tabindex="-1">Shift A dispatch board</h1>
+          <p id="s1-hero-desc">Your shift snapshot is already pulled from live route and compliance feeds. Review open holds below and lock the handoff for Shift B.</p>
+        </div>
+        <div class="stage-cta">
+          <button class="btn btn-hivis" id="btn-start" type="button">Start Shift A handoff</button>
+          <span class="stage-cta-note" id="s1-cta-hint">Delivers straight to Shift B's 14:00 banner</span>
+        </div>
+      </div>
+
+      <div class="fleet-bar-wrap">
+        <div class="fleet-legend">
+          <div class="fleet-counts tabnum">
+            <span class="fc-item"><span class="fc-shape sw-clear" id="sw-ok" aria-hidden="true"><svg class="st-ico" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span><strong id="kpi-ok">15</strong> <span id="kpi-ok-lbl">cleared and compliant</span></span>
+            <span class="fc-item"><span class="fc-shape sw-crit" aria-hidden="true"><svg class="st-ico" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><strong id="kpi-crit">2</strong> critical holds</span>
+            <span class="fc-item"><span class="fc-shape sw-adv" aria-hidden="true"><svg class="st-ico" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg></span><strong id="kpi-adv">1</strong> advisory</span>
+          </div>
+          <span class="fleet-total tabnum" id="kpi-total-lbl">18 active routes in Shift A</span>
+        </div>
+        <div class="comp-track" aria-hidden="true">
+          <div class="comp-seg seg-clear" id="seg-ok" style="width:83.3%"></div>
+          <div class="comp-seg seg-crit" id="seg-crit" style="width:11.1%"></div>
+          <div class="comp-seg seg-adv" id="seg-adv" style="width:5.6%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-wrap">
+    <div class="sheet-head">
+      <div>
+        <h2>Shift A route manifest</h2>
+        <span class="sheet-sub tabnum" id="s1-subtitle">18 active routes, synced 3 min ago</span>
+      </div>
+      <div class="filter-tabs" role="group" aria-label="Filter routes">
+        <button type="button" data-f="all" aria-pressed="true" id="f-all">All (18)</button>
+        <button type="button" data-f="ex" aria-pressed="false" id="f-ex">Exceptions (3)</button>
+        <button type="button" data-f="ok" aria-pressed="false" id="f-ok">Cleared (15)</button>
+      </div>
+    </div>
+
+    <table class="manifest">
+      <thead>
+        <tr>
+          <th>Route and note</th>
+          <th>Driver</th>
+          <th>Compliance</th>
+          <th>Stops</th>
+          <th>Handoff status</th>
+        </tr>
+      </thead>
+      <tbody id="board-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== SCREEN 2: SPLIT WORKBENCH ==================== -->
+<section class="screen" id="screen-2" aria-labelledby="s2-h1">
+  <div class="split-workbench">
+
+    <!-- Left Chalk Paper Hairline Workbench -->
+    <div class="triage-pane">
+      <button class="back-link" id="btn-back" type="button">Back to dispatch board</button>
+
+      <div class="triage-head">
+        <h1 id="s2-h1" tabindex="-1">Shift A exception triage</h1>
+        <p>Add an action note for every critical hold below. Cleared routes transfer automatically.</p>
+        <p class="req-legend"><span class="req-star" aria-hidden="true">*</span> Required fields before sign-off</p>
+      </div>
+
+      <div class="inline-alert" id="stale-banner" role="alert">
+        <svg class="alert-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5L14.5 13.5H1.5L8 1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6V9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.5" r=".85" fill="currentColor"/></svg>
+        <div class="inline-alert-body">
+          <strong><span class="sr-only">Warning: </span>Compliance sync is 22 minutes old</strong>
+          <span>Live compliance feeds last refreshed at 13:24. Automatic clearance is paused, and stale sync status will be stamped onto the audit record.</span>
+        </div>
+      </div>
+
+      <div class="inline-alert red" id="mobile-err-banner" role="alert">
+        <svg class="alert-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.2" r=".85" fill="currentColor"/></svg>
+        <div class="inline-alert-body">
+          <strong><span class="sr-only">Error: </span>Action needed before sign-off</strong>
+          <span id="mobile-err-text"></span>
+        </div>
+      </div>
+
+      <!-- Collapsed Cleared Routes Drawer (FR-2) -->
+      <div class="cleared-well">
+        <div class="cw-head">
+          <div class="cw-left">
+            <span class="tag t-ok" id="cleared-badge">Auto-verified</span>
+            <span id="cleared-summary">15 routes cleared and compliant</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btn-toggle-cleared" type="button" aria-expanded="false" aria-controls="cleared-wrap">Show routes</button>
+        </div>
+        <div class="cleared-grid" id="cleared-wrap"></div>
+      </div>
+
+      <div class="sec-bar">
+        <h2 id="ex-heading">Open exceptions (3)</h2>
+        <span id="ex-sub">2 critical holds need an action note before sign-off</span>
+      </div>
+
+      <div id="ex-container"></div>
+
+      <div class="gen-block">
+        <label for="gen-note">General Shift B note <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+        <p class="field-help" id="help-gen-note">Dock gate updates, weather alerts, or depot-wide notes for Shift B.</p>
+        <textarea class="note-in" id="gen-note" aria-describedby="help-gen-note"></textarea>
+      </div>
+    </div>
+
+    <!-- Right Full-Height Signal Spruce Sign-Off Panel -->
+    <aside class="spruce-rail spruce-zone" aria-label="Handoff sign-off panel">
+      <div class="rail-sticky">
+        <div class="rail-head">
+          <h2>Shift B sign-off</h2>
+          <span class="due-tag tabnum">Due 14:00</span>
+        </div>
+
+        <div class="meter-wrap">
+          <div class="meter-top">
+            <span>Handoff readiness</span>
+            <b class="tabnum" id="meter-pct">2 of 4 checks</b>
+          </div>
+          <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+        </div>
+
+        <ul class="sp-checklist tabnum">
+          <li id="ck-auto" class="ck-ok">
+            <span class="sp-l"><span class="sp-dot">✓</span><span id="ck-auto-lbl">Snapshot loaded</span></span>
+            <span style="color:var(--hivis);font-weight:600" id="ck-auto-val">18/18</span>
+          </li>
+          <li id="ck-crit">
+            <span class="sp-l"><span class="sp-dot" id="ck-crit-dot">!</span><span>Critical notes</span></span>
+            <span style="font-weight:600" id="ck-crit-val">0/2</span>
+          </li>
+          <li id="ck-lead" class="ck-ok">
+            <span class="sp-l"><span class="sp-dot" id="ck-lead-dot">✓</span><span>Incoming lead</span></span>
+            <span style="font-weight:600;color:var(--hivis)" id="ck-lead-val">Maya Lin</span>
+          </li>
+        </ul>
+
+        <div class="sp-field" id="field-lead">
+          <label for="incoming-select">Incoming Shift B coordinator <span class="req-star" aria-hidden="true">*</span></label>
+          <select class="sp-select" id="incoming-select" required aria-required="true" aria-describedby="roster-hint lead-err-msg">
+            <option value="">Select incoming coordinator…</option>
+            <optgroup label="Scheduled for Shift B (14:00)">
+              <option value="maya" data-id="FC-118" data-name="Maya Lin" data-off="0" selected>Maya Lin (Shift B scheduled)</option>
+            </optgroup>
+            <optgroup label="Off-shift backup">
+              <option value="elena" data-id="FC-204" data-name="Elena Ruiz" data-off="1">Elena Ruiz (off-shift today)</option>
+              <option value="jonas" data-id="FC-131" data-name="Jonas Ek" data-off="1">Jonas Ek (off-shift today)</option>
+            </optgroup>
+          </select>
+          <span class="sp-roster" id="roster-hint">Pre-selected from today's Shift B roster</span>
+          <div class="sp-offshift" id="offshift-warn" role="status"></div>
+          <div class="err-msg" id="lead-err-msg">Select who is taking over Shift B before signing off.</div>
+        </div>
+
+        <div class="sp-rail-err" id="rail-err" role="alert">
+          <div id="rail-err-msg"></div>
+          <div class="rail-err-links" id="rail-err-links"></div>
+        </div>
+
+        <button class="btn btn-hivis signoff-btn" id="btn-signoff" type="button">Lock and sign off Shift A</button>
+        <p class="sp-async">One-way async sign-off locks the audit record immediately without waiting for Shift B to log in.</p>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- ==================== SCREEN 3: SIGNED HANDOFF WAYBILL ==================== -->
+<section class="screen" id="screen-3" aria-labelledby="s3-h1">
+  <div class="wb-header spruce-zone">
+    <div class="wb-header-inner">
+      <div>
+        <h1 id="s3-h1" tabindex="-1">Shift A handoff record</h1>
+        <p id="rec-sub">Signed off and locked as an immutable audit record.</p>
+        <div class="wb-delivery" id="rec-delivery">Queued for Maya Lin's 14:00 Shift B banner and push notification sent</div>
+      </div>
+      <div class="seal tabnum">
+        <span class="seal-kicker">Signed and locked</span>
+        <span class="seal-id" id="rec-audit-id">AUD-20261202-SHIFTA-0000</span>
+        <span class="seal-ts" id="rec-audit-ts">Immutable record</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wb-body">
+    <div class="wb-flags" id="rec-flags"></div>
+
+    <div class="wb-meta-grid tabnum">
+      <div class="wb-cell">
+        <span>Outgoing coordinator</span>
+        <b id="rec-out">Justyna S.</b>
+        <small>ID FC-104</small>
+      </div>
+      <div class="wb-cell">
+        <span>Incoming coordinator</span>
+        <b id="rec-in">Maya Lin</b>
+        <small id="rec-in-id">ID FC-118, scheduled</small>
+      </div>
+      <div class="wb-cell">
+        <span>Routes accounted</span>
+        <b id="rec-routes">18 / 18</b>
+        <small id="rec-routes-sub">15 cleared, 3 exceptions</small>
+      </div>
+      <div class="wb-cell">
+        <span>Handoff duration</span>
+        <b id="rec-dur">48s</b>
+        <small id="rec-signed-at">Signed</small>
+      </div>
+    </div>
+
+    <div class="wb-sec">
+      <h2>Recorded exception decisions</h2>
+      <div id="rec-items"></div>
+      <div id="rec-gen-wrap" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)">
+        <span style="font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">General Shift B note</span>
+        <p id="rec-gen-text" style="margin:0;font-size:14px;color:var(--ink)"></p>
+      </div>
+    </div>
+
+    <div class="wb-sec">
+      <div class="add-head">
+        <div>
+          <h2 style="margin-bottom:3px">Post-sign-off addenda</h2>
+          <span style="font-size:13px;color:var(--muted)">Original handoff is locked. Late updates append below with author and timestamp.</span>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btn-open-addendum" type="button">Append addendum</button>
+      </div>
+      <div class="add-list" id="addendum-list"></div>
+      <form class="add-form" id="add-form">
+        <label class="add-label" for="add-input">Addendum note</label>
+        <p class="field-help" id="help-add">Example: Driver Marcus confirmed sensor upload at 14:04.</p>
+        <div class="add-input-row">
+          <input type="text" id="add-input" aria-describedby="help-add">
+          <button class="btn btn-spruce btn-sm" id="btn-save-addendum" type="submit">Append</button>
+          <button class="btn btn-ghost btn-sm" id="btn-cancel-addendum" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="wb-foot">
+      <button class="btn btn-spruce" id="btn-return" type="button">Return to dispatch board</button>
+      <button class="btn btn-outline" id="btn-copy" type="button">Copy plain-text recap</button>
+      <span class="copy-ok" id="copy-ok" role="status">Copied to clipboard</span>
+    </div>
+  </div>
+</section>
+
+<!-- Sticky Mobile Action Bar (Screen 2 only on <=640px) -->
+<div class="mobile-bar spruce-zone" id="mobile-bar" aria-label="Quick sign-off bar">
+  <div class="mb-status" id="mb-status">0 of 2 critical notes</div>
+  <button class="btn btn-hivis btn-sm" id="btn-mobile-signoff" type="button">Sign off</button>
+</div>
+
+<!-- Quarantined Prototype Controls Dock -->
+<footer class="proto-dock spruce-zone" aria-label="Prototype test controls">
+  <div class="proto-left">
+    <span class="proto-label">Prototype scenarios</span>
+    <div class="proto-sim" role="group" aria-label="Test scenarios">
+      <button type="button" class="on" data-sc="standard" tabindex="-1">3 exceptions</button>
+      <button type="button" data-sc="clear" tabindex="-1">All clear (0)</button>
+      <button type="button" data-sc="stale" tabindex="-1">Stale sync (22m)</button>
+    </div>
+  </div>
+  <div class="proto-right" style="display:flex;align-items:center;gap:8px;">
+    <a class="proto-reset" href="./prd.html" style="text-decoration:none;display:inline-flex;align-items:center;">B3 PRD</a>
+    <a class="proto-reset" href="./roadmap.html" style="text-decoration:none;display:inline-flex;align-items:center;">Roadmap</a>
+    <button type="button" class="proto-reset" id="btn-reset" tabindex="-1">Reset demo</button>
+  </div>
+</footer>
+
+<script>
+const ALL_ROUTES = [
+  { id: 'RT-101', driver: 'S. Lindqvist', stops: '44/44', pct: 100 },
+  { id: 'RT-102', driver: 'J. Holm',      stops: '41/41', pct: 100 },
+  { id: 'RT-103', driver: 'A. Kovacs',    stops: '48/48', pct: 100 },
+  { id: 'RT-104', driver: 'D. Patel',     stops: '39/39', pct: 100 },
+  { id: 'RT-105', driver: 'M. Svensson',  stops: '46/46', pct: 100 },
+  { id: 'RT-106', driver: 'R. Novak',     stops: '42/42', pct: 100 },
+  { id: 'RT-107', driver: 'T. Berg',      stops: '40/40', pct: 100 },
+  { id: 'RT-108', driver: 'L. Silva',     stops: '45/45', pct: 100 },
+  { id: 'RT-109', driver: 'K. Osei',      stops: '43/43', pct: 100 },
+  { id: 'RT-110', driver: 'H. Park',      stops: '47/47', pct: 100 },
+  { id: 'RT-111', driver: 'N. Becker',    stops: '41/41', pct: 100 },
+  { id: 'RT-112', driver: 'Marcus Lind',  stops: '42/42', pct: 100 },
+  { id: 'RT-114', driver: 'C. Morales',   stops: '44/44', pct: 100 },
+  { id: 'RT-116', driver: 'P. Kowalski',  stops: '40/40', pct: 100 },
+  { id: 'RT-118', driver: 'E. Johansson', stops: '45/45', pct: 100 },
+  { id: 'RT-119', driver: 'Sofia Berg',   stops: '44/44', pct: 100 },
+  { id: 'RT-121', driver: 'F. Conti',     stops: '42/42', pct: 100 },
+  { id: 'RT-125', driver: 'Priya Nair',   stops: '41/41', pct: 100 }
+];
+
+const SCENARIOS = {
+  standard: {
+    stale: false,
+    syncText: '18 active routes, synced 3 min ago',
+    exceptions: [
+      {
+        id: 'RT-112', driver: 'Marcus Lind', stops: '38/42', pct: 90,
+        severity: 'critical', compliance: 'Temp log hold',
+        allowResolve: false,
+        guardReason: 'Cold-chain holds remain open until Compliance verifies the sensor upload. Carry over to Shift B or escalate.',
+        title: 'Cold-chain temperature log missing on Stop #39',
+        detail: 'Refrigerated pallet check did not sync from the vehicle sensor. Compliance hold is unverified.',
+        chips: [
+          { disp: 'carry', text: 'Shift B to verify sensor re-sync at 14:15' },
+          { disp: 'escalate', text: 'Depot Ops check needed; driver reported 3.2°C, awaiting sensor proof' }
+        ]
+      },
+      {
+        id: 'RT-119', driver: 'Sofia Berg', stops: '41/44', pct: 93,
+        severity: 'critical', compliance: 'Offline POD',
+        allowResolve: false,
+        guardReason: 'Offline Proof of Delivery cannot be marked resolved until the mobile POD syncs. Carry over or escalate.',
+        title: 'Proof of Delivery failed to sync (driver offline)',
+        detail: 'Stops #40–41 finished in an underground bay; mobile POD upload is still queued on device.',
+        chips: [
+          { disp: 'carry', text: 'Shift B to confirm POD upload once driver exits bay' },
+          { disp: 'escalate', text: 'Paper POD signed by receiver, needs manual ops verification' }
+        ]
+      },
+      {
+        id: 'RT-125', driver: 'Priya Nair', stops: '39/41', pct: 95,
+        severity: 'advisory', compliance: 'Verified',
+        allowResolve: true,
+        guardReason: '',
+        title: '14 min ETA slip on final two stops (ring-road traffic)',
+        detail: 'Within SLA tolerance; receiver was notified automatically.',
+        chips: [
+          { disp: 'carry', text: 'Monitoring ETA; no customer escalation expected' },
+          { disp: 'resolved', text: 'Driver cleared traffic and is on pace to finish by 13:55' }
+        ]
+      }
+    ]
+  },
+  clear: {
+    stale: false,
+    syncText: '18 active routes, synced 1 min ago',
+    exceptions: []
+  },
+  stale: {
+    stale: true,
+    syncText: '18 active routes, last compliance sync 22 min ago (stale)',
+    exceptions: [
+      {
+        id: 'RT-112', driver: 'Marcus Lind', stops: '38/42', pct: 90,
+        severity: 'critical', compliance: 'Stale (22m)',
+        allowResolve: false,
+        guardReason: 'Compliance feed is 22 min stale. Verbal confirmation cannot clear this hold; carry over or escalate.',
+        title: 'Cold-chain status unverified due to 22-min sync lag',
+        detail: 'Last sensor check arrived at 13:24. Automatic clearance is paused until the feed recovers.',
+        chips: [
+          { disp: 'carry', text: 'Shift B to re-check cold-chain status once sync recovers' },
+          { disp: 'escalate', text: 'Depot Ops alert for 22m sync outage affecting cold-chain check' }
+        ]
+      },
+      {
+        id: 'RT-119', driver: 'Sofia Berg', stops: '41/44', pct: 93,
+        severity: 'critical', compliance: 'Offline POD',
+        allowResolve: false,
+        guardReason: 'Offline POD cannot be auto-cleared. Carry over to Shift B or escalate.',
+        title: 'Proof of Delivery pending sync',
+        detail: 'Driver device has been offline since 13:22.',
+        chips: [
+          { disp: 'carry', text: 'Shift B to confirm POD upload after sync resumes' },
+          { disp: 'escalate', text: 'Paper POD signed, awaiting ops verification' }
+        ]
+      }
+    ]
+  }
+};
+
+const state = {
+  scenario: 'standard',
+  screen: 1,
+  filter: 'all',
+  exceptions: [],
+  clearedRoutes: [],
+  incoming: 'maya',
+  genNote: '',
+  startedAtMs: null,
+  signedOff: null,
+  addenda: [],
+  validatedOnce: false
+};
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+const STATUS_ICONS = {
+  ok:   '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>',
+  adv:  '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg>',
+  crit: '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  esc:  '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><polygon points="5,0.8 9.2,5 5,9.2 0.8,5" fill="currentColor"/></svg>',
+  neu:  '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="2.4" y1="7.6" x2="7.6" y2="2.4" stroke="currentColor" stroke-width="1.5"/></svg>'
+};
+
+function statusTagHTML(kind, text, extraAttr) {
+  const attr = extraAttr ? ` ${extraAttr}` : '';
+  return `<span class="tag t-${kind}"${attr}>${STATUS_ICONS[kind] || ''}${escapeHtml(text)}</span>`;
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getSelectedLead() {
+  const sel = $('#incoming-select');
+  const opt = sel.options[sel.selectedIndex];
+  if (!opt || !opt.value) return null;
+  return {
+    value: opt.value,
+    id: opt.dataset.id,
+    name: opt.dataset.name,
+    offShift: opt.dataset.off === '1'
+  };
+}
+
+function formatDuration(sec) {
+  const s = Math.max(1, Math.round(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m > 0 ? `${m}m ${String(r).padStart(2, '0')}s` : `${r}s`;
+}
+
+function formatAuditTimestamp(d) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const time = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  let tz = '';
+  try {
+    const parts = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' }).formatToParts(d);
+    tz = (parts.find(p => p.type === 'timeZoneName') || {}).value || '';
+  } catch (_) {}
+  return { date, time, tz, full: `${date} ${time}${tz ? ' ' + tz : ''}`, short: `${time}${tz ? ' ' + tz : ''}` };
+}
+
+function generateAuditId(d) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const ymd = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  const rand = Math.random().toString(16).slice(2, 6).toUpperCase();
+  return `AUD-${ymd}-SHIFTA-${rand}`;
+}
+
+function loadScenario(key, preserveScreen) {
+  state.scenario = key;
+  const sc = SCENARIOS[key];
+  const exIds = new Set(sc.exceptions.map(e => e.id));
+  state.exceptions = sc.exceptions.map(e => ({
+    ...e,
+    disposition: 'carry',
+    note: '',
+    expanded: e.severity === 'critical'
+  }));
+  state.clearedRoutes = ALL_ROUTES.filter(r => !exIds.has(r.id));
+  state.filter = 'all';
+  state.incoming = 'maya';
+  state.genNote = '';
+  state.startedAtMs = null;
+  state.signedOff = null;
+  state.addenda = [];
+  state.validatedOnce = false;
+
+  $('#incoming-select').value = 'maya';
+  $('#gen-note').value = '';
+  $('#field-lead').classList.remove('has-err');
+  $('#incoming-select').removeAttribute('aria-invalid');
+  $('#rail-err').classList.remove('show');
+  $('#mobile-err-banner').classList.remove('show');
+  $('#cleared-wrap').classList.remove('open');
+  $('#btn-toggle-cleared').setAttribute('aria-expanded', 'false');
+  $('#btn-toggle-cleared').textContent = 'Show routes';
+  $('#add-form').classList.remove('open');
+  $('#add-input').value = '';
+
+  $$('.proto-sim button').forEach(b => b.classList.toggle('on', b.dataset.sc === key));
+  $$('.filter-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === 'all' ? 'true' : 'false'));
+
+  renderS1();
+  renderS2();
+  updateLeadUI();
+  updateRail();
+  if (!preserveScreen) goScreen(1);
+}
+
+function goScreen(n) {
+  if (n === 2 && state.signedOff) n = 3;
+
+  state.screen = n;
+  $$('.screen').forEach(el => el.classList.remove('active'));
+  $(`#screen-${n}`).classList.add('active');
+
+  const s3 = $('#step-handoff');
+  const s4 = $('#step-report');
+  s4.className = 'nstep';
+  if (state.signedOff) {
+    s3.className = 'nstep done';
+    s3.innerHTML = '<span class="ndot">✓</span>Shift handoff';
+    $('#steps-mobile').textContent = 'Step 3 of 4: Handoff locked';
+    $('#chrome-dot').classList.add('locked');
+    $('#chrome-shift-lbl').textContent = 'Shift A (handed off)';
+    $('#subbar-shift-time').textContent = 'Signed off';
+  } else {
+    s3.className = 'nstep active';
+    s3.innerHTML = '<span class="ndot">3</span>Shift handoff';
+    $('#steps-mobile').textContent = 'Step 3 of 4: Shift handoff';
+    $('#chrome-dot').classList.remove('locked');
+    $('#chrome-shift-lbl').textContent = 'Shift A (06:00–14:00)';
+    $('#subbar-shift-time').textContent = 'Due 14:00';
+  }
+
+  if (n === 2 && !state.startedAtMs) {
+    state.startedAtMs = Date.now();
+  }
+
+  $('#mobile-bar').classList.toggle('show', n === 2);
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  const h1 = $(`#s${n}-h1`);
+  if (h1) h1.focus({ preventScroll: true });
+}
+
+/* ==================== SCREEN 1 ==================== */
+function renderS1() {
+  const sc = SCENARIOS[state.scenario];
+  const total = ALL_ROUTES.length;
+  const critCount = state.exceptions.filter(e => e.severity === 'critical').length;
+  const advCount = state.exceptions.filter(e => e.severity === 'advisory').length;
+  const okCount = state.clearedRoutes.length;
+
+  $('#s1-subtitle').textContent = sc.syncText;
+  $('#s1-stale-banner').classList.toggle('show', sc.stale && !state.signedOff);
+
+  const hero = $('#s1-hero');
+  hero.classList.toggle('locked', !!state.signedOff);
+  hero.classList.toggle('stale', sc.stale && !state.signedOff);
+
+  if (state.signedOff) {
+    $('#s1-kicker').textContent = `Audit locked (${state.signedOff.auditId})`;
+    $('#s1-h1').textContent = `Shift A handed off to ${state.signedOff.incomingName}`;
+    $('#s1-hero-desc').textContent = `Signed off at ${state.signedOff.ts.full}. The original handoff record is locked; open the receipt to review or append an addendum.`;
+    $('#btn-start').textContent = 'View handoff receipt';
+    $('#s1-cta-hint').textContent = 'Shift A sign-off is locked';
+  } else {
+    $('#s1-kicker').textContent = sc.stale
+      ? 'Shift A closes in 14 min (compliance sync delayed 22m)'
+      : 'Shift A closes in 14 min (14:00 changeover to Shift B)';
+    $('#s1-h1').textContent = state.exceptions.length === 0
+      ? 'All 18 routes cleared for handoff'
+      : 'Shift A dispatch board';
+    $('#s1-hero-desc').textContent = state.exceptions.length === 0
+      ? 'Zero active exceptions detected. Scheduled Shift B lead Maya Lin is pre-selected for immediate sign-off.'
+      : 'Your shift snapshot is already pulled from live route and compliance feeds. Review open holds below and lock the handoff for Shift B.';
+    $('#btn-start').textContent = state.exceptions.length === 0 ? 'Review and sign off' : 'Start Shift A handoff';
+    $('#s1-cta-hint').textContent = 'Delivers straight to Shift B\'s 14:00 banner';
+  }
+
+  $('#kpi-ok').textContent = okCount;
+  $('#kpi-ok-lbl').textContent = sc.stale ? 'last verified 22m ago' : 'cleared and compliant';
+  const swOk = $('#sw-ok');
+  swOk.className = `fc-shape ${sc.stale ? 'sw-stale' : 'sw-clear'}`;
+  swOk.innerHTML = sc.stale ? STATUS_ICONS.adv : STATUS_ICONS.ok;
+  $('#kpi-crit').textContent = critCount;
+  $('#kpi-adv').textContent = advCount;
+  $('#kpi-total-lbl').textContent = `${total} active routes in Shift A`;
+
+  $('#seg-ok').className = `comp-seg ${sc.stale ? 'seg-stale' : 'seg-clear'}`;
+  $('#seg-ok').style.width = `${(okCount / total) * 100}%`;
+  $('#seg-crit').style.width = `${(critCount / total) * 100}%`;
+  $('#seg-adv').style.width = `${(advCount / total) * 100}%`;
+
+  $('#f-all').textContent = `All (${total})`;
+  $('#f-ex').textContent = `Exceptions (${state.exceptions.length})`;
+  $('#f-ok').textContent = `Cleared (${okCount})`;
+
+  renderBoardTable();
+}
+
+function renderBoardTable() {
+  const sc = SCENARIOS[state.scenario];
+  const f = state.filter;
+  const rows = [];
+
+  if (f === 'all' || f === 'ex') {
+    state.exceptions.forEach(e => {
+      const isCrit = e.severity === 'critical';
+      const sevTag = isCrit
+        ? statusTagHTML('crit', 'Action note required')
+        : statusTagHTML('adv', 'Optional advisory');
+      const compColor = isCrit ? 'var(--vermilion)' : 'var(--clear)';
+      const compPrefix = e.compliance === 'Verified' ? '✓ ' : '';
+      rows.push(`
+        <tr class="${isCrit ? 'row-ex' : 'row-adv'}">
+          <td><span class="rt-code tabnum">${escapeHtml(e.id)}</span><span class="rt-note">${escapeHtml(e.title)}</span></td>
+          <td>${escapeHtml(e.driver)}</td>
+          <td><span style="font-weight:600;color:${compColor}">${compPrefix}${escapeHtml(e.compliance)}</span></td>
+          <td>
+            <div class="stop-cell tabnum">
+              <span>${escapeHtml(e.stops)}</span>
+              <span class="stop-track"><span class="stop-fill ${isCrit ? 'warn' : ''}" style="width:${e.pct}%"></span></span>
+            </div>
+          </td>
+          <td>${sevTag}</td>
+        </tr>
+      `);
+    });
+  }
+
+  if (f === 'ex' && state.exceptions.length === 0) {
+    rows.push(`<tr class="row-empty"><td colspan="5">No active exceptions. All 18 routes are cleared for handoff.</td></tr>`);
+  }
+
+  if (f === 'all' || f === 'ok') {
+    const showMax = f === 'ok' ? state.clearedRoutes.length : Math.min(4, state.clearedRoutes.length);
+    state.clearedRoutes.slice(0, showMax).forEach(r => {
+      const compCell = sc.stale
+        ? '<span style="color:var(--ochre);font-weight:600">Synced 22m ago</span>'
+        : '<span style="color:var(--clear);font-weight:600">✓ Verified</span>';
+      const statusCell = sc.stale
+        ? statusTagHTML('adv', 'Verify after sync')
+        : statusTagHTML('ok', 'Cleared');
+      rows.push(`
+        <tr>
+          <td><span class="rt-code tabnum">${escapeHtml(r.id)}</span></td>
+          <td>${escapeHtml(r.driver)}</td>
+          <td>${compCell}</td>
+          <td>
+            <div class="stop-cell tabnum">
+              <span>${escapeHtml(r.stops)}</span>
+              <span class="stop-track"><span class="stop-fill" style="width:100%"></span></span>
+            </div>
+          </td>
+          <td>${statusCell}</td>
+        </tr>
+      `);
+    });
+    const hidden = state.clearedRoutes.length - showMax;
+    if (hidden > 0) {
+      rows.push(`<tr class="row-more"><td colspan="5">+ ${hidden} more cleared routes in Shift A. Switch to Cleared (${state.clearedRoutes.length}) to inspect all.</td></tr>`);
+    }
+  }
+
+  $('#board-tbody').innerHTML = rows.join('');
+}
+
+/* ==================== SCREEN 2 ==================== */
+function isCritReady(e) {
+  return e.severity !== 'critical' || e.note.trim().length >= 8;
+}
+
+function getDispositionLabels(e) {
+  if (e.allowResolve) {
+    return [
+      { val: 'carry', label: 'Carry over to Shift B', cls: '' },
+      { val: 'resolved', label: 'Resolved before sign-off', cls: 'res-opt' }
+    ];
+  }
+  return [
+    { val: 'carry', label: 'Carry over to Shift B', cls: '' },
+    { val: 'escalate', label: 'Escalate to Ops Lead', cls: 'esc-opt' }
+  ];
+}
+
+function renderS2() {
+  const sc = SCENARIOS[state.scenario];
+  const okCount = state.clearedRoutes.length;
+
+  $('#stale-banner').classList.toggle('show', sc.stale);
+  const cBadge = $('#cleared-badge');
+  if (sc.stale) {
+    cBadge.className = 'tag t-adv';
+    cBadge.innerHTML = `${STATUS_ICONS.adv}Last verified 22m ago`;
+    $('#cleared-summary').textContent = `${okCount} routes had no holds at last sync (stale)`;
+  } else {
+    cBadge.className = 'tag t-ok';
+    cBadge.innerHTML = `${STATUS_ICONS.ok}Auto-verified`;
+    $('#cleared-summary').textContent = `${okCount} routes cleared and compliant`;
+  }
+
+  $('#cleared-wrap').innerHTML = state.clearedRoutes.map(r => `
+    <div class="cg-item tabnum">
+      <b>${escapeHtml(r.id)}</b>
+      <span style="color:var(--muted)">${escapeHtml(r.driver)}</span>
+      <span style="color:${sc.stale ? 'var(--ochre)' : 'var(--clear)'};font-weight:700">${sc.stale ? '22m' : '✓'}</span>
+    </div>
+  `).join('');
+
+  const exContainer = $('#ex-container');
+
+  if (state.exceptions.length === 0) {
+    $('#ex-heading').textContent = 'Open exceptions (0)';
+    $('#ex-sub').textContent = 'No action notes required';
+    exContainer.innerHTML = `
+      <div class="clear-hero">
+        <h3>All 18 routes cleared with zero open exceptions</h3>
+        <p>Every route in Shift A has verified compliance and synced PODs. Scheduled Shift B lead Maya Lin is pre-selected; select <strong>Lock and sign off to Maya Lin</strong> to finish.</p>
+      </div>
+    `;
+    return;
+  }
+
+  const critCount = state.exceptions.filter(e => e.severity === 'critical').length;
+  $('#ex-heading').textContent = `Open exceptions (${state.exceptions.length})`;
+  $('#ex-sub').textContent = `${critCount} critical hold${critCount === 1 ? '' : 's'} need an action note before sign-off`;
+
+  exContainer.innerHTML = state.exceptions.map(e => renderExEntryHTML(e)).join('');
+
+  state.exceptions.forEach(e => {
+    const ta = $(`#note-${e.id}`);
+    if (ta) ta.value = e.note;
+  });
+}
+
+function renderExEntryHTML(e) {
+  const isCrit = e.severity === 'critical';
+  const ready = isCritReady(e);
+  const disps = getDispositionLabels(e);
+
+  if (!isCrit && !e.expanded) {
+    return `
+      <article class="ex-entry advisory compact" id="ex-${e.id}" data-id="${e.id}">
+        <div class="adv-compact">
+          <div class="adv-compact-left">
+            ${statusTagHTML('adv', 'Optional advisory')}
+            <span class="adv-rt tabnum">${escapeHtml(e.id)}</span>
+            <strong>${escapeHtml(e.driver)}</strong>
+            <span>${escapeHtml(e.title)}</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm btn-expand-adv" data-id="${e.id}">Add optional note</button>
+        </div>
+      </article>
+    `;
+  }
+
+  const badgeHtml = isCrit
+    ? (ready
+        ? statusTagHTML('ok', 'Ready for handoff', 'data-role="badge"')
+        : statusTagHTML('crit', 'Action note required', 'data-role="badge"'))
+    : statusTagHTML('adv', 'Optional advisory', 'data-role="badge"');
+
+  const guardHtml = e.guardReason
+    ? `<div class="guard-note"><strong>Audit guard:</strong> ${escapeHtml(e.guardReason)}</div>`
+    : '';
+
+  const segBtns = disps.map(d => `
+    <button type="button" class="seg-btn ${d.cls}" data-id="${e.id}" data-val="${d.val}" aria-pressed="${e.disposition === d.val ? 'true' : 'false'}">${escapeHtml(d.label)}</button>
+  `).join('');
+
+  const chipsHtml = e.chips.map((c, idx) => {
+    const used = e.note.includes(c.text);
+    const tag = c.disp === 'escalate' ? 'Escalate: ' : (c.disp === 'resolved' ? 'Resolve: ' : 'Carry over: ');
+    return `<button type="button" class="qchip ${used ? 'used' : ''}" data-id="${e.id}" data-idx="${idx}" data-disp="${c.disp}">${tag}${escapeHtml(c.text)}</button>`;
+  }).join('');
+
+  const charCount = e.note.trim().length;
+  const charHint = isCrit
+    ? (charCount >= 8 ? `<span class="char-hint ok" data-role="ch">Note complete</span>`
+      : charCount > 0 ? `<span class="char-hint short tabnum" data-role="ch">${charCount} of 8 chars minimum</span>`
+      : `<span class="char-hint" data-role="ch">Minimum 8 characters</span>`)
+    : `<span class="char-hint" data-role="ch">Optional</span>`;
+
+  const helpText = isCrit
+    ? 'State what happened and what Shift B needs to check next (minimum 8 characters).'
+    : 'Optional context for the incoming Shift B coordinator.';
+
+  return `
+    <article class="ex-entry ${isCrit ? (ready ? 'ready' : '') : 'advisory'}" id="ex-${e.id}" data-id="${e.id}">
+      <div class="ex-top">
+        <div class="ex-route-col tabnum">
+          <div class="rb-id">${escapeHtml(e.id)}</div>
+          <div class="rb-driver">${escapeHtml(e.driver)}</div>
+          <div class="rb-meta">Stops ${escapeHtml(e.stops)}</div>
+          <div class="rb-hold">${escapeHtml(e.compliance)}</div>
+        </div>
+
+        <div class="ex-body-col">
+          <div class="ex-head">
+            <h3 class="ex-title">${escapeHtml(e.title)}</h3>
+            ${badgeHtml}
+          </div>
+          <p class="ex-detail">${escapeHtml(e.detail)}</p>
+          ${guardHtml}
+
+          <div class="ex-controls">
+            <div class="ctrl-row">
+              <div>
+                <span class="ctrl-lbl" id="dl-${e.id}">Handoff decision</span>
+                <div class="seg-group" role="group" aria-labelledby="dl-${e.id}">
+                  ${segBtns}
+                </div>
+              </div>
+              <div class="esc-owner-tag ${e.disposition === 'escalate' ? 'show' : ''}" data-role="esc-owner">Escalation owner: Depot Ops Lead (K. Berg)</div>
+            </div>
+
+            <span class="qchips-label">Quick action notes (appends and sets decision)</span>
+            <div class="qchips">${chipsHtml}</div>
+
+            <div class="note-head">
+              <label class="note-label" for="note-${e.id}">${isCrit ? 'Action note for Shift B <span class="req-star" aria-hidden="true">*</span>' : 'Optional note for Shift B'}</label>
+              ${charHint}
+            </div>
+            <p class="field-help" id="help-${e.id}">${helpText}</p>
+            <textarea class="note-in" id="note-${e.id}" data-id="${e.id}"${isCrit ? ' required aria-required="true"' : ''} aria-describedby="help-${e.id} err-${e.id}"></textarea>
+            <div class="err-msg" id="err-${e.id}">Add a brief handoff note for ${escapeHtml(e.id)} (at least 8 characters) so Shift B knows the next action.</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function syncCardInPlace(item) {
+  const card = $(`#ex-${item.id}`);
+  if (!card) return;
+  const isCrit = item.severity === 'critical';
+  const ready = isCritReady(item);
+
+  card.classList.toggle('ready', isCrit && ready);
+  if (ready) {
+    card.classList.remove('has-err');
+    const ta = $(`#note-${item.id}`);
+    if (ta) ta.removeAttribute('aria-invalid');
+  }
+
+  const badge = card.querySelector('[data-role="badge"]');
+  if (badge && isCrit) {
+    badge.className = ready ? 'tag t-ok' : 'tag t-crit';
+    badge.innerHTML = ready
+      ? `${STATUS_ICONS.ok}Ready for handoff`
+      : `${STATUS_ICONS.crit}Action note required`;
+  }
+
+  const ch = card.querySelector('[data-role="ch"]');
+  if (ch && isCrit) {
+    const len = item.note.trim().length;
+    if (len >= 8) {
+      ch.className = 'char-hint ok';
+      ch.textContent = 'Note complete';
+    } else if (len > 0) {
+      ch.className = 'char-hint short tabnum';
+      ch.textContent = `${len} of 8 chars minimum`;
+    } else {
+      ch.className = 'char-hint';
+      ch.textContent = 'Minimum 8 characters';
+    }
+  }
+
+  card.querySelectorAll('.seg-btn').forEach(btn => {
+    btn.setAttribute('aria-pressed', btn.dataset.val === item.disposition ? 'true' : 'false');
+  });
+
+  const escTag = card.querySelector('[data-role="esc-owner"]');
+  if (escTag) escTag.classList.toggle('show', item.disposition === 'escalate');
+
+  card.querySelectorAll('.qchip').forEach(btn => {
+    const chipObj = item.chips[Number(btn.dataset.idx)];
+    btn.classList.toggle('used', chipObj && item.note.includes(chipObj.text));
+  });
+}
+
+function updateLeadUI() {
+  const lead = getSelectedLead();
+  const warn = $('#offshift-warn');
+  const hint = $('#roster-hint');
+
+  if (!lead) {
+    warn.classList.remove('show');
+    hint.style.display = 'none';
+  } else if (lead.offShift) {
+    warn.innerHTML = `<span class="sr-only">Warning: </span>${escapeHtml(lead.name)} is off-shift today. Maya Lin is scheduled for Shift B. You can still sign off if ${escapeHtml(lead.name)} is covering; this override will be recorded on the audit receipt.`;
+    warn.classList.add('show');
+    hint.style.display = 'none';
+  } else {
+    warn.classList.remove('show');
+    hint.style.display = 'block';
+  }
+}
+
+function getBlockers() {
+  const missingCrit = state.exceptions.filter(e => e.severity === 'critical' && !isCritReady(e));
+  const lead = getSelectedLead();
+  return { missingCrit, missingLead: !lead, lead };
+}
+
+function updateRail() {
+  const { missingCrit, missingLead, lead } = getBlockers();
+  const crits = state.exceptions.filter(e => e.severity === 'critical');
+  const critDone = crits.length - missingCrit.length;
+  const sc = SCENARIOS[state.scenario];
+
+  $('#ck-auto-lbl').textContent = sc.stale ? 'Snapshot (stale 22m)' : 'Snapshot loaded';
+
+  const ckCrit = $('#ck-crit');
+  const critAllDone = missingCrit.length === 0;
+  ckCrit.className = critAllDone ? 'ck-ok' : (state.validatedOnce ? 'ck-err' : '');
+  $('#ck-crit-dot').textContent = critAllDone ? '✓' : '!';
+  $('#ck-crit-val').textContent = `${critDone}/${crits.length}`;
+  $('#ck-crit-val').style.color = critAllDone ? 'var(--hivis)' : (state.validatedOnce ? 'var(--spruce-err-ink)' : '#FFFFFF');
+
+  const ckLead = $('#ck-lead');
+  ckLead.className = !missingLead ? 'ck-ok' : (state.validatedOnce ? 'ck-err' : '');
+  $('#ck-lead-dot').textContent = !missingLead ? '✓' : '!';
+  $('#ck-lead-val').textContent = lead ? lead.name : 'Required';
+  $('#ck-lead-val').style.color = !missingLead ? 'var(--hivis)' : (state.validatedOnce ? 'var(--spruce-err-ink)' : 'var(--spruce-muted)');
+
+  const totalChecks = crits.length + 2;
+  const doneChecks = 1 + (missingLead ? 0 : 1) + critDone;
+  const pct = Math.round((doneChecks / totalChecks) * 100);
+  $('#meter-pct').textContent = `${doneChecks} of ${totalChecks} checks`;
+  $('#meter-fill').style.width = `${pct}%`;
+
+  const railErr = $('#rail-err');
+  const mobErr = $('#mobile-err-banner');
+  const allReady = missingCrit.length === 0 && !missingLead;
+
+  if (state.validatedOnce && !allReady) {
+    const parts = [];
+    const jumpBtns = [];
+    if (missingCrit.length) {
+      parts.push(`add an action note for ${missingCrit.map(e => e.id).join(' and ')}`);
+      missingCrit.forEach(e => {
+        jumpBtns.push(`<button type="button" class="err-jump" data-jump="note-${e.id}">Jump to ${escapeHtml(e.id)}</button>`);
+      });
+    }
+    if (missingLead) {
+      parts.push('select the incoming coordinator');
+      jumpBtns.push(`<button type="button" class="err-jump" data-jump="incoming-select">Select lead</button>`);
+    }
+    const msg = `Cannot sign off yet: ${parts.join(', ')}.`;
+    $('#rail-err-msg').innerHTML = `<span class="sr-only">Error: </span>${escapeHtml(msg)}`;
+    $('#rail-err-links').innerHTML = jumpBtns.join('');
+    railErr.classList.add('show');
+    $('#mobile-err-text').textContent = msg;
+    mobErr.classList.add('show');
+  } else {
+    railErr.classList.remove('show');
+    mobErr.classList.remove('show');
+  }
+
+  const btn = $('#btn-signoff');
+  const mbBtn = $('#btn-mobile-signoff');
+  const mbStat = $('#mb-status');
+
+  if (allReady) {
+    btn.classList.remove('pending');
+    btn.textContent = `Lock and sign off to ${lead.name}`;
+    mbBtn.classList.remove('pending');
+    mbBtn.textContent = 'Sign off';
+    mbStat.className = 'mb-status';
+    mbStat.innerHTML = `Ready for ${escapeHtml(lead.name)}<small>${crits.length === 0 ? '0 exceptions' : `${crits.length} of ${crits.length} critical notes ready`}</small>`;
+  } else {
+    btn.classList.add('pending');
+    const needParts = [];
+    if (missingCrit.length) needParts.push(`${missingCrit.length} critical note${missingCrit.length > 1 ? 's' : ''}`);
+    if (missingLead) needParts.push('incoming lead');
+    btn.textContent = `Sign off (${needParts.join(' and ')} needed)`;
+    mbBtn.classList.add('pending');
+    mbBtn.textContent = 'Check and sign off';
+    mbStat.className = state.validatedOnce ? 'mb-status err' : 'mb-status';
+    mbStat.innerHTML = `${needParts.join(' and ')} needed<small>${critDone} of ${crits.length} critical notes done</small>`;
+  }
+}
+
+/* ==================== SIGN-OFF & RECEIPT ==================== */
+function attemptSignOff() {
+  if (state.signedOff) {
+    goScreen(3);
+    return;
+  }
+
+  state.validatedOnce = true;
+  const { missingCrit, missingLead, lead } = getBlockers();
+
+  state.exceptions.forEach(e => {
+    const card = $(`#ex-${e.id}`);
+    const ta = $(`#note-${e.id}`);
+    const isMissing = e.severity === 'critical' && !isCritReady(e);
+    if (card) card.classList.toggle('has-err', isMissing);
+    if (ta) {
+      if (isMissing) ta.setAttribute('aria-invalid', 'true');
+      else ta.removeAttribute('aria-invalid');
+    }
+  });
+
+  $('#field-lead').classList.toggle('has-err', missingLead);
+  if (missingLead) $('#incoming-select').setAttribute('aria-invalid', 'true');
+  else $('#incoming-select').removeAttribute('aria-invalid');
+
+  updateRail();
+
+  if (missingCrit.length || missingLead) {
+    const targetId = missingCrit.length ? `note-${missingCrit[0].id}` : 'incoming-select';
+    const el = document.getElementById(targetId);
+    if (el) {
+      el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+      setTimeout(() => el.focus({ preventScroll: true }), 120);
+    }
+    return;
+  }
+
+  const now = new Date();
+  const elapsedSec = state.startedAtMs ? Math.max(1, (Date.now() - state.startedAtMs) / 1000) : 1;
+  const sc = SCENARIOS[state.scenario];
+
+  state.signedOff = {
+    auditId: generateAuditId(now),
+    ts: formatAuditTimestamp(now),
+    outgoingName: 'Justyna S.',
+    outgoingId: 'FC-104',
+    incomingName: lead.name,
+    incomingId: lead.id,
+    offShiftOverride: lead.offShift,
+    staleSync: sc.stale,
+    durationSec: elapsedSec,
+    clearedCount: state.clearedRoutes.length,
+    genNote: state.genNote.trim(),
+    items: state.exceptions.map(e => ({
+      id: e.id,
+      driver: e.driver,
+      title: e.title,
+      severity: e.severity,
+      disposition: e.disposition,
+      note: e.note.trim() || 'No additional note added (advisory).'
+    }))
+  };
+
+  renderS1();
+  renderS3();
+  goScreen(3);
+}
+
+function dispBadgeHTML(disp) {
+  if (disp === 'escalate') return statusTagHTML('esc', 'Escalated to Depot Ops Lead');
+  if (disp === 'resolved') return statusTagHTML('ok', 'Resolved before sign-off');
+  return statusTagHTML('neu', 'Carried over to Shift B');
+}
+
+function renderS3() {
+  const s = state.signedOff;
+  if (!s) return;
+
+  $('#rec-sub').textContent = `Signed off at ${s.ts.full} and locked as an immutable audit record.`;
+  $('#rec-delivery').textContent = `Queued for ${s.incomingName}'s 14:00 Shift B banner and push notification sent`;
+  $('#rec-audit-id').textContent = s.auditId;
+  $('#rec-audit-ts').textContent = `Locked ${s.ts.short}`;
+
+  $('#rec-out').textContent = s.outgoingName;
+  $('#rec-in').textContent = s.incomingName;
+  $('#rec-in-id').textContent = `ID ${s.incomingId}, ${s.offShiftOverride ? 'off-shift override' : 'scheduled'}`;
+  $('#rec-routes').textContent = `${ALL_ROUTES.length} / ${ALL_ROUTES.length}`;
+  $('#rec-routes-sub').textContent = `${s.clearedCount} cleared, ${s.items.length} exception${s.items.length === 1 ? '' : 's'}`;
+  $('#rec-dur').textContent = formatDuration(s.durationSec);
+  $('#rec-signed-at').textContent = `Signed ${s.ts.short}`;
+
+  const flags = [];
+  if (s.staleSync) {
+    flags.push(statusTagHTML('adv', 'Signed during stale compliance sync (22 min lag)'));
+  }
+  if (s.offShiftOverride) {
+    flags.push(statusTagHTML('adv', `Off-shift lead override (${s.incomingName})`));
+  }
+  $('#rec-flags').innerHTML = flags.join('');
+
+  if (s.items.length === 0) {
+    $('#rec-items').innerHTML = `<p style="margin:4px 0 0;color:var(--clear);font-weight:600">All ${ALL_ROUTES.length} routes cleared with zero open exceptions at handoff.</p>`;
+  } else {
+    $('#rec-items').innerHTML = s.items.map(it => `
+      <div class="rec-row">
+        <div>
+          <span class="rt-code tabnum">${escapeHtml(it.id)}</span>
+          <span class="rt-note">${escapeHtml(it.driver)}</span>
+        </div>
+        <div>
+          <strong style="font-size:14.5px">${escapeHtml(it.title)}</strong>
+          <p>${escapeHtml(it.note)}</p>
+        </div>
+        <div>${dispBadgeHTML(it.disposition)}</div>
+      </div>
+    `).join('');
+  }
+
+  if (s.genNote) {
+    $('#rec-gen-wrap').style.display = 'block';
+    $('#rec-gen-text').textContent = s.genNote;
+  } else {
+    $('#rec-gen-wrap').style.display = 'none';
+  }
+
+  renderAddenda();
+}
+
+function renderAddenda() {
+  const list = $('#addendum-list');
+  if (!state.addenda.length) {
+    list.innerHTML = '<p style="margin:4px 0 0;font-size:13px;color:var(--muted)">No addenda recorded.</p>';
+    return;
+  }
+  list.innerHTML = state.addenda.map(a => `
+    <div class="add-row">
+      <time class="tabnum">${escapeHtml(a.ts)} by ${escapeHtml(a.author)} (${escapeHtml(a.authorId)})</time>
+      <div>${escapeHtml(a.text)}</div>
+    </div>
+  `).join('');
+}
+
+/* ==================== EVENTS ==================== */
+$('#btn-start').addEventListener('click', () => {
+  if (state.signedOff) goScreen(3);
+  else goScreen(2);
+});
+$('#btn-back').addEventListener('click', () => goScreen(1));
+$('#btn-return').addEventListener('click', () => goScreen(1));
+
+$$('.filter-tabs button').forEach(btn => btn.addEventListener('click', () => {
+  state.filter = btn.dataset.f;
+  $$('.filter-tabs button').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+  renderBoardTable();
+}));
+
+$('#btn-toggle-cleared').addEventListener('click', () => {
+  const wrap = $('#cleared-wrap');
+  const open = wrap.classList.toggle('open');
+  $('#btn-toggle-cleared').setAttribute('aria-expanded', open ? 'true' : 'false');
+  $('#btn-toggle-cleared').textContent = open ? 'Hide routes' : 'Show routes';
+});
+
+$('#ex-container').addEventListener('click', (ev) => {
+  const expBtn = ev.target.closest('.btn-expand-adv');
+  if (expBtn) {
+    const item = state.exceptions.find(e => e.id === expBtn.dataset.id);
+    if (item) {
+      item.expanded = true;
+      const oldCard = $(`#ex-${item.id}`);
+      const tpl = document.createElement('div');
+      tpl.innerHTML = renderExEntryHTML(item).trim();
+      const newCard = tpl.firstElementChild;
+      oldCard.replaceWith(newCard);
+      const ta = $(`#note-${item.id}`);
+      if (ta) { ta.value = item.note; ta.focus(); }
+    }
+    return;
+  }
+
+  const seg = ev.target.closest('.seg-btn');
+  if (seg) {
+    const item = state.exceptions.find(e => e.id === seg.dataset.id);
+    if (item) {
+      item.disposition = seg.dataset.val;
+      syncCardInPlace(item);
+      updateRail();
+    }
+    return;
+  }
+
+  const chip = ev.target.closest('.qchip');
+  if (chip) {
+    const item = state.exceptions.find(e => e.id === chip.dataset.id);
+    if (!item) return;
+    const chipObj = item.chips[Number(chip.dataset.idx)];
+    if (!chipObj) return;
+
+    const cur = item.note.trim();
+    if (!cur) {
+      item.note = chipObj.text;
+    } else if (!cur.includes(chipObj.text)) {
+      item.note = `${cur}${cur.endsWith('.') ? '' : '.'} ${chipObj.text}`;
+    }
+    item.disposition = chipObj.disp;
+
+    const ta = $(`#note-${item.id}`);
+    if (ta) ta.value = item.note;
+    syncCardInPlace(item);
+    updateRail();
+  }
+});
+
+$('#ex-container').addEventListener('input', (ev) => {
+  const ta = ev.target.closest('.note-in');
+  if (!ta) return;
+  const item = state.exceptions.find(e => e.id === ta.dataset.id);
+  if (!item) return;
+  item.note = ta.value;
+  syncCardInPlace(item);
+  updateRail();
+});
+
+$('#gen-note').addEventListener('input', (ev) => {
+  state.genNote = ev.target.value;
+});
+
+$('#incoming-select').addEventListener('change', (ev) => {
+  state.incoming = ev.target.value;
+  if (state.incoming) {
+    $('#field-lead').classList.remove('has-err');
+    $('#incoming-select').removeAttribute('aria-invalid');
+  }
+  updateLeadUI();
+  updateRail();
+});
+
+$('#rail-err-links').addEventListener('click', (ev) => {
+  const btn = ev.target.closest('.err-jump');
+  if (!btn) return;
+  const target = document.getElementById(btn.dataset.jump);
+  if (target) {
+    target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(() => target.focus({ preventScroll: true }), 120);
+  }
+});
+
+$('#btn-signoff').addEventListener('click', attemptSignOff);
+$('#btn-mobile-signoff').addEventListener('click', attemptSignOff);
+
+$('#btn-open-addendum').addEventListener('click', () => {
+  $('#add-form').classList.add('open');
+  $('#add-input').focus();
+});
+$('#btn-cancel-addendum').addEventListener('click', () => {
+  $('#add-input').value = '';
+  $('#add-form').classList.remove('open');
+});
+$('#add-form').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const txt = $('#add-input').value.trim();
+  if (!txt) return;
+  const ts = formatAuditTimestamp(new Date());
+  state.addenda.push({
+    ts: ts.full,
+    author: 'Justyna S.',
+    authorId: 'FC-104',
+    text: txt
+  });
+  $('#add-input').value = '';
+  $('#add-form').classList.remove('open');
+  renderAddenda();
+});
+
+$('#btn-copy').addEventListener('click', () => {
+  const s = state.signedOff;
+  if (!s) return;
+  const lines = [
+    `RouteLogic Velocity Shift A Handoff Record (${s.auditId})`,
+    `Signed off: ${s.ts.full} | Duration: ${formatDuration(s.durationSec)}`,
+    `From: ${s.outgoingName} (${s.outgoingId}) -> To: ${s.incomingName} (${s.incomingId})${s.offShiftOverride ? ' [OFF-SHIFT OVERRIDE]' : ''}`,
+    `Routes: ${ALL_ROUTES.length}/${ALL_ROUTES.length} (${s.clearedCount} cleared, ${s.items.length} exceptions)`
+  ];
+  if (s.staleSync) lines.push('WARNING: Signed during stale compliance sync (22 min lag)');
+  if (s.items.length) {
+    lines.push('', 'Exceptions:');
+    s.items.forEach(it => {
+      const dLbl = it.disposition === 'escalate' ? 'ESCALATE (Depot Ops Lead)'
+        : it.disposition === 'resolved' ? 'RESOLVED' : 'CARRY OVER';
+      lines.push(`- ${it.id} (${it.driver}) [${dLbl}]: ${it.note}`);
+    });
+  }
+  if (s.genNote) lines.push('', `General note: ${s.genNote}`);
+  if (state.addenda.length) {
+    lines.push('', 'Post-sign-off addenda:');
+    state.addenda.forEach(a => lines.push(`- [${a.ts}] ${a.author} (${a.authorId}): ${a.text}`));
+  }
+  const text = lines.join('\n');
+  window.__lastCopiedRecap = text;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
+  $('#copy-ok').classList.add('show');
+  setTimeout(() => $('#copy-ok').classList.remove('show'), 2600);
+});
+
+$$('.proto-sim button').forEach(btn => btn.addEventListener('click', () => {
+  loadScenario(btn.dataset.sc, false);
+}));
+$('#btn-reset').addEventListener('click', () => loadScenario(state.scenario, false));
+
+function applyHash() {
+  const h = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const sc = h.get('sc');
+  if (sc && SCENARIOS[sc]) loadScenario(sc, true);
+  const scr = Number(h.get('screen'));
+  if (scr === 2) {
+    goScreen(2);
+    if (h.get('validate') === '1') {
+      $('#incoming-select').value = '';
+      state.incoming = '';
+      updateLeadUI();
+      attemptSignOff();
+    }
+  } else if (scr === 3) {
+    if (state.exceptions[0]) {
+      state.exceptions[0].note = 'Shift B to verify sensor re-sync at 14:15.';
+      state.exceptions[0].disposition = 'carry';
+    }
+    if (state.exceptions[1]) {
+      state.exceptions[1].note = 'Paper POD signed by receiver, needs manual ops verification.';
+      state.exceptions[1].disposition = 'escalate';
+    }
+    state.startedAtMs = Date.now() - 48000;
+    state.incoming = 'maya';
+    $('#incoming-select').value = 'maya';
+    renderS2();
+    attemptSignOff();
+  }
+}
+
+loadScenario('standard', true);
+applyHash();
+</script>
+</body>
+</html>

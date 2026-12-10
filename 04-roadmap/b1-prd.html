@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD: One-Click Compliance Checklist (B1) | RouteLogic Velocity</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23C8F169'/%3E%3Cpath d='M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z' fill='%230E3B2C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FFFFFF;
+    --chalk: #FAF9F6;
+    --limestone: #F0EFEA;
+    --limestone-deep: #E5E3DC;
+    --spruce: #0E3B2C;
+    --spruce-mid: #164C3A;
+    --spruce-line: #235D49;
+    --spruce-border-hover: #3D8068;
+    --spruce-muted: #B6D6C9;
+    --spruce-ink: #E2EFE9;
+    --spruce-copy: #DCECE5;
+    --spruce-note: #C4DDD2;
+    --spruce-rule-dim: #7E9F93;
+    --spruce-soft: #E3F1EA;
+    --hivis: #C8F169;
+    --hivis-hover: #D5F684;
+    --ink: #1B231F;
+    --ink-2: #44504A;
+    --muted: #58665F;
+    --rule: #DAD7CE;
+    --rule-strong: #C2BEB3;
+
+    --vermilion: #C8281D;
+    --vermilion-soft: #FDF2F1;
+    --vermilion-rule: #F2C4BF;
+    --ochre: #8F4400;
+    --ochre-soft: #FEF6EA;
+    --ochre-rule: #F0CFA3;
+    --clear: #126E47;
+    --clear-soft: #EDF8F2;
+    --clear-rule: #B6E1CC;
+    --plum: #5C2899;
+    --plum-soft: #F5F0FC;
+    --plum-rule: #D6C2F0;
+
+    --print-ink: #111111;
+    --print-muted: #333333;
+    --print-rule: #CCCCCC;
+    --print-panel: #F5F5F2;
+
+    --r-sm: 4px;
+    --r-md: 6px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--chalk);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--hivis); color: var(--spruce); }
+  input, textarea { caret-color: var(--spruce); }
+  button, input { font-family: inherit; }
+  .tabnum { font-variant-numeric: tabular-nums; }
+  .disp { font-family: 'Bricolage Grotesque', sans-serif; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  a { color: var(--spruce); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--clear); }
+
+  :focus-visible { outline: 2.5px solid var(--spruce); outline-offset: 2px; }
+  .spruce-zone :focus-visible { outline-color: var(--hivis); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .anav-link, .btn-print, .btn-hivis, .btn-hivis-lg, .btn-ghost-light, .btn-spruce, .toc-list a, .filter-btn { transition: none; }
+  }
+
+  /* ==================== TOP APPLICATION BAR ==================== */
+  .topbar {
+    background: var(--spruce);
+    color: var(--white);
+    min-height: 56px;
+    padding-inline: 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    border-bottom: 1px solid var(--spruce-line);
+    position: sticky; top: 0; z-index: 40;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 11px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700; font-size: 16px; letter-spacing: -.02em; color: var(--white);
+    white-space: nowrap; text-decoration: none;
+  }
+  .brand:hover { color: var(--white); }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: var(--r-sm);
+    background: var(--hivis); color: var(--spruce);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 12px; letter-spacing: -.04em;
+  }
+  .brand-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500; color: var(--spruce-muted);
+    padding-inline-start: 11px; border-inline-start: 1px solid var(--spruce-line);
+  }
+
+  .artifact-nav {
+    display: flex; align-items: center; gap: 3px;
+    font-size: 13px; flex-wrap: wrap;
+  }
+  .anav-link {
+    display: inline-flex; align-items: center;
+    color: var(--spruce-muted);
+    text-decoration: none;
+    padding: 8px 11px;
+    min-height: 40px;
+    border-radius: var(--r-sm);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  .anav-link:hover { color: var(--white); background: rgba(255,255,255,.07); }
+  .anav-link.current {
+    color: var(--white); font-weight: 600;
+    background: var(--spruce-mid);
+    box-shadow: inset 0 -2px 0 var(--hivis);
+  }
+
+  .top-actions {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  }
+  .btn-print {
+    background: transparent;
+    color: var(--spruce-ink);
+    border: 1px solid var(--spruce-line);
+    border-radius: var(--r-sm);
+    padding: 8px 12px;
+    min-height: 40px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s, border-color .15s;
+  }
+  .btn-print:hover { background: var(--spruce-mid); border-color: var(--spruce-border-hover); color: var(--white); }
+
+  .btn-hivis {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--hivis); color: var(--spruce);
+    border: none; border-radius: var(--r-sm);
+    padding: 8px 14px; min-height: 40px;
+    font-size: 13px; font-weight: 700;
+    text-decoration: none; cursor: pointer;
+    transition: background .15s;
+    white-space: nowrap;
+  }
+  .btn-hivis:hover { background: var(--hivis-hover); color: var(--spruce); }
+
+  /* ==================== FULL-BLEED SPRUCE MASTHEAD ==================== */
+  .masthead {
+    background: var(--spruce);
+    color: var(--white);
+    border-bottom: 3px solid var(--hivis);
+  }
+  .masthead-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 44px 32px 38px;
+  }
+  .doc-meta-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px;
+    font-size: 13.5px; color: var(--spruce-muted);
+    margin-bottom: 16px;
+  }
+  .doc-id-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--spruce-mid);
+    border: 1px solid var(--spruce-line);
+    color: var(--hivis);
+    padding: 3px 10px; border-radius: var(--r-sm);
+    font-weight: 700; font-size: 13px;
+  }
+  .masthead h1 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(32px, 4.4vw, 48px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    margin: 0 0 14px;
+    max-width: 24ch;
+  }
+  .masthead-lead {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--spruce-copy);
+    max-width: 68ch;
+    margin: 0 0 28px;
+  }
+
+  .masthead-cta-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    margin-bottom: 34px;
+  }
+  .btn-hivis-lg {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--hivis); color: var(--spruce);
+    border: none; border-radius: var(--r-sm);
+    padding: 11px 20px; min-height: 44px;
+    font-size: 14.5px; font-weight: 700;
+    text-decoration: none; cursor: pointer;
+    transition: background .15s;
+  }
+  .btn-hivis-lg:hover { background: var(--hivis-hover); color: var(--spruce); }
+
+  .btn-ghost-light {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--white);
+    border: 1px solid var(--spruce-line); border-radius: var(--r-sm);
+    padding: 10px 18px; min-height: 44px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .btn-ghost-light:hover { background: var(--spruce-mid); border-color: var(--spruce-border-hover); color: var(--white); }
+
+  /* Integrated Outcome Ledger (square columns, hairline rule) */
+  .outcome-ledger {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--spruce-line);
+    padding-top: 22px;
+    gap: 24px;
+  }
+  .ol-item {
+    border-inline-start: 2px solid var(--spruce-line);
+    padding-inline-start: 16px;
+  }
+  .ol-item.primary { border-inline-start-color: var(--hivis); }
+  .ol-label {
+    font-size: 13px; color: var(--spruce-muted); font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .ol-val {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 24px; font-weight: 800; letter-spacing: -.02em;
+    color: var(--white); line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  .ol-item.primary .ol-val { color: var(--hivis); }
+  .ol-note {
+    font-size: 12.5px; color: var(--spruce-note); margin-top: 4px; line-height: 1.4;
+  }
+
+  /* ==================== TWO-COLUMN EDITORIAL SHELL ==================== */
+  .shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 40px 32px 88px;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+  }
+
+  .toc {
+    position: sticky;
+    top: 84px;
+  }
+  .toc-heading {
+    font-size: 12.5px; font-weight: 700; color: var(--muted);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 10px;
+  }
+  .toc-list {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .toc-list a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 11px; min-height: 40px;
+    border-radius: var(--r-sm);
+    text-decoration: none;
+    color: var(--ink-2);
+    font-size: 13.5px; font-weight: 500;
+    transition: background .12s, color .12s;
+  }
+  .toc-list a:hover { background: var(--limestone); color: var(--ink); }
+  .toc-list a.active {
+    background: var(--spruce-soft);
+    color: var(--spruce);
+    font-weight: 700;
+  }
+  .toc-num {
+    font-variant-numeric: tabular-nums;
+    font-size: 12px; color: var(--muted);
+    min-width: 18px;
+  }
+  .toc-list a.active .toc-num { color: var(--spruce); }
+
+  .toc-meta {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--muted);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .toc-meta strong { color: var(--ink); font-weight: 600; display: block; }
+
+  /* ==================== DOCUMENT CONTENT ==================== */
+  .doc-body {
+    max-width: 820px;
+    min-width: 0;
+  }
+
+  section.prd-sec {
+    padding-top: 44px;
+    margin-top: 44px;
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 76px;
+  }
+  section.prd-sec:first-child {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: none;
+  }
+
+  .sec-head {
+    display: flex; align-items: baseline; gap: 12px;
+    margin-bottom: 18px;
+  }
+  .sec-idx {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--clear);
+    font-variant-numeric: tabular-nums;
+    min-width: 24px;
+  }
+  .sec-head h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 26px; font-weight: 800;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+    margin: 0;
+    color: var(--ink);
+  }
+  .sec-sub {
+    margin: -10px 0 22px;
+    margin-inline-start: 36px;
+    color: var(--muted);
+    font-size: 14.5px;
+    max-width: 64ch;
+  }
+  .sub-heading {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 17px; font-weight: 700;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+  .sub-heading-sp {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 17px; font-weight: 700;
+    margin: 26px 0 8px;
+    color: var(--ink);
+  }
+
+  p { margin: 0 0 14px; max-width: 72ch; }
+  p:last-child { margin-bottom: 0; }
+
+  /* Vision & Press Release Editorial Block (flat square edge, zero border-radius) */
+  .vision-block {
+    background: var(--limestone);
+    border-inline-start: 4px solid var(--spruce);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .vision-label {
+    font-size: 13px; font-weight: 700; color: var(--spruce);
+    margin-bottom: 6px;
+  }
+  .vision-text {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 20px; font-weight: 700; line-height: 1.38;
+    color: var(--ink); max-width: 58ch;
+  }
+
+  .press-release {
+    border: 1px solid var(--rule);
+    background: var(--white);
+    padding: 22px 26px;
+    border-radius: var(--r-sm);
+  }
+  .pr-kicker {
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+    padding-bottom: 10px; margin-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13px; color: var(--muted); font-weight: 600;
+  }
+  .press-release blockquote {
+    margin: 0;
+    font-size: 15.5px; line-height: 1.65; color: var(--ink);
+    max-width: 68ch;
+  }
+
+  .persona-strip {
+    margin-top: 22px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .p-cell {
+    padding: 14px 0;
+    padding-inline-end: 16px;
+  }
+  .p-cell + .p-cell {
+    padding-inline-start: 16px;
+    border-inline-start: 1px solid var(--rule);
+  }
+  .p-cell-k { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+  .p-cell-v { font-size: 14px; color: var(--ink); font-weight: 600; line-height: 1.4; }
+
+  /* ==================== MoSCoW SCOPE ==================== */
+  .moscow-controls {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 18px;
+  }
+  .filter-btn {
+    background: var(--limestone);
+    color: var(--ink-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+    padding: 8px 14px; min-height: 40px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
+  }
+  .filter-btn:hover { background: var(--limestone-deep); color: var(--ink); }
+  .filter-btn.active {
+    background: var(--spruce); color: var(--white); border-color: var(--spruce);
+  }
+
+  .moscow-group {
+    margin-bottom: 20px;
+    border-top: 2px solid var(--rule-strong);
+  }
+  .moscow-group[data-tier="must"] { border-top-color: var(--spruce); }
+  .moscow-group[data-tier="should"] { border-top-color: var(--clear); }
+  .moscow-group[data-tier="could"] { border-top-color: var(--muted); }
+  .moscow-group[data-tier="wont"] { border-top-color: var(--vermilion); }
+  .moscow-group.hidden { display: none; }
+
+  .mg-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 12px 0 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .mg-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 17px; font-weight: 700; color: var(--ink);
+  }
+  .mg-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: var(--r-sm);
+  }
+  .st-ico { width: 10px; height: 10px; flex-shrink: 0; display: inline-block; }
+  .tag-must { background: var(--spruce-soft); color: var(--spruce); }
+  .tag-should { background: var(--clear-soft); color: var(--clear); }
+  .tag-could { background: var(--limestone); color: var(--ink-2); }
+  .tag-wont { background: var(--vermilion-soft); color: var(--vermilion); }
+
+  .req-list { list-style: none; margin: 0; padding: 0; }
+  .req-item {
+    display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14.5px;
+  }
+  .req-item:last-child { border-bottom: none; }
+  .req-code {
+    font-weight: 700; font-size: 12.5px; color: var(--muted);
+    padding-top: 2px; font-variant-numeric: tabular-nums;
+  }
+  .req-item strong { color: var(--ink); font-weight: 700; }
+
+  /* ==================== METRICS TABLE ==================== */
+  .table-scroll { overflow-x: auto; }
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  .spec-table th {
+    text-align: start;
+    font-weight: 700; font-size: 12.5px; color: var(--ink-2);
+    background: var(--limestone);
+    padding: 10px 14px;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .spec-table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .spec-table tbody tr:last-child td { border-bottom-color: var(--rule-strong); }
+  .metric-kind {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700;
+    padding: 3px 9px; border-radius: var(--r-sm);
+    white-space: nowrap;
+  }
+  .mk-primary { background: var(--spruce-soft); color: var(--spruce); }
+  .mk-guard { background: var(--ochre-soft); color: var(--ochre); border: 1px solid var(--ochre-rule); }
+  .delta-num {
+    font-weight: 700; color: var(--spruce); font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ==================== USER STORIES ==================== */
+  .story-list {
+    display: flex; flex-direction: column;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .story-row {
+    display: grid; grid-template-columns: 175px minmax(0, 1fr); gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .story-role {
+    font-weight: 700; font-size: 13.5px; color: var(--spruce);
+    line-height: 1.35;
+  }
+  .story-role span {
+    display: block; font-weight: 500; font-size: 12.5px; color: var(--muted); margin-top: 2px;
+  }
+  .story-body { font-size: 14.5px; line-height: 1.58; color: var(--ink); }
+  .story-body em { font-style: normal; font-weight: 600; color: var(--ink); }
+
+  /* ==================== FUNCTIONAL REQUIREMENTS ==================== */
+  .fr-list { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--rule-strong); }
+  .fr-row {
+    display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .fr-id {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: 15px; color: var(--spruce);
+    padding-top: 1px;
+  }
+  .fr-title {
+    font-weight: 700; font-size: 15.5px; color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .fr-desc { font-size: 14.5px; color: var(--ink-2); max-width: 66ch; }
+
+  /* ==================== 3-SCREEN FLOW & SMART RULES ==================== */
+  .screen-flow {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 2px solid var(--spruce);
+    border-bottom: 1px solid var(--rule-strong);
+    margin-bottom: 28px;
+  }
+  .sf-step {
+    padding: 18px 0 20px;
+    padding-inline-end: 18px;
+  }
+  .sf-step + .sf-step {
+    padding-inline-start: 18px;
+    border-inline-start: 1px solid var(--rule);
+  }
+  .sf-num {
+    display: inline-grid; place-items: center;
+    width: 24px; height: 24px; border-radius: 999px;
+    background: var(--spruce); color: var(--hivis);
+    font-weight: 800; font-size: 12.5px;
+    margin-bottom: 10px;
+  }
+  .sf-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700; font-size: 16.5px; color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .sf-desc { font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
+
+  .rule-matrix {
+    border-top: 1px solid var(--rule-strong);
+  }
+  .rule-row {
+    display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr); gap: 22px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14px;
+  }
+  .rule-when { font-weight: 600; color: var(--ink); }
+  .rule-then { color: var(--ink-2); }
+
+  /* ==================== EDGE CASES & SAFETY GUARD (1px border + semantic icon) ==================== */
+  .safety-banner {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--vermilion-soft);
+    border: 1px solid var(--vermilion-rule);
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    border-radius: var(--r-sm);
+  }
+  .safety-ico { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; color: var(--vermilion); }
+  .safety-banner strong { color: var(--vermilion); display: block; margin-bottom: 4px; font-size: 14.5px; }
+  .safety-banner p { font-size: 14px; color: var(--ink); margin: 0; }
+
+  .edge-grid {
+    border-top: 1px solid var(--rule-strong);
+  }
+  .edge-row {
+    display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14px;
+  }
+  .edge-case { font-weight: 700; color: var(--ink); }
+  .edge-behavior { color: var(--ink-2); }
+
+  .boundary-pair {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+  }
+  .bp-col h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 15px; font-weight: 700; margin: 0 0 8px; color: var(--ink);
+  }
+  .bp-col p { font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
+
+  /* ==================== HERO PROOF: PROTOTYPE-DRIVEN SPEC REVISIONS ==================== */
+  .revisions-shell {
+    background: var(--spruce);
+    color: var(--white);
+    padding: 28px 28px 24px;
+    border-radius: var(--r-md);
+    margin-top: 8px;
+  }
+  .rev-intro {
+    font-size: 14.5px; color: var(--spruce-copy); margin: 0 0 22px; max-width: 64ch;
+  }
+  .rev-card {
+    border-top: 1px solid var(--spruce-line);
+    padding: 18px 0;
+  }
+  .rev-card:last-of-type { padding-bottom: 4px; }
+  .rev-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .rev-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 17px; font-weight: 700; color: var(--hivis);
+  }
+  .rev-tag {
+    font-size: 12px; font-weight: 700; color: var(--white);
+    background: var(--spruce-mid); border: 1px solid var(--spruce-line);
+    padding: 2px 9px; border-radius: var(--r-sm);
+  }
+  .rev-diff {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    font-size: 13.5px; line-height: 1.55;
+  }
+  .rev-before {
+    background: rgba(255,255,255,.04);
+    border-inline-start: 2px solid var(--spruce-rule-dim);
+    padding: 10px 14px; color: var(--spruce-copy);
+  }
+  .rev-after {
+    background: rgba(200,241,105,.09);
+    border-inline-start: 2px solid var(--hivis);
+    padding: 10px 14px; color: var(--white);
+  }
+  .rev-col-lbl {
+    font-size: 11.5px; font-weight: 700; margin-bottom: 4px; opacity: .85;
+  }
+  .rev-after .rev-col-lbl { color: var(--hivis); opacity: 1; }
+
+  .override-list {
+    margin-top: 14px;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .ov-row {
+    display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 18px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14px;
+  }
+  .ov-badge { font-weight: 700; color: var(--vermilion); }
+
+  /* ==================== INTERACTIVE EVAL CHECKLIST ==================== */
+  .eval-header-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 12px 16px;
+    background: var(--limestone);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+    margin-bottom: 14px;
+    font-size: 13.5px;
+  }
+  .eval-count { font-weight: 700; color: var(--spruce); font-variant-numeric: tabular-nums; }
+  .eval-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+  .eval-item {
+    border-bottom: 1px solid var(--rule);
+  }
+  .eval-item label {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 4px; cursor: pointer; font-size: 14.5px;
+  }
+  .eval-item input[type="checkbox"] {
+    margin-top: 2px; width: 20px; height: 20px; accent-color: var(--spruce); flex-shrink: 0;
+    cursor: pointer;
+  }
+  .eval-item.checked span { color: var(--muted); text-decoration: line-through; }
+
+  /* ==================== FOOTER HANDOFF ==================== */
+  .doc-footer {
+    margin-top: 52px;
+    padding: 24px 26px;
+    background: var(--limestone);
+    border-top: 2px solid var(--spruce);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+  .df-text strong {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 17px; color: var(--ink); display: block; margin-bottom: 2px;
+  }
+  .df-text span { font-size: 13.5px; color: var(--muted); }
+  .btn-spruce {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--spruce); color: var(--hivis);
+    border: none; border-radius: var(--r-sm);
+    padding: 11px 18px; min-height: 44px;
+    font-size: 14px; font-weight: 700; text-decoration: none;
+    transition: background .15s;
+  }
+  .btn-spruce:hover { background: var(--spruce-mid); color: var(--hivis); }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 1120px) {
+    .topbar { padding: 10px 20px; flex-wrap: wrap; gap: 8px 12px; }
+    .brand-sub { display: none; }
+    .artifact-nav { order: 3; width: 100%; padding-top: 6px; border-top: 1px solid var(--spruce-line); }
+  }
+
+  @media (max-width: 960px) {
+    .shell { grid-template-columns: 1fr; gap: 28px; padding: 28px 20px 64px; }
+    .toc { position: static; border-bottom: 1px solid var(--rule); padding-bottom: 18px; }
+    .toc-list { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+    .toc-list a { background: var(--limestone); padding: 7px 11px; min-height: 40px; font-size: 13px; }
+    .toc-list a.active { background: var(--spruce); color: var(--white); }
+    .toc-list a.active .toc-num { color: var(--hivis); }
+    .toc-meta { display: none; }
+    .outcome-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .screen-flow { grid-template-columns: 1fr; }
+    .sf-step + .sf-step { padding-inline-start: 0; border-inline-start: none; border-top: 1px solid var(--rule); }
+    .rev-diff { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    html, body { overflow-x: clip; }
+    .topbar { padding: 8px 12px; gap: 6px 8px; position: static; }
+    .brand { font-size: 14px; gap: 8px; }
+    .btn-print { display: none; }
+    .btn-hivis { padding: 7px 11px; min-height: 44px; font-size: 12.5px; }
+    .artifact-nav {
+      flex-wrap: nowrap; overflow-x: auto; gap: 4px;
+      padding-top: 6px; padding-bottom: 2px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .artifact-nav::-webkit-scrollbar { display: none; }
+    .anav-link { padding: 6px 9px; min-height: 40px; font-size: 12.5px; flex-shrink: 0; }
+    .filter-btn { min-height: 44px; }
+    .toc-list a { min-height: 44px; }
+    .masthead-inner { padding: 28px 16px 26px; }
+    .outcome-ledger { grid-template-columns: 1fr; gap: 16px; }
+    .persona-strip { grid-template-columns: 1fr; }
+    .p-cell + .p-cell { padding-inline-start: 0; border-inline-start: none; border-top: 1px solid var(--rule); }
+    .story-row, .fr-row, .rule-row, .edge-row, .ov-row { grid-template-columns: 1fr; gap: 6px; }
+    .boundary-pair { grid-template-columns: 1fr; }
+    .revisions-shell { padding: 22px 18px; }
+    .sec-sub { margin-inline-start: 0; }
+  }
+
+  /* ==================== PRINT / PDF STYLESHEET ==================== */
+  @media print {
+    body { background: var(--white); color: var(--print-ink); font-size: 11pt; }
+    .topbar, .toc, .moscow-controls, .masthead-cta-row, .btn-print, .doc-footer a { display: none !important; }
+    .masthead { background: var(--white) !important; color: var(--print-ink) !important; border-bottom: 2px solid var(--spruce); }
+    .masthead-inner { padding: 0 0 18px; }
+    .masthead h1, .ol-val { color: var(--spruce) !important; }
+    .masthead-lead, .doc-meta-row, .ol-label, .ol-note { color: var(--print-muted) !important; }
+    .doc-id-pill { background: var(--clear-soft) !important; color: var(--spruce) !important; border-color: var(--spruce) !important; }
+    .outcome-ledger { border-top-color: var(--print-rule); }
+    .ol-item { border-inline-start-color: var(--spruce) !important; }
+    .shell { display: block; padding: 18px 0 0; }
+    .doc-body { max-width: 100%; }
+    .moscow-group.hidden { display: block !important; }
+    .revisions-shell { background: var(--print-panel) !important; color: var(--print-ink) !important; border: 1px solid var(--spruce); }
+    .rev-title, .rev-after .rev-col-lbl { color: var(--spruce) !important; }
+    .rev-intro, .rev-before, .rev-after { color: var(--print-ink) !important; background: var(--white) !important; }
+    section.prd-sec { break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar spruce-zone">
+  <a class="brand" href="roadmap.html">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true"><path d="M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z" fill="currentColor"/></svg></span>
+    <span>RouteLogic Velocity</span>
+    <span class="brand-sub">Product Spec</span>
+  </a>
+
+  <nav class="artifact-nav" aria-label="Product specifications">
+    <a class="anav-link" href="roadmap.html">Roadmap</a>
+    <a class="anav-link current" href="b1-prd.html" aria-current="page">B1 &middot; Compliance</a>
+    <a class="anav-link" href="prd.html">B3 &middot; Handoff</a>
+    <a class="anav-link" href="b5-prd.html">B5 &middot; Step Bar</a>
+    <a class="anav-link" href="t1-prd.html">T1 &middot; Message Log</a>
+  </nav>
+
+  <div class="top-actions">
+    <button type="button" class="btn-print" onclick="window.print()">Print / PDF</button>
+    <a class="btn-hivis" href="b1-prototype.html">Open B1 Prototype</a>
+  </div>
+</header>
+
+<section class="masthead spruce-zone">
+  <div class="masthead-inner">
+    <div class="doc-meta-row">
+      <span class="doc-id-pill">PRD B1</span>
+      <span>Horizon: Now (Q1 Pilot &middot; 6-wk charter &middot; 8 depots / 6 fleets)</span>
+      <span>Outcome R1: Compliance in minutes</span>
+      <span>Value 5 / Effort 2 (Quick Win)</span>
+    </div>
+
+    <h1>One-Click Compliance Checklist</h1>
+    <p class="masthead-lead">
+      An exception-only, auto-populated post-assignment compliance pre-check pulling live vehicle telemetry, driver licenses, ADR hazmat permits, and POD heartbeats across all 18 assigned routes&mdash;cutting check time from 14.6 minutes to under 7.0 minutes and feeding an immutable Compliance Certificate directly into Shift Handoff (B3).
+    </p>
+
+    <div class="masthead-cta-row">
+      <a class="btn-hivis-lg" href="b1-prototype.html">Launch B1 Prototype</a>
+      <a class="btn-ghost-light" href="#revisions">See 3 Spec Revisions</a>
+      <a class="btn-ghost-light" href="roadmap.html">View Product Roadmap</a>
+    </div>
+
+    <div class="outcome-ledger" aria-label="Success metrics and guardrails">
+      <div class="ol-item primary">
+        <div class="ol-label">Median compliance check time</div>
+        <div class="ol-val">14.6m &rarr; &le;7.0m</div>
+        <div class="ol-note">vs. 3.0m benchmark; eliminates cross-tab re-keying</div>
+      </div>
+      <div class="ol-item primary">
+        <div class="ol-label">Compliance completion rate</div>
+        <div class="ol-val">48% &rarr; &ge;75%</div>
+        <div class="ol-note">Closes 71% &rarr; 48% mid-funnel drop across &ge;328 shifts</div>
+      </div>
+      <div class="ol-item">
+        <div class="ol-label">Guardrail: Audit completeness</div>
+        <div class="ol-val">&ge;99.5%</div>
+        <div class="ol-note">Zero unverified cold-chain, ADR, or POD passes</div>
+      </div>
+      <div class="ol-item">
+        <div class="ol-label">Guardrail: Manager Fin. CSAT</div>
+        <div class="ol-val">&ge;4.3 / 5.0</div>
+        <div class="ol-note">Baseline 4.5 (protect existing core reporting)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <aside class="toc" aria-label="PRD sections">
+    <div class="toc-heading">Specification index</div>
+    <ul class="toc-list">
+      <li><a href="#vision" class="active"><span class="toc-num">1.</span>Vision &amp; Press Release</a></li>
+      <li><a href="#scope"><span class="toc-num">2.</span>MoSCoW Scope</a></li>
+      <li><a href="#metrics"><span class="toc-num">3.</span>Metrics &amp; Guardrails</a></li>
+      <li><a href="#stories"><span class="toc-num">4.</span>User Stories</a></li>
+      <li><a href="#requirements"><span class="toc-num">5.</span>Functional Specs</a></li>
+      <li><a href="#screens"><span class="toc-num">6.</span>Screens &amp; Smart Rules</a></li>
+      <li><a href="#safety"><span class="toc-num">7.</span>Edge Cases &amp; Safety</a></li>
+      <li><a href="#revisions"><span class="toc-num">8.</span>Prototype Revisions</a></li>
+      <li><a href="#evals"><span class="toc-num">9.</span>Verification Evals</a></li>
+    </ul>
+
+    <div class="toc-meta">
+      <div><strong>Roadmap position</strong>Now (Q1 Pilot) &middot; Upstream of B3</div>
+      <div><strong>Outcome</strong>R1: Compliance in minutes</div>
+      <div><strong>Primary persona</strong>Fleet Coordinators (18 routes / shift)</div>
+    </div>
+  </aside>
+
+  <main class="doc-body">
+
+    <!-- 1 VISION & PRESS RELEASE -->
+    <section class="prd-sec" id="vision">
+      <div class="sec-head">
+        <span class="sec-idx">1.</span>
+        <h2>Vision &amp; Working Backwards</h2>
+      </div>
+
+      <div class="vision-block">
+        <div class="vision-label">Product vision</div>
+        <div class="vision-text">
+          Eliminate 14.6-minute manual compliance tab-hopping and close the 71% &rarr; 48% mid-funnel drop-off by pre-checking all 18 assigned routes from live telemetry, collapsing verified routes, and issuing a one-click Compliance Certificate that feeds Shift Handoff (B3) directly.
+        </div>
+      </div>
+
+      <div class="press-release">
+        <div class="pr-kicker">
+          <span>Internal Press Release (Working Backwards)</span>
+          <span>RouteLogic Velocity &middot; Outcome R1</span>
+        </div>
+        <blockquote>
+          &ldquo;Today, RouteLogic Velocity launched the One-Click Compliance Checklist (B1) for Fleet Coordinators. Right after route assignment, Velocity automatically verifies driver licenses, cold-chain temperature sensors, ADR hazmat permits, and POD heartbeats across all 18 routes. Coordinators confirm clean routes in one click, resolve or hold only real exceptions under a strict Safety Guard, and lock a timestamped Compliance Certificate that flows straight into Shift Handoff (B3)&mdash;cutting compliance time from 14.6 minutes to under 7 minutes while keeping audit completeness above 99.5%.&rdquo;
+        </blockquote>
+      </div>
+
+      <div class="persona-strip">
+        <div class="p-cell">
+          <div class="p-cell-k">Target persona</div>
+          <div class="p-cell-v">Fleet Coordinators dispatching 18 routes per shift (40+ stops/driver)</div>
+        </div>
+        <div class="p-cell">
+          <div class="p-cell-k">Core funnel bottleneck</div>
+          <div class="p-cell-v">71% assign routes, only 48% log compliance; 14.6 min manual re-keying vs 3 min benchmark</div>
+        </div>
+        <div class="p-cell">
+          <div class="p-cell-k">Upstream B3 contract</div>
+          <div class="p-cell-v">Locked Compliance Certificate auto-populates B3 Shift Handoff with verified &amp; held routes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 MoSCoW SCOPE -->
+    <section class="prd-sec" id="scope">
+      <div class="sec-head">
+        <span class="sec-idx">2.</span>
+        <h2>Prioritized Scope (MoSCoW)</h2>
+      </div>
+      <p class="sec-sub">
+        12 scoped items across 4 MoSCoW tiers anchored to the Q1 Pilot Quick Win boundary (Value 5 / Effort 2). Filter by tier below.
+      </p>
+
+      <div class="moscow-controls" role="group" aria-label="Filter scope by MoSCoW tier">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All tiers (12)</button>
+        <button type="button" class="filter-btn" data-filter="must" aria-pressed="false">Must Have (4)</button>
+        <button type="button" class="filter-btn" data-filter="should" aria-pressed="false">Should Have (3)</button>
+        <button type="button" class="filter-btn" data-filter="could" aria-pressed="false">Could Have (2)</button>
+        <button type="button" class="filter-btn" data-filter="wont" aria-pressed="false">Won&rsquo;t Have (3)</button>
+      </div>
+
+      <div class="moscow-group" data-tier="must">
+        <div class="mg-head">
+          <span class="mg-title">Must Have (Q1 Pilot Release Gate)</span>
+          <span class="mg-tag tag-must"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>4 requirements</span>
+        </div>
+        <ul class="req-list">
+          <li class="req-item">
+            <span class="req-code">M1</span>
+            <div><strong>Auto-populated 18-route compliance pre-check:</strong> pulls live driver license, vehicle cold-chain temperature sensor, ADR hazmat permit, and mobile POD heartbeat feeds immediately after assignment (zero manual re-keying across tabs).</div>
+          </li>
+          <li class="req-item">
+            <span class="req-code">M2</span>
+            <div><strong>Exception-only checklist with Safety Guard:</strong> collapses auto-passed routes and requires a mandatory action note (&ge;8 chars) on every critical failure. Hard Safety Guard blocks verbal &ldquo;Mark Compliant&rdquo; overrides on failed cold-chain, ADR, or POD sensors&mdash;only <em>Place on Hold for Shift B</em> or <em>Reassign Vehicle/Driver</em> are permitted.</div>
+          </li>
+          <li class="req-item">
+            <span class="req-code">M3</span>
+            <div><strong>One-click bulk confirm &amp; immutable Compliance Certificate:</strong> confirms all auto-verified routes in a single click and seals a timestamped Compliance Certificate (<code>CMP-...</code>) that feeds Shift Handoff (B3) directly.</div>
+          </li>
+          <li class="req-item">
+            <span class="req-code">M4</span>
+            <div><strong>Live inline validation, elapsed-time readout &amp; stale-sensor lag protection:</strong> provides clickable error jump links (<code>Jump to RT-xxx</code>), live elapsed-time readout against the 14.6-minute baseline, and pauses bulk auto-pass whenever telemetry lag exceeds 15 minutes.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="moscow-group" data-tier="should">
+        <div class="mg-head">
+          <span class="mg-title">Should Have (Included in Interactive Prototype)</span>
+          <span class="mg-tag tag-should"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><polygon points="5,1 9,5 5,9 1,5" fill="currentColor"/></svg>3 requirements</span>
+        </div>
+        <ul class="req-list">
+          <li class="req-item">
+            <span class="req-code">S1</span>
+            <div><strong>Append-only quick evidence chips:</strong> insert standardized depot evidence snippets without ever overwriting Coordinator-typed notes, and automatically synchronize the matching Hold or Reassign disposition.</div>
+          </li>
+          <li class="req-item">
+            <span class="req-code">S2</span>
+            <div><strong>Plain-text compliance log export:</strong> copies certificate ID, elapsed time vs. baseline, stale-lag flags, exception dispositions, and post-lock addenda for backup depot audit binders.</div>
+          </li>
+          <li class="req-item">
+            <span class="req-code">S3</span>
+            <div><strong>Direct &ldquo;Continue to Shift Handoff (B3)&rdquo; bridge:</strong> passes verified and held route statuses seamlessly from the locked Compliance Certificate into the B3 Shift Handoff Wizard.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="moscow-group" data-tier="could">
+        <div class="mg-head">
+          <span class="mg-title">Could Have (Post-Pilot Fast-Follow)</span>
+          <span class="mg-tag tag-could"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="2.4" y1="7.6" x2="7.6" y2="2.4" stroke="currentColor" stroke-width="1.4"/></svg>2 requirements</span>
+        </div>
+        <ul class="req-list">
+          <li class="req-item">
+            <span class="req-code">C1</span>
+            <div><strong>Keyboard shortcut navigation</strong> between open compliance exceptions (<code>Alt+N</code> / <code>Alt+P</code>) so high-volume depots can clear queues keyboard-only.</div>
+          </li>
+          <li class="req-item">
+            <span class="req-code">C2</span>
+            <div><strong>One-click PDF audit packet trigger</strong> bridging into B9 Automated Compliance Audit Pack in the Next horizon.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="moscow-group" data-tier="wont">
+        <div class="mg-head">
+          <span class="mg-title">Won&rsquo;t Have (Explicitly Out of Scope)</span>
+          <span class="mg-tag tag-wont"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>3 exclusions</span>
+        </div>
+        <ul class="req-list">
+          <li class="req-item">
+            <span class="req-code">W1</span>
+            <div><strong>Automatic AI pass or override of failed sensor logs:</strong> breaks the &ge;99.5% audit completeness guardrail and introduces unverified regulatory risk on cold-chain and ADR loads.</div>
+          </li>
+          <li class="req-item">
+            <span class="req-code">W2</span>
+            <div><strong>Per-fleet custom compliance rule builder in pilot:</strong> delays Q1 Quick Win delivery before validating core completion uplift on standard regulatory checks.</div>
+          </li>
+          <li class="req-item">
+            <span class="req-code">W3</span>
+            <div><strong>Executive compliance analytics dashboard (B8 Hard No) or in-app compliance training tours (B10):</strong> outside pilot scope and explicitly deferred on the roadmap.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 METRICS & GUARDRAILS -->
+    <section class="prd-sec" id="metrics">
+      <div class="sec-head">
+        <span class="sec-idx">3.</span>
+        <h2>Success Metrics &amp; Guardrails</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Type</th>
+              <th>Baseline</th>
+              <th>Pilot Target</th>
+              <th>Measurement Window</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Median compliance check time</strong></td>
+              <td><span class="metric-kind mk-primary"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>Primary</span></td>
+              <td class="tabnum">14.6 min</td>
+              <td class="delta-num">&le;7.0 min</td>
+              <td>Live timer from review start to locked certificate (vs. 3.0m benchmark)</td>
+            </tr>
+            <tr>
+              <td><strong>Compliance completion rate</strong></td>
+              <td><span class="metric-kind mk-primary"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>Primary</span></td>
+              <td class="tabnum">48%</td>
+              <td class="delta-num">&ge;75%</td>
+              <td>&ge;328 pilot shifts across 8 depots / 6 fleets (6-wk pilot charter; closes 71% &rarr; 48% gap)</td>
+            </tr>
+            <tr>
+              <td><strong>Audit completeness</strong></td>
+              <td><span class="metric-kind mk-guard"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg>Guardrail</span></td>
+              <td class="tabnum">99.5%</td>
+              <td class="delta-num">&ge;99.5%</td>
+              <td>Zero unverified cold-chain, ADR hazmat, or POD passes</td>
+            </tr>
+            <tr>
+              <td><strong>Manager Financial Reporting CSAT</strong></td>
+              <td><span class="metric-kind mk-guard"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg>Guardrail</span></td>
+              <td class="tabnum">4.5 / 5.0</td>
+              <td class="delta-num">&ge;4.3 / 5.0</td>
+              <td>Post-pilot manager survey (protect core financial reporting stability)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4 USER STORIES -->
+    <section class="prd-sec" id="stories">
+      <div class="sec-head">
+        <span class="sec-idx">4.</span>
+        <h2>User Stories</h2>
+      </div>
+      <div class="story-list">
+        <div class="story-row">
+          <div class="story-role">Fleet Coordinator<span>Post-assignment check</span></div>
+          <div class="story-body">
+            I want all 18 assigned routes pre-checked automatically against live license, temperature-sensor, ADR, and POD feeds so that I <em>never re-key compliance data across multiple browser tabs</em>.
+          </div>
+        </div>
+        <div class="story-row">
+          <div class="story-role">Fleet Coordinator<span>Peak morning dispatch</span></div>
+          <div class="story-body">
+            I want clean auto-verified routes collapsed for one-click bulk confirmation so that I spend my time <em>only on real sensor, permit, or POD failures</em> and finish in under 7 minutes.
+          </div>
+        </div>
+        <div class="story-row">
+          <div class="story-role">Compliance Auditor<span>Regulatory defense</span></div>
+          <div class="story-body">
+            I want failed cold-chain, ADR, and POD checks blocked from verbal overrides&mdash;and stale telemetry (&gt;15 min lag) blocked from bulk pass&mdash;so that <em>every certified shift preserves &ge;99.5% audit integrity</em>.
+          </div>
+        </div>
+        <div class="story-row">
+          <div class="story-role">Shift B Coordinator<span>Downstream B3 handoff</span></div>
+          <div class="story-body">
+            I want the locked Compliance Certificate to feed directly into Shift Handoff (B3) with held routes pre-populated so that <em>unresolved holds never vanish between shifts</em>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 FUNCTIONAL SPECIFICATIONS -->
+    <section class="prd-sec" id="requirements">
+      <div class="sec-head">
+        <span class="sec-idx">5.</span>
+        <h2>Functional Specifications</h2>
+      </div>
+      <div class="fr-list">
+        <div class="fr-row">
+          <div class="fr-id">FR-1</div>
+          <div>
+            <div class="fr-title">Auto-populated 18-route compliance queue</div>
+            <div class="fr-desc">Ingest live driver license validity, reefer temp-sensor telemetry, ADR hazmat certificates, and mobile POD heartbeats immediately after Step 1 route assignment. Provide All (18), Needs check (4), and Auto-verified (14) ledger filters.</div>
+          </div>
+        </div>
+        <div class="fr-row">
+          <div class="fr-id">FR-2</div>
+          <div>
+            <div class="fr-title">One-click bulk confirm &amp; stale-telemetry guard (&gt;15 min lag)</div>
+            <div class="fr-desc">Collapse clean routes into an expandable drawer with a one-click bulk confirm action. Whenever telemetry sync lag exceeds 15 minutes, disable bulk one-click pass, relabel clean routes with amber &ldquo;Last synced 19m ago&rdquo;, and require explicit manual spot-check confirmation.</div>
+          </div>
+        </div>
+        <div class="fr-row">
+          <div class="fr-id">FR-3</div>
+          <div>
+            <div class="fr-title">Exception review &amp; hard Safety Guard</div>
+            <div class="fr-desc">Every critical failure (cold-chain gap, offline POD, expiring ADR permit) requires an action note (&ge;8 characters) and either <em>Place on Hold for Shift B</em> or <em>Reassign Vehicle/Driver</em>. Verbal &ldquo;Mark Compliant&rdquo; is removed by design. Low-severity advisories (e.g., door seal mismatch) stay compact unless expanded.</div>
+          </div>
+        </div>
+        <div class="fr-row">
+          <div class="fr-id">FR-4</div>
+          <div>
+            <div class="fr-title">Append-only evidence chips, live timer &amp; jump-link validation</div>
+            <div class="fr-desc">Quick evidence chips append to typed text without overwriting bay or temperature notes and auto-sync disposition. The sticky Deep Spruce rail tracks live elapsed time against the 14.6-minute baseline, readiness checks, audit completeness preview, and clickable <code>Jump to RT-xxx</code> error links.</div>
+          </div>
+        </div>
+        <div class="fr-row">
+          <div class="fr-id">FR-5</div>
+          <div>
+            <div class="fr-title">Immutable Compliance Certificate &amp; B3 Handoff bridge</div>
+            <div class="fr-desc">Generate a unique timestamped certificate ID (<code>CMP-YYYYMMDD-SHIFTA-XXXX</code>), lock Screen 1 against duplicate certification, support append-only post-lock addenda (HTML-escaped), export plain-text compliance logs, and link directly into Shift Handoff (B3).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 SCREENS & SMART BEHAVIORS -->
+    <section class="prd-sec" id="screens">
+      <div class="sec-head">
+        <span class="sec-idx">6.</span>
+        <h2>3-Screen Flow &amp; Smart Behaviors</h2>
+      </div>
+
+      <div class="screen-flow">
+        <div class="sf-step">
+          <span class="sf-num">1</span>
+          <h3 class="sf-title">Compliance Queue</h3>
+          <div class="sf-desc">Full-bleed Spruce stage showing 18 assigned routes, live sync timestamp, shape-coded composition bar (14 auto-verified, 3 critical holds, 1 advisory), Hi-Vis review CTA, and filterable route ledger.</div>
+        </div>
+        <div class="sf-step">
+          <span class="sf-num">2</span>
+          <h3 class="sf-title">Exception Workbench</h3>
+          <div class="sf-desc">Split workbench pairing collapsible auto-verified routes and Safety-Guarded exception cards on Chalk with a sticky Deep Spruce rail featuring a live check timer, readiness meter, and clickable jump links.</div>
+        </div>
+        <div class="sf-step">
+          <span class="sf-num">3</span>
+          <h3 class="sf-title">Compliance Certificate</h3>
+          <div class="sf-desc">Immutable receipt with unique certificate ID, elapsed time vs. 14.6m baseline, 4-column metadata strip, recorded exception decisions, append-only addenda, plain-text export, and B3 Handoff bridge.</div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Smart interaction rules (When &rarr; Then)</h3>
+      <div class="rule-matrix">
+        <div class="rule-row">
+          <div class="rule-when">User clicks a quick evidence chip</div>
+          <div class="rule-then">Append the snippet after any existing text (never overwrite bay/temperature notes) and automatically select the matching Hold or Reassign disposition.</div>
+        </div>
+        <div class="rule-row">
+          <div class="rule-when">Telemetry sync lag exceeds 15 minutes</div>
+          <div class="rule-then">Show amber stale-lag banners, disable one-click bulk pass, require explicit manual spot-check acknowledgment, and stamp a stale-telemetry flag onto the locked certificate.</div>
+        </div>
+        <div class="rule-row">
+          <div class="rule-when">User clicks Lock with incomplete critical holds</div>
+          <div class="rule-then">Highlight missing cards, display clickable <code>Jump to RT-xxx</code> buttons in the Spruce rail, scroll smoothly to the first blocker, and clear errors immediately on input.</div>
+        </div>
+        <div class="rule-row">
+          <div class="rule-when">All 18 routes auto-verify with 0 exceptions</div>
+          <div class="rule-then">Skip manual triage cards and enable true one-click bulk confirmation &amp; certificate lock directly into B3 Shift Handoff.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 EDGE CASES, SAFETY & BOUNDARIES -->
+    <section class="prd-sec" id="safety">
+      <div class="sec-head">
+        <span class="sec-idx">7.</span>
+        <h2>Edge Cases, Safety Guard &amp; Technical Scope</h2>
+      </div>
+
+      <div class="safety-banner" role="note" aria-label="Compliance Safety Guard">
+        <svg class="safety-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.2" r=".85" fill="currentColor"/></svg>
+        <div>
+          <strong><span class="sr-only">Warning: </span>Hard Compliance Safety Guard (Non-Negotiable)</strong>
+          <p>Failed cold-chain temperature sensors, expiring ADR hazmat certificates, and offline POD modules can never be verbally marked &ldquo;Compliant.&rdquo; Coordinators may only <em>Place on Hold for Shift B</em> or <em>Reassign Vehicle/Driver</em>. Every user-entered note and addendum is HTML-escaped to prevent XSS.</p>
+        </div>
+      </div>
+
+      <div class="edge-grid">
+        <div class="edge-row">
+          <div class="edge-case">All 18 auto-verified (0 exceptions)</div>
+          <div class="edge-behavior">18/18 pass automated checks; Coordinator confirms in a single click and locks the certificate in under 15 seconds.</div>
+        </div>
+        <div class="edge-row">
+          <div class="edge-case">Sensor feed lag (19m &gt; 15m cap)</div>
+          <div class="edge-behavior">One-click bulk pass is disabled; green badges switch to amber &ldquo;Last synced 19m ago&rdquo;; explicit manual spot-check acknowledgment required and stamped onto certificate.</div>
+        </div>
+        <div class="edge-row">
+          <div class="edge-case">Duplicate certification attempt</div>
+          <div class="edge-behavior">Screen 1 CTA locks to &ldquo;View Compliance Certificate&rdquo; once sealed so the immutable record feeding B3 cannot be overwritten.</div>
+        </div>
+        <div class="edge-row">
+          <div class="edge-case">Late telemetry upload after lock</div>
+          <div class="edge-behavior">Original certificate remains read-only; Coordinators append timestamped post-lock addenda that also appear in the plain-text export.</div>
+        </div>
+      </div>
+
+      <div class="boundary-pair">
+        <div class="bp-col">
+          <h3>Prototype Technical Approach</h3>
+          <p>Self-contained standalone HTML/CSS/JS state machine with zero external API calls, live elapsed-time ticker, keyboard exception navigation (<code>Alt+N</code> / <code>Alt+P</code>), strict XSS HTML-escaping, and responsive layout verified from 1440px desktop down to 390px mobile. Full cross-service B1&rarr;B3 payload hydration runs via event/API in production, while this standalone prototype demonstrates the locked Compliance Certificate (persisting the certificate summary to <code>sessionStorage</code> under <code>rl_b1_cert</code>) plus direct handoff launch into Shift Handoff (B3).</p>
+        </div>
+        <div class="bp-col">
+          <h3>Out of Scope for Prototype</h3>
+          <p>No live telematics broker ingestion, no backend cross-service B1&rarr;B3 event bus or database persistence, no AI auto-pass overrides (W1), no per-fleet custom rule builder (W2), and no executive analytics dashboard (B8).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 PROTOTYPE-DRIVEN SPEC REVISIONS -->
+    <section class="prd-sec" id="revisions">
+      <div class="sec-head">
+        <span class="sec-idx">8.</span>
+        <h2>Decisions Log &amp; Prototype-Driven Revisions</h2>
+      </div>
+      <p class="sec-sub">
+        Interactive testing across the 4 exceptions, All 18 auto-verified, and 19m Sensor Feed Lag scenarios uncovered 3 specification gaps that were resolved in this PRD.
+      </p>
+
+      <div class="revisions-shell spruce-zone">
+        <p class="rev-intro">
+          Each revision below directly tightens the audit completeness guardrail (&ge;99.5%) without sacrificing the &le;7.0-minute compliance speed target.
+        </p>
+
+        <div class="rev-card">
+          <div class="rev-head">
+            <span class="rev-title">Revision 1: Hard Safety Guard blocking &ldquo;Mark Compliant&rdquo;</span>
+            <span class="rev-tag">Updated M2 &amp; FR-3</span>
+          </div>
+          <div class="rev-diff">
+            <div class="rev-before">
+              <div class="rev-col-lbl">Original draft</div>
+              Exception cards offered a generic &ldquo;Mark Compliant&rdquo; toggle alongside Hold and Reassign, letting Coordinators verbally clear active cold-chain and ADR failures.
+            </div>
+            <div class="rev-after">
+              <div class="rev-col-lbl">Updated PRD spec</div>
+              Removed &ldquo;Mark Compliant&rdquo; on live sensor, ADR, and POD failures. Only &ldquo;Place on Hold for Shift B&rdquo; or &ldquo;Reassign Vehicle/Driver&rdquo; are allowed.
+            </div>
+          </div>
+        </div>
+
+        <div class="rev-card">
+          <div class="rev-head">
+            <span class="rev-title">Revision 2: Stale telemetry lag (&gt;15 min) disables bulk pass</span>
+            <span class="rev-tag">Updated M4 &amp; FR-2</span>
+          </div>
+          <div class="rev-diff">
+            <div class="rev-before">
+              <div class="rev-col-lbl">Original draft</div>
+              Displayed a passive warning banner when sensor feeds lagged but still kept the green one-click bulk confirm button enabled for cold-chain routes.
+            </div>
+            <div class="rev-after">
+              <div class="rev-col-lbl">Updated PRD spec</div>
+              Disables one-click bulk auto-pass whenever lag exceeds 15 minutes, switches route status to amber &ldquo;Last synced 19m ago,&rdquo; requires manual spot-check acknowledgment, and stamps a stale warning onto the certificate.
+            </div>
+          </div>
+        </div>
+
+        <div class="rev-card">
+          <div class="rev-head">
+            <span class="rev-title">Revision 3: Append-only quick evidence chips</span>
+            <span class="rev-tag">Updated S1 &amp; FR-4</span>
+          </div>
+          <div class="rev-diff">
+            <div class="rev-before">
+              <div class="rev-col-lbl">Original draft</div>
+              Clicking a quick evidence chip replaced the entire textarea value, wiping specific bay numbers and manual temperature readings the Coordinator had just typed.
+            </div>
+            <div class="rev-after">
+              <div class="rev-col-lbl">Updated PRD spec</div>
+              Quick evidence chips strictly append to existing notes without overwriting Coordinator details, while automatically syncing the matching disposition.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading-sp">Scope Guard Decisions (Won&rsquo;t Have)</h3>
+      <div class="override-list">
+        <div class="ov-row">
+          <div class="ov-badge">Excluded (W1)</div>
+          <div>Rejected <strong>automatic AI pass/override of failed sensor logs</strong> because unverified sensor clearance violates the &ge;99.5% audit completeness guardrail.</div>
+        </div>
+        <div class="ov-row">
+          <div class="ov-badge">Excluded (W2)</div>
+          <div>Deferred <strong>per-fleet custom compliance rule builder</strong> out of the 6-week Q1 pilot charter to protect Quick Win delivery (Effort 2).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 VERIFICATION & EVAL CHECKLIST -->
+    <section class="prd-sec" id="evals">
+      <div class="sec-head">
+        <span class="sec-idx">9.</span>
+        <h2>Verification &amp; Eval Criteria</h2>
+      </div>
+      <p class="sec-sub">
+        All 4 acceptance checks below map directly to the interactive B1 prototype states and edge-case scenarios.
+      </p>
+
+      <div class="eval-header-bar">
+        <span>Interactive verification checklist (click to toggle while testing)</span>
+        <span class="eval-count" id="eval-count">0 / 4 verified</span>
+      </div>
+
+      <ul class="eval-list" id="eval-list">
+        <li class="eval-item">
+          <label>
+            <input type="checkbox">
+            <span>Live sensor, ADR, and POD failures block certification until an action note (&ge;8 chars) is entered and never expose a verbal &ldquo;Mark Compliant&rdquo; override.</span>
+          </label>
+        </li>
+        <li class="eval-item">
+          <label>
+            <input type="checkbox">
+            <span>In the 19-minute Sensor Feed Lag scenario, one-click bulk auto-pass is disabled, manual spot-check acknowledgment is enforced, and a stale-lag flag stamps onto the certificate.</span>
+          </label>
+        </li>
+        <li class="eval-item">
+          <label>
+            <input type="checkbox">
+            <span>Quick evidence chips append without erasing typed bay/temperature notes, swap only conflicting system snippets when switching disposition, toggle cleanly off when clicked again, and clear inline validation banners immediately once fixed.</span>
+          </label>
+        </li>
+        <li class="eval-item">
+          <label>
+            <input type="checkbox">
+            <span>Locked Compliance Certificate records elapsed time vs. 14.6m baseline, exports plain-text logs with addenda, escapes HTML/XSS payloads as plain text, and bridges directly to B3 Shift Handoff.</span>
+          </label>
+        </li>
+      </ul>
+
+      <div class="doc-footer">
+        <div class="df-text">
+          <strong>Test every B1 requirement live</strong>
+          <span>Exercise the 4 exceptions, All 18 auto-verified, and 19m Sensor Feed Lag scenarios in the interactive prototype.</span>
+        </div>
+        <a class="btn-spruce" href="b1-prototype.html">Open B1 Interactive Prototype</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // MoSCoW tier filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const groups = document.querySelectorAll('.moscow-group');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      filterBtns.forEach(b => {
+        const isOn = b === btn;
+        b.classList.toggle('active', isOn);
+        b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      });
+      groups.forEach(g => {
+        g.classList.toggle('hidden', f !== 'all' && g.dataset.tier !== f);
+      });
+    });
+  });
+
+  // Eval checklist counter
+  const evalList = document.getElementById('eval-list');
+  const evalCount = document.getElementById('eval-count');
+  function updateEvalCount() {
+    const boxes = evalList.querySelectorAll('input[type="checkbox"]');
+    let n = 0;
+    boxes.forEach(box => {
+      box.closest('.eval-item').classList.toggle('checked', box.checked);
+      if (box.checked) n++;
+    });
+    evalCount.textContent = `${n} / ${boxes.length} verified`;
+  }
+  evalList.addEventListener('change', updateEvalCount);
+
+  // Scroll spy for left index rail
+  const sections = document.querySelectorAll('section.prd-sec');
+  const tocLinks = document.querySelectorAll('.toc-list a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-20% 0px -68% 0px', threshold: 0 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

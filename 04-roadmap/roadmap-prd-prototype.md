@@ -1,215 +1,80 @@
-
-
 # Roadmap, PRD & Prototype
 
-> **Module 4 · ★ Deliverable 4.** Repo file `04-roadmap/roadmap-prd-prototype.md` — part of your submission.
-> Do the lab in the **Module 4 · Exercise 1 Guide** (linked from the Module 4 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It becomes the **Roadmap, PRD & Prototype** slide of your Module 6 final deck. (Your Module 4 · Exercise 2 PRD sprint lands in `prd-and-prototype.md`.)
+> **Module 4 · ★ Deliverable 4.** Scenario 2: **RouteLogic Velocity** (B2B · Risk: Usability).
+> Full PRD sprint log in [`prd-and-prototype.md`](prd-and-prototype.md).
 
 ## High-level product roadmap
 
-_Future direction, key milestones, and phased execution over time._ 
+**Interactive roadmap:** [justynaszczepankowska.github.io/pm-final-project/04-roadmap/roadmap.html](https://justynaszczepankowska.github.io/pm-final-project/04-roadmap/roadmap.html)
 
-<img width="1502" height="717" alt="Screenshot 2026-12-09 at 13 59 20" src="https://github.com/user-attachments/assets/a08c78d7-d7c9-433b-9197-f54895329832" />
-_____
+The roadmap is drawn as a route map. Each line is an outcome for Fleet Coordinators, and it ends at the number it has to reach. Stations on a line are the features that move it. Now is the 6-week pilot charter (Weeks 1–4 controlled 8-depot / 6-fleet A/B test + Weeks 5–6 GA rollout). Next is post-gate general release expansion. Later is direction only, not a commitment.
+
+### Anchors
+
+- **Goal:** Stop complexity churn in enterprise fleets. 4 of the last 5 lost accounts left because the product got too complex.
+- **Crux:** Every stakeholder request shipped, so the core Coordinator flow got slower until teams moved their work to WhatsApp and paper.
+- **Hard no during the pilot:** No new manager analytics or training content.
+- **Primary metric:** Shift handoff completion, 31% → ≥65%.
+
+### Outcome routes
+
+| Route | Outcome | Today | Target |
+|---|---|---|---|
+| R1 Compliance in minutes | Coordinators clear compliance checks without re-keying what the system already knows | 14.6 min (benchmark 3) | ≤7.0 min |
+| R2 Handoffs that happen | Every shift ends with a complete handoff in the app, not in a WhatsApp thread | 31% complete | ≥65% |
+| R3 Drivers back on the system | Drivers confirm stops in the app, so Coordinators stop chasing updates | 31 min a day of workarounds | ≤15 min a day |
+
+### Prioritisation (value vs effort, 1–5)
+
+High value is 4 or more. Low effort is 2 or less.
+
+| Lane | Item | Route | Value | Effort | Quadrant | Why | Change from AI baseline |
+|---|---|---|---|---|---|---|---|
+| Now | B1 One-Click Compliance Checklist | R1 | 5 | 2 | Quick win | The check takes 14.6 min against a 3 min benchmark, and the funnel breaks here (71% assign, 48% log compliance) | |
+| Now | B3 Shift Handoff Wizard | R2 | 5 | 3 | Major project | Only 31% complete a handoff (11.3 min against 4.5). Primary metric step. Reads live compliance API directly in Wks 1–4 A/B; pairs with B1 post-gate | |
+| Now | B5 Step Progress Indicator | R2 | 3 | 1 | Fill-in | 69% drop off after assigning routes with no sense of what is left. Costs days | Moved from fill-in to Now |
+| Now | T1 Driver message log (experiment) | R3 | 3 | 1 | Experiment | Sizes the driver data gap before committing engineers to B11. Run by the CS lead for 2 weeks | Added |
+| Next | B6 Driver Alert Notifications | R3 | 4 | 2 | Quick win | Reroutes take 8–15 min to reach drivers, so WhatsApp is the real system | Value 3 → 4 |
+| Next | B11 Offline 1-Tap Delivery Confirmation | R3 | 4 | 3 | Major project | 3 taps across 3 screens, blank route offline, 5 of 7 drivers carry paper. Depends on T1 | Added from discovery |
+| Next | B9 Compliance Audit Trail Export | R1 | 3 | 2 | Fill-in | Guardrail: once checks get faster, auditors need proof nothing was skipped | |
+| Next | B2 Smart Daily Report Auto-Fill | R2 | 3 | 3 | Time sinker | 18% file the report (9.7 min against 3). Waits until handoff works | |
+| Later | B4 Mobile-First Coordinator Dashboard | R2 | 3 | 4 | Time sinker | Right direction, too big for two engineers in a 6-week pilot | Value 4 → 3 |
+| Later | B7 Contextual AI ETA Display | R3 | 2 | 3 | Time sinker | Only 11% of drivers use AI ETAs today. Moves neither compliance nor handoff | |
+
+### Cut
+
+| Item | Value | Effort | Requested by | Why we cut it |
+|---|---|---|---|---|
+| B8 Fleet Analytics Manager View | 1 | 4 | Sales | Managers already rate reporting 4.5 out of 5, and it gives Coordinators nothing. Breaks the hard no |
+| B10 In-App Coordinator Training | 1 | 2 | CS | Training people on a broken 14.6-minute flow does not fix the flow. Breaks the hard no |
+
+### Milestones
+
+1. **Pilot A/B validation, weeks 1–4:** Run a 4-vs-4 depot-cluster A/B test of B3 standalone across 8 depots / 6 regional fleets (≥328 shifts), reading the existing live compliance API directly. Run T1 in weeks 1–2.
+2. **Pilot decision & GA, weeks 5–6:** Ship to general release (bundling B1 & B5) if handoff completion reaches ≥65% (kill <50%) and guardrails hold (≥99.5% audit completeness, ≥4.3 Manager CSAT).
+3. **General release expansion:** B6, B11 (if T1 confirms the gap), B9 and B2.
+4. **Later:** Revisit B4 and B7 once B1 and B3 have proved the core flow.
 
 ## PRD snippets
 
-# B1 · One-Click Compliance Checklist
-## PRD & Prototype Specification
+**Scoped "Now" feature:** **B3 · Shift Handoff Wizard** (Route R2 — Handoffs that happen). Full sprint log in [`04-roadmap/prd-and-prototype.md`](prd-and-prototype.md).
 
-### Overview
+- **Vision:** Eliminate 11.3-minute manual shift handoffs and WhatsApp workarounds with an exception-only, async 3-step handoff backed by an immutable audit record.
+- **Target & guardrails:** Shift handoff completion **31% → ≥65%** (≥328 shifts across 8 depots / 6 fleets; kill `<50%`); median duration **11.3 min → ≤4.5 min**; compliance audit completeness **≥99.5%**; Manager Financial Reporting CSAT **≥4.3 / 5.0**.
+- **Finalized Must-Haves (4):**
+  1. Auto-populated shift snapshot pulling all 18 routes from live route and existing compliance API feeds (zero re-keying; standalone during Wks 1–4 A/B and paired with B1 at GA; cleared routes auto-verified and collapsed).
+  2. Exception triage requiring an action note (≥8 chars) and a Carry Over / Escalate decision per critical hold, with an Audit Guard blocking verbal resolution of unverified compliance/POD holds.
+  3. One-way async sign-off pre-selecting the rostered Shift B lead (with off-shift override logging) and locking an immutable timestamped waybill without waiting for Shift B to log in.
+  4. Guided 3-step flow (Dispatch Board → Exception Triage → Signed Handoff Record) with live inline validation, clickable error jump links, and append-only post-sign-off addenda.
+- **Deliberate cuts (Won't):** Live 2-way incoming acceptance/chat (blocks async handover) and AI-written narrative shift summaries (risks hallucinating compliance states).
+- **PRD gaps caught during prototyping:** (1) Removed "Resolved before sign-off" on unverified holds so verbal confirmation cannot bypass compliance; (2) Defined stale-sync (>15 min) behavior — pauses auto-clearance and stamps an immutable warning on the receipt; (3) Locked Screen 1 to "View handoff receipt" post-sign-off and pre-selected the rostered Shift B lead for true 1-click sign-off on 0-exception shifts.
 
-**Core description**  
-Let a frontline coordinator open the required checklist from the dispatch workflow, complete and save its items in Velocity, and see when it is ready to submit—without tracking the steps in a spreadsheet.
+## Wireframes / prototype
 
-| Field | Detail |
-|---|---|
-| **Selected “Now” feature** | B1 · One-Click Compliance Checklist |
-| **Persona** | Time-pressed fleet coordinator at a regional delivery fleet |
-| **Moment of misery** | Routine coordination is slowed by administrative complexity, leading coordinators to track or re-enter work outside Velocity. |
-| **Primary metric** | Daily dispatch workflows completed end-to-end in Velocity |
-| **Pilot scope** | Four weeks, three accounts |
-| **Checklist content** | Not provided. Confirm the required items and checklist template with pilot accounts before implementation. |
+**Live interactive prototype:** [justynaszczepankowska.github.io/pm-final-project/04-roadmap/prototype.html](https://justynaszczepankowska.github.io/pm-final-project/04-roadmap/prototype.html)
 
-> **Scope check:** The checklist should be part of the selected end-to-end dispatch workflow to plausibly move the primary metric. Measure checklist completion alongside workflow completion. Confirm the workflow connection before treating the metric impact as established.
+Three-screen clickable workflow built around **B3 · Shift Handoff Wizard** (with scenario switcher for **3 exceptions**, **All clear (0)**, and **Stale sync (22m)**):
 
-## 1. Vision
-
-Give time-pressed fleet coordinators a fast, reliable way to complete compliance checks inside the dispatch workflow instead of using spreadsheet workarounds.
-
-## 2. Press release
-
-Today, frontline fleet coordinators lose time navigating Velocity’s administrative complexity and often track required compliance work outside the product. The One-Click Compliance Checklist brings the agreed checklist into the dispatch workflow, lets coordinators complete and save required items, and prevents an incomplete submission.
-
-The prototype demonstrates a pilot-ready experience for three fleet accounts. By keeping coordinators in Velocity and making remaining work visible, the feature aims to reduce administrative friction and support the product hypothesis of a 20% increase in end-to-end daily dispatch workflows—without weakening dispatch accuracy or on-time performance.
-
-## 3. Success metrics
-
-| Type | Metric | Target / interpretation |
-|---|---|---|
-| **Primary** | Daily dispatch workflows completed end-to-end in Velocity | Target a **20% relative increase** over the validated pilot baseline. |
-| **Leading indicator** | Median completion time for the selected workflow | Target a **20% decrease** from baseline. |
-| **Guardrail** | On-time dispatch and workflow error/rework rates | No material deterioration versus baseline. |
-
-The 20% targets are hypotheses to validate against a defined baseline, not established results.
-
-## 4. Requirements
-
-### Must have
-
-- Provide one agreed, account-appropriate checklist template for the pilot.
-- Let the coordinator open the checklist from the relevant dispatch workflow with one clear action.
-- Show each required item and whether it is complete.
-- Let coordinators complete required items and save progress so they can resume.
-- Prevent submission as complete when required items are missing.
-- Clearly identify the remaining required items.
-- Confirm when the checklist is complete and the dispatch workflow is submitted.
-
-### Should have
-
-- Show checklist progress in the existing step progress indicator.
-- Allow coordinators to correct an item before submission.
-- Capture basic usage events:
-  - Checklist opened
-  - Checklist completed
-  - Workflow submitted
-- Provide a simple fallback or support path if an item is unclear or cannot be completed.
-
-### Could have
-
-- Suggest checklist items using existing dispatch data, with coordinator review.
-- Support multiple checklist templates for different account workflows.
-- Improve visual polish and mobile usability beyond what is necessary for the pilot.
-
-### Won’t have now
-
-- Automatically make compliance or dispatch decisions.
-- AI-generated checklists or automatic completion of compliance items.
-- Custom checklist builders or broad template management.
-- Audit-trail export, advanced reporting, or historical compliance analytics.
-- Integrations, a full mobile-first dashboard, or in-app coordinator training.
-
-## 5. User stories and acceptance criteria
-
-### Story 1: Open the checklist from dispatch
-
-**As a** time-pressed fleet coordinator,  
-**I want** to open the compliance checklist directly from my dispatch workflow,  
-**so that** I do not have to find a separate form or track compliance in a spreadsheet.
-
-**Acceptance criteria**
-- A single **“Compliance Checklist”** entry action is visible in the workflow.
-- Selecting it opens exactly one pilot-approved checklist.
-- No login or external lookup is required.
-
-### Story 2: Complete and save required items
-
-**As a** time-pressed fleet coordinator,  
-**I want** to complete and save required checklist items,  
-**so that** I can resume the same workflow if I am interrupted.
-
-**Acceptance criteria**
-- Every item can be marked complete or incomplete.
-- Saved progress remains available after leaving and reopening the checklist within the prototype session.
-- The remaining-item count updates immediately.
-
-### Story 3: Submit only when requirements are complete
-
-**As a** time-pressed fleet coordinator,  
-**I want** submission to be blocked until every required item is complete,  
-**so that** I can file the daily report confidently and without compliance omissions.
-
-**Acceptance criteria**
-- An incomplete checklist shows exactly which items remain.
-- A complete checklist shows a confirmation.
-- The prototype makes no compliance or dispatch decisions.
-
-## 6. Prototype screens
-
-Build **exactly three screens**.
-
-### Screen 1: Entry point — Dispatch Workflow
-
-- **“Compliance Checklist”** primary button
-- Checklist status label: **Not started**, **In progress**, or **Complete**
-- Completed-item count (for example, “2 of 5 complete”)
-- Existing workflow step context
-- **“Continue workflow”** secondary action
-
-### Screen 2: Feature core — Compliance Checklist
-
-- Pilot-approved checklist title
-- Required-item list with checkboxes
-- Progress indicator
-- **“Remaining: X”** text
-- **“Save & exit”** button
-- **“Submit checklist”** button, disabled until all required items are complete
-- Clear inline message listing or highlighting incomplete items
-
-### Screen 3: Success / Confirmation
-
-- **“Checklist complete”** confirmation
-- Date and time, or a prototype placeholder
-- Checklist summary
-- Complete-item count
-- **“Return to dispatch”** primary button
-- **“Daily report ready”** status
-
-## 7. Functional requirements
-
-- Load one agreed pilot checklist template at the start of a session.
-- The entry-point button opens the checklist for the active dispatch workflow.
-- Required items have clear complete/incomplete states.
-- Checklist state persists while navigating between the three screens using React `useState` only.
-- Coordinators can mark items complete or incomplete.
-- Submission is disabled until all required items are complete.
-- Completing every item displays a confirmation and updates the entry-point status to **Complete**.
-- Returning to an incomplete checklist restores the saved item states and remaining count.
-
-> **Persistence limit:** Progress is retained while navigating between prototype screens in the current session. A page reload may reset the state; persistence beyond React memory is not required.
-
-## 8. Smart behaviors
-
-| Situation | Expected outcome |
-|---|---|
-| Coordinator opens an untouched checklist | Show all required items unchecked and status **Not started**. |
-| Coordinator completes at least one item | Update progress and set status to **In progress**. |
-| Coordinator selects **“Save & exit”** | Preserve item states and return to the dispatch workflow. |
-| Coordinator reopens an incomplete checklist | Restore saved states and show the remaining-item count. |
-| A required item is unchecked | Keep **“Submit checklist”** disabled and identify the item. |
-| All required items are checked | Enable submission and show **“All required items complete.”** |
-| Coordinator submits a complete checklist | Display the confirmation screen and mark the workflow checklist **Complete**. |
-| Coordinator attempts to confirm with incomplete items | Do not submit; retain checklist state and show an incomplete-state message. |
-| Checklist state is missing or corrupted in prototype memory | Reset to the agreed default checklist with all items incomplete and status **Not started**. Never infer or fabricate completion. |
-
-## 9. Edge cases
-
-- Coordinator leaves and reopens an incomplete checklist: restore saved progress.
-- Coordinator marks a required item complete, then reverses it: submission becomes disabled again.
-- Coordinator attempts to submit while an item remains: block submission and highlight the remaining item.
-- No checklist state exists: initialize one agreed template with all items incomplete.
-- Coordinator enters from an existing workflow: reflect that workflow’s checklist status.
-- No page reload or persistence beyond React memory is required.
-
-## 10. Technical constraints and safety
-
-- No external APIs or network requests.
-- No authentication or login.
-- Use React `useState` only for state management.
-- Use static pilot data; do not generate checklist content dynamically.
-- Do not use AI to complete, validate, or invent compliance items.
-- Keep the implementation to exactly three screens.
-- Do not build an audit system or export feature.
-- Never mark an item complete, imply compliance, or infer a successful dispatch unless the coordinator has interacted with that item or the user explicitly set it in the demo state.
-
-## 11. Decision log
-
-- **Protect the 20% primary-metric hypothesis:** Keep the checklist inside the dispatch workflow instead of isolating it as a separate administrative screen.
-- **Protect first-sprint scope:** Exclude template customization and AI automation because they do not prove whether an in-product checklist improves end-to-end dispatch completion.
-
-## 12. Evaluation criteria
-
-- **Checklist accuracy:** 100% of required-item states match the user’s direct selections; no fabricated completions or premature submissions.
-- **Time on task:** In three pilot usability sessions, coordinators complete the core checklist and return to the dispatch workflow in **60 seconds or less**, measured after the baseline workflow position is established.
-- **Safety trigger:** 100% of incomplete-submission attempts are blocked and identify at least one remaining required item; zero false-success confirmations are acceptable.
+1. **Dispatch Board (Entry):** Full-bleed shift changeover stage with live proportional fleet-composition bar (cleared / critical holds / advisory), filterable 18-route manifest, and single primary handoff CTA (locks to *View handoff receipt* after sign-off).
+2. **Exception Triage & Sign-Off Workbench:** Asymmetric split console pairing a hairline-ruled exception ledger (collapsed auto-verified routes, Audit Guard notices, quick-append action chips, compact optional advisory) against a sticky Sign-Off Panel (readiness meter, roster-preselected Shift B lead, inline validation with clickable jump links).
+3. **Signed Handoff Record (Waybill Receipt):** Locked immutable audit seal (unique audit ID + local timezone timestamp), 4-column shift metadata, recorded exception decisions, stale/off-shift flags, append-only post-sign-off addenda, and plain-text recap copy.
