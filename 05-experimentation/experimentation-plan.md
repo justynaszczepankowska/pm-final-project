@@ -1,43 +1,80 @@
 # Experimentation Plan
 
-> **Module 5 · ★ Deliverable 5.** Repo file `05-experimentation/experimentation-plan.md` — part of your submission.
-> Do the lab in the **Module 5 · Exercise Guide** (linked from the Module 5 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It becomes the **Experimentation Plan** slide of your Module 6 final deck.
+## 🧪 Overview — Unified Pilot Charter
 
-## Overview
+Before committing Next-lane engineering (**B6, B11, B9, B2**), we run a **28-day depot-cluster A/B test** across **8 enterprise depots** (6 regional fleet accounts, **4 Control vs. 4 Variant**) — forming **Weeks 1–4** of the 6-week pilot charter from Module 3 (Weeks 5–6 cover readout, champion packaging, and Tier M GA activation).
 
-_A high-level validation strategy to test your hypothesis before full-scale development._
+**Why cluster randomization:** Randomizing at the depot level prevents Shift A and Shift B leads at the same site from landing in different arms. To account for intra-depot correlation, we size for **≥164 shifts per arm (≥328 shifts total)** — absorbing a **~1.5× cluster design effect** above the unclustered requirement (105 shifts/arm) to detect our **+19 pt minimum viability floor (31% → ≥50%)** at 80% power (p < 0.05) with cluster-adjusted standard errors.
 
-_____
+---
 
-# RouteLogic Velocity — Experimentation Plan
+## ⚙️ Parameters
 
-## Overview
-
-A four-week pilot to test whether reducing administrative friction helps frontline coordinators complete more of the selected daily dispatch workflow in Velocity. The pilot will include three accounts. It is an early validation study, not definitive proof of causal impact or market-wide performance.
-
-| Element | Detail |
+| Parameter | Decision |
 |---|---|
-| **Hypothesis under test** | Guiding frontline coordinators through the selected daily dispatch workflow in Velocity—including the approved checklist, if it is part of that workflow—will increase the share of eligible workflows completed end-to-end in Velocity by reducing administrative friction. The provisional target is a **20% relative increase** versus a validated baseline, without material deterioration in on-time dispatch or workflow error/rework rates. |
-| **Experiment design** | Run a **four-week pilot across three accounts**, comparing the pilot cohort’s results with a recent, comparable baseline for the same workflow. Define the workflow, eligible starts, completion state, and baseline window before launch. Report results by account as well as overall, and collect coordinator feedback. Track checklist use as a diagnostic—not as proof of workflow impact. This is not an A/B test: with only three accounts and unknown participant volume, the pilot may not support reliable causal conclusions. If no valid baseline is available, establish one first and treat the pilot as exploratory. |
-| **Primary metric** | **End-to-end completion rate of the selected daily dispatch workflow in Velocity:** eligible workflow starts that reach the pre-defined completed/submitted state divided by all eligible starts. Provisional target: **at least a 20% relative increase** versus the validated baseline. Lock the event definitions and denominator before launch. |
-| **Guardrail metric** | Compare **on-time dispatch** and **workflow error/rework rates** with baseline. Define acceptable limits for “no material deterioration” before the pilot. Safety check: **all incomplete submissions are blocked and identify remaining items; zero false-success confirmations.** |
-| **Decision rule (ship / kill / pivot)** | **Ship / expand cautiously:** the primary target is met, guardrails remain within pre-agreed limits, data quality is sufficient, and there are no safety failures. **Pivot / iterate:** checklist use increases but end-to-end completion is flat, or coordinators continue using workarounds; investigate workflow fit and remaining friction, then retest. **Kill / pause:** an incomplete submission is accepted, a false-success state occurs, or a guardrail crosses its pre-agreed stop limit. If the baseline or data quality is inadequate, extend or redesign the experiment rather than claim success. |
-| **Findings & decision (after running it)** | **To be completed after the pilot.** Record the dates and cohort size; baseline and pilot numerators/denominators; primary and guardrail results by account and overall; checklist adoption; data-quality issues; coordinator feedback and observed workarounds; safety issues; and the resulting ship, pivot, kill, or extend decision. Do not enter projected or fabricated results. |
+| **Feature under test** | **B3 · Shift Handoff Wizard** (async 3-step exception-only handoff with Audit Guard & immutable waybill receipt) |
+| **Persona** | Fleet Coordinators (Shift A & Shift B dispatch leads) at regional enterprise logistics fleets (40+ stops/day) |
+| **Expected outcome** | Coordinators complete shift handoffs inside RouteLogic rather than abandoning to WhatsApp threads and 20-minute phone reconciliations |
+| **Primary success metric** | Shift Handoff completion rate (% of shifts with a completed, signed in-app handoff before shift close) |
+| **Baseline rate** | **31%** of shifts completed in-app (69% abandon after route assignment; median duration 11.3 min vs. 4.5 min benchmark) |
+| **Guardrail metric** | Compliance audit record completeness (zero unverified holds verbally bypassed) |
+| **Guardrail boundary** | Must not drop below **99.5%** (max −0.5 pt drop from ~100% baseline) |
+| **Second guardrail** | Manager Financial Reporting CSAT — must stay **≥4.3 / 5.0** (baseline 4.5 / 5.0; max −0.2 pt drop) |
+| **Minimum Detectable Effect (MDE)** | **+19 percentage points** (31% → ≥50% unified viability floor aligned with M3 kill gate; GA scale target remains ≥65%) |
+| **Sample size per arm** | **≥164 shifts per arm** (≥328 shifts total across 8 depots: 4 Control vs. 4 Variant; cluster-adjusted SEs at 80% power, p < 0.05) |
+| **Traffic split** | **50 / 50** randomized by depot cluster (4 Control depots / 4 Variant depots across 6 fleet accounts) |
+| **Test duration** | **28 days** (4 full weekly shift cycles) inside the 6-week pilot window — covers weekday spikes, weekend rotations, and shift handovers |
+| **Significance threshold** | **p < 0.05** (95% confidence, cluster-adjusted) |
 
-## Pre-launch checklist
+---
 
-- [ ] Confirm the selected end-to-end dispatch workflow and whether the compliance checklist is part of it.
-- [ ] Obtain each pilot account’s approval for the checklist content before implementation or use.
-- [ ] Define the baseline window, eligible cohort, workflow start and end events, denominator, and exclusions.
-- [ ] Set guardrail limits and the decision date before reviewing results.
-- [ ] Assign named owners and confirm Product, Engineering, Customer Success, Support/Operations, and Analytics capacity.
-- [ ] Test save/resume and incomplete-submission blocking; confirm that the system never marks an item complete without coordinator action.
-- [ ] Track checklist opened/completed as diagnostic adoption measures—not substitutes for the primary workflow outcome.
+## 🆚 Control vs. Variant
 
-## Interpretation caveat
+### 🅰️ Control (4 Depots)
 
-A three-account, four-week pilot can reveal usability issues, adoption, operational risks, and whether a larger test is warranted. It may not provide enough evidence to establish that the feature caused an observed change or that the result will generalize to other customers.
+Current RouteLogic post-assignment workflow. After assigning routes (**71%**), Fleet Coordinators complete existing compliance checks (**14.6 min** vs. 3.0 min benchmark) and attempt an unguided shift handoff (**11.3 min** median) — resulting in **69% abandonment** and heavy reliance on WhatsApp groups ("the real system") and 20-minute phone reconciliations (**31 min/day** of manual workarounds).
+
+### 🅱️ Variant (4 Depots)
+
+**B3 · Shift Handoff Wizard** running directly on the existing live route and compliance API feed (3-screen clickable workflow):
+
+1. **Dispatch Board Entry:** Shift changeover stage with proportional fleet-composition bar (cleared / critical holds / advisory) and a single primary handoff CTA that locks to `View handoff receipt` post-sign-off.
+2. **Exception Triage & Sign-Off Workbench:**
+   - Auto-populated 18-route snapshot with cleared routes collapsed
+   - Exception-only ledger requiring an action note (≥8 chars) and a **Carry Over / Escalate** decision per critical hold
+   - **Audit Guard** blocking verbal resolution of unverified compliance/POD holds
+   - Stale-sync (>15 min) warning state
+   - Roster-preselected Shift B lead
+3. **Signed Handoff Record (Waybill Receipt):** One-way async sign-off generating an immutable timestamped audit seal, recorded exception decisions, and append-only post-sign-off addenda (no live 2-way chat required).
+
+### 🔒 Held Constant (Isolation Check)
+
+B3 runs standalone on the existing compliance API feed — both Control and Variant depots run the exact same:
+
+- Dispatch Board version
+- Existing compliance UI
+- Driver mobile app
+- Manager Financial Reporting module
+- CS support cadence
+- Shift schedules
+
+Holding **B1 (One-Click Compliance UI)** and **B5 (Step Progress)** out of the 28-day test isolates B3's standalone handoff impact cleanly; B1 and B5 bundle into full rollout once B3 clears the gate to cut upstream compliance time (**14.6 min → ≤7.0 min**).
+
+---
+
+## 💡 Hypothesis
+
+> **I believe that** B3 · Shift Handoff Wizard (exception-only async 3-step handoff with Audit Guard)
+> **for** Fleet Coordinators at regional logistics fleets
+> **will result in** completing shift handoffs inside RouteLogic instead of WhatsApp and phone calls,
+> **as measured by** lifting Shift Handoff completion rate past the **≥50% viability floor (+19 pts)** toward our **≥65% GA scale target** within **28 days** (4 weekly cycles) across **8 depots (≥328 shifts)**.
+> **We will protect** Compliance audit record completeness (**≥99.5%**) and Manager Financial Reporting CSAT (**≥4.3 / 5.0**) throughout the test.
+
+---
+
+## 🚦 Unified Shipping Criteria & Decision Rule (aligned with M3 & M6)
+
+- ✅ **Ship (Proceed to Tier M GA):** Shift Handoff completion reaches **≥65% (+34 pts)** with median duration trending toward **≤4.5 min** at p
 
 
 _____
