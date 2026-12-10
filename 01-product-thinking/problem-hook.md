@@ -1,54 +1,41 @@
 # Problem Hook & Value Proposition: [StreamLine / RouteLogic / your initiative]
 
-> **Module 1 · ★ Deliverable 1.** Repo file `01-product-thinking/problem-hook.md` — part of your submission.
-> Do the lab in the **Module 1 · Exercise 2 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It becomes the **Problem, Value & Hypothesis** slide of your Module 6 final deck. (Your Module 1 · Exercise 1 discovery map lands in `strategic-map.md`.)
+## 📝 Responses
 
-## 1. Chosen scenario
+**Chosen path — Which scenario are you committing to? (StreamLine or RouteLogic, or your own)**  
+**RouteLogic Velocity** (Scenario 2 · B2B · Risk: **Usability**) — restoring frontline operational speed and reliability for regional delivery drivers and fleet dispatchers without stripping away enterprise reporting depth.
 
-**Path:** _StreamLine Spotlight (B2C) · RouteLogic Velocity (B2B) · my own initiative_
+**Strategic crisis — Based on the brief, if the company does nothing for 12 months, what happens to its market position?**  
+If we do nothing for 12 months, RouteLogic will **lose flagship enterprise accounts to leaner rivals** — triggering broader renewal churn as buyers see frontline adoption collapse. RouteLogic risks being **relegated to a back-office compliance tool** while faster challengers capture daily fleet execution and expand upward into the C-suite.
 
-Route Logic Velocity.
+**Moment of misery — What is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn't serving them?**  
+Frontline drivers and dispatchers — who use roughly **5%** of the platform — abandon RouteLogic mid-shift:
 
-## 2. The strategic crisis
+- **Drivers** tap through **3 screens in the rain** to mark a stop delivered, lose remaining stops to mid-route crashes or blank offline screens, and carry paper manifests (**5 of 7 drivers**) and morning route screenshots.
+- **Dispatchers** face **8–15 min** reassignment delays and **20–60 min** status lag, forcing them to treat a WhatsApp group as **"the real system."**
 
-_The big-picture business risk. If the company does nothing for 12 months, what happens to its market position?_
+**Problem hook — Summarize the business risk and user pain into one urgent sentence.**
 
-If we do nothing for 12 months, the company will risk losing enterprise customers and market share as frustrated coordinators and their organizations move to leaner competitors.
+> We must stop losing enterprise renewals to leaner rivals by eliminating the legacy UI bloat and critical reliability failures that force delivery drivers and dispatchers to run daily operations on WhatsApp, phone calls, screenshots, and paper manifests instead of RouteLogic.
 
-## 3. The moment of misery
+**Value proposition — Based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?**
 
-_The specific point where the product fails the user, forcing a manual workaround (Google, spreadsheets, group texts, a competitor)._
+> **For** delivery drivers and fleet dispatchers at regional logistics companies, **RouteLogic Velocity** strips legacy noise out of the 5% of actions used every day and restores fast, offline-resilient, real-time route execution — beating WhatsApp and paper on speed and reliability while keeping the enterprise admin reporting buyers purchase us for intact and out of the way — **urgent now because** flagship enterprise accounts are actively trialing leaner competitors as frontline adoption drags down renewals.
 
-> The user is currently forced to track and coordinate logistics work in spreadsheets or other workarounds because Velocity makes the process too administratively cumbersome.
+---
 
-## 4. Problem hook
+## 🧊 Cold-Read Your Own Hook
 
-_One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
+**Is the business risk high enough to justify a new initiative, a high-stakes threat, or a minor inconvenience?**  
+**Yes — this is a high-stakes retention threat, not a minor inconvenience.** Enterprise accounts are actively trialing a leaner competitor, regional managers warn that daily driver friction is putting renewal at risk, and frontline usage has collapsed to **~5%** of the suite.
 
-> We must protect enterprise customers and market position by removing the administrative burden that forces frontline coordinators to manage logistics work outside Velocity.
+**Is the moment of misery a systemic problem or just an edge case?**  
+**Systemic.** Across **12 user interviews** and **10 bugs**, frontline teams consistently bypass RouteLogic during core shifts:
 
-## 5. Value proposition
+- **5 of 7** drivers keep paper manifests
+- Dispatchers run WhatsApp as the real system
+- POD uploads silently fail **~35%** of the time
+- Core actions like `Start Route` and `Mark Delivered` are buried behind multi-screen bloat
 
-_Who it's for, the new value, and why it's urgent to launch now._
-
-> For frontline coordinators at enterprise accounts, we will make logistics work faster and easier to manage in Velocity, reducing the need for spreadsheet workarounds, because the current administrative burden is pushing customers toward leaner competitors.
-> 
-## 6. Cold-read self-review
-
-Question Skeptical stakeholder’s answer Is the business risk high-stakes enough to justify a new initiative? Potentially. Enterprise churn and lost market position are serious risks, but the brief needs evidence—such as renewal risk, churn, or competitive losses—to show the scale. Is the moment of misery systemic, or just an edge case? It sounds recurring among frontline coordinators, but its reach is unproven. Confirm how many users face it and how often they rely on workarounds. Does the value proposition actually remove the obstacle? Not yet specific enough. “Make logistics work faster and easier” is an outcome; name the administrative steps the initiative will eliminate or simplify, and how success will be measured.
-
-| Question | Your answer |
-|---|---|
-| Is the business risk high-stakes enough to justify a new initiative? | _____ |
-| Is the moment of misery systemic, or just an edge case? | _____ |
-| Does the value proposition actually remove the obstacle? | _____ |
-
-## 7. Finalized hypothesis _(complete in Module 3)_
-
-Based on coordinator interviews and workflow data confirming that administrative steps drive spreadsheet workarounds, I believe that simplifying those steps for frontline coordinators at enterprise accounts will reduce median time spent completing key logistics workflows by 20%, as measured by a 20% decrease in median workflow completion time. I will protect on-time dispatch and error rates and make a go/no-go decision after an 8-week pilot.
-
-The 20% target and 8-week window are starting assumptions—not evidence from the brief. Check that the pilot can measure them reliably before committing.
-## Link to full artifact
-
-_[link to your Problem Hook Builder export]_
+**Does the value proposition actually remove the obstacle you identified, or is it a generic feature?**  
+**It directly removes both obstacles uncovered in discovery** rather than bolting on another feature: Velocity strips legacy clutter from the daily 5% critical path and fixes core offline/sync reliability, so RouteLogic outperforms WhatsApp and paper while keeping enterprise admin reporting intact.
