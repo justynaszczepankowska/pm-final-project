@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Roadmap (Q1 Pilot) | RouteLogic Velocity</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23C8F169'/%3E%3Cpath d='M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z' fill='%230E3B2C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --chalk: #FAF9F6;
+    --paper: #FFFFFF;
+    --limestone: #F0EFEA;
+    --limestone-soft: #F6F5F0;
+    --limestone-deep: #E5E3DC;
+    --spruce: #0E3B2C;
+    --spruce-mid: #164C3A;
+    --spruce-line: #235D49;
+    --spruce-border-hover: #3D8068;
+    --spruce-muted: #B6D6C9;
+    --spruce-ink: #E2EFE9;
+    --spruce-copy: #DCECE5;
+    --spruce-note: #C4DDD2;
+    --spruce-soft: #E3F1EA;
+    --hivis: #C8F169;
+    --hivis-hover: #D5F684;
+    --ink: #1B231F;
+    --ink-2: #44504A;
+    --muted: #58665F;
+    --rule: #DAD7CE;
+    --rule-strong: #C2BEB3;
+
+    --vermilion: #C8281D;
+    --vermilion-soft: #FDF2F1;
+    --vermilion-rule: #F2C4BF;
+    --vermilion-dark-accent: #FCA5A5;
+    --ochre: #8F4400;
+    --ochre-track: #B35900;
+    --ochre-soft: #FEF6EA;
+    --ochre-rule: #F0CFA3;
+    --clear: #126E47;
+    --clear-soft: #EDF8F2;
+    --clear-rule: #B6E1CC;
+    --plum: #5C2899;
+    --plum-soft: #F5F0FC;
+    --plum-rule: #D6C2F0;
+
+    --r-sm: 4px;
+    --r-md: 6px;
+    --ty: 36px;
+    --lw: 8px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--chalk);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--hivis); color: var(--spruce); }
+  button, input { font-family: inherit; color: inherit; }
+  .tabnum { font-variant-numeric: tabular-nums; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  a { color: var(--spruce); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--clear); }
+
+  :focus-visible { outline: 2.5px solid var(--spruce); outline-offset: 2px; }
+  .spruce-zone :focus-visible { outline-color: var(--hivis); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .cell::before, .dot, .term .tb { animation: none; }
+    .anav-link, .btn-print, .btn-hivis, .btn-hivis-lg, .btn-ghost-light,
+    .stop, .dot, .chev, .stub, .scrim, .drawer, .suite-link { transition: none; }
+  }
+
+  /* ==================== TOP APPLICATION BAR ==================== */
+  .topbar {
+    background: var(--spruce);
+    color: var(--paper);
+    min-height: 56px;
+    padding-inline: 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    border-bottom: 1px solid var(--spruce-line);
+    position: sticky; top: 0; z-index: 40;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 11px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700; font-size: 16px; letter-spacing: -.02em; color: var(--paper);
+    white-space: nowrap; text-decoration: none;
+  }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: var(--r-sm);
+    background: var(--hivis); color: var(--spruce);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 12px; letter-spacing: -.04em;
+  }
+  .brand-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500; color: var(--spruce-muted);
+    padding-inline-start: 11px; border-inline-start: 1px solid var(--spruce-line);
+  }
+
+  .artifact-nav {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 13.5px; flex-wrap: wrap;
+  }
+  .anav-link {
+    display: inline-flex; align-items: center;
+    color: var(--spruce-muted);
+    text-decoration: none;
+    padding: 8px 12px;
+    min-height: 40px;
+    border-radius: var(--r-sm);
+    font-weight: 500;
+    transition: background .15s, color .15s;
+    white-space: nowrap;
+  }
+  .anav-link:hover { color: var(--paper); background: rgba(255,255,255,.08); }
+  .anav-link.current {
+    color: var(--paper); font-weight: 600;
+    background: var(--spruce-mid);
+    box-shadow: inset 0 -2px 0 var(--hivis);
+  }
+
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .btn-print {
+    background: transparent;
+    color: var(--spruce-ink);
+    border: 1px solid var(--spruce-line);
+    border-radius: var(--r-sm);
+    padding: 8px 14px;
+    min-height: 40px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+    white-space: nowrap;
+  }
+  .btn-print:hover { background: var(--spruce-mid); border-color: var(--spruce-border-hover); color: var(--paper); }
+
+  /* ==================== FULL-BLEED SPRUCE MASTHEAD ==================== */
+  .masthead {
+    background: var(--spruce);
+    color: var(--paper);
+    border-bottom: 3px solid var(--hivis);
+  }
+  .masthead-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 40px 32px 34px;
+  }
+  .doc-meta-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px;
+    font-size: 13.5px; color: var(--spruce-muted);
+    margin-bottom: 14px;
+  }
+  .doc-id-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--spruce-mid);
+    border: 1px solid var(--spruce-line);
+    color: var(--hivis);
+    padding: 3px 10px; border-radius: var(--r-sm);
+    font-weight: 700; font-size: 13px;
+  }
+  .masthead-top {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px;
+    margin-bottom: 28px;
+  }
+  .masthead h1 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(32px, 4.4vw, 48px);
+    font-weight: 800; line-height: 1.06; letter-spacing: -.03em;
+    margin: 0 0 12px;
+  }
+  .masthead-lead {
+    font-size: 16.5px; line-height: 1.55;
+    color: var(--spruce-copy); max-width: 66ch; margin: 0;
+  }
+  .masthead-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-hivis-lg {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--hivis); color: var(--spruce);
+    border: none; border-radius: var(--r-sm);
+    padding: 10px 18px; min-height: 44px;
+    font-size: 14px; font-weight: 700;
+    text-decoration: none; cursor: pointer;
+    transition: background .15s; white-space: nowrap;
+  }
+  .btn-hivis-lg:hover { background: var(--hivis-hover); color: var(--spruce); }
+  .btn-ghost-light {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--paper);
+    border: 1px solid var(--spruce-line); border-radius: var(--r-sm);
+    padding: 10px 16px; min-height: 44px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+    transition: background .15s, border-color .15s; white-space: nowrap;
+  }
+  .btn-ghost-light:hover { background: var(--spruce-mid); border-color: var(--spruce-border-hover); color: var(--paper); }
+
+  /* Integrated Strategy Ledger (mirrors prd.html outcome-ledger) */
+  .strategy-ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--spruce-line);
+    padding-top: 22px;
+    gap: 28px;
+  }
+  .sl-item {
+    border-inline-start: 2px solid var(--spruce-line);
+    padding-inline-start: 16px;
+  }
+  .sl-item.goal { border-inline-start-color: var(--hivis); }
+  .sl-item.hardno { border-inline-start-color: var(--vermilion-dark-accent); }
+  .sl-label {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 14px; font-weight: 700; color: var(--spruce-muted);
+    margin: 0 0 6px;
+  }
+  .sl-item.goal .sl-label { color: var(--hivis); }
+  .sl-item.hardno .sl-label { color: var(--vermilion-dark-accent); }
+  .sl-text {
+    margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--spruce-copy); max-width: 46ch;
+  }
+
+  /* ==================== MAIN CONTENT ==================== */
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 30px 32px 68px; }
+
+  /* Legend bar */
+  .key {
+    display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center;
+    margin: 0 0 14px; font-size: 13px; color: var(--muted);
+  }
+  .key-item { display: inline-flex; align-items: center; gap: 7px; }
+  .key svg { flex: none; }
+  .key .hint { margin-inline-start: auto; font-weight: 600; color: var(--spruce); }
+
+  .st-ico { width: 10px; height: 10px; flex-shrink: 0; display: inline-block; }
+
+  /* ==================== ROUTE-LINE MAP ==================== */
+  .map {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-md);
+    padding: 8px;
+    overflow: hidden;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1.42fr) minmax(0, 1.32fr) minmax(0, 0.86fr) 196px;
+  }
+  .zones > div {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .zones .z-now, .zones .z-next { padding-inline-start: 32px; }
+  .zones .z-later { padding-inline-start: 22px; }
+  .zones h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    margin: 0; font-size: 24px; line-height: 1.08; font-weight: 800; letter-spacing: -.025em;
+    color: var(--spruce);
+  }
+  .zones small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); }
+  .zones .z-next h2 { color: var(--ink); }
+  .zones .z-later h2 { color: var(--muted); }
+  .zones .z-term h2 { font-size: 18px; padding-top: 5px; color: var(--ink-2); }
+
+  .z-now, .c-now { background: var(--paper); }
+  .z-next, .c-next { background: var(--chalk); }
+  .z-later, .c-later { background: var(--limestone-soft); }
+  .c-now, .c-next, .c-later, .z-next, .z-later { border-inline-start: 1px dashed var(--rule-strong); }
+  .row + .row > div { border-top: 1px solid var(--rule); }
+
+  /* Route column */
+  .route { padding: 22px 20px 26px 22px; }
+  .route .rh { display: flex; align-items: center; gap: 11px; }
+  .bullet {
+    flex: none; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--rc); color: var(--rt, var(--paper));
+    display: grid; place-items: center;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: 14px; letter-spacing: -.02em;
+  }
+  .route h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    margin: 0; font-size: 17px; line-height: 1.2; font-weight: 800; letter-spacing: -.015em;
+    color: var(--ink);
+  }
+  .route p { margin: 9px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.48; max-width: 30ch; }
+
+  /* Lane cells & tracks */
+  .cell { position: relative; padding: calc(var(--ty) - 8px) 0 24px; }
+  .cell::before {
+    content: ""; position: absolute; left: 0; right: 0; top: var(--ty);
+    height: var(--lw); margin-top: calc(var(--lw) / -2);
+    background: var(--rc);
+  }
+  .c-later::before {
+    background: transparent;
+    height: 0;
+    border-top: var(--lw) dashed var(--rc);
+    opacity: .6;
+  }
+
+  /* Stations */
+  .stops { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; padding-inline: 32px 16px; }
+  .c-later .stops { grid-template-columns: 1fr; padding-inline: 22px 16px; }
+  .stop {
+    grid-row: 1; align-self: start; position: relative;
+    display: block; text-align: start;
+    background: transparent; border: 0;
+    padding: 32px 10px 10px 10px;
+    margin: -4px -10px -10px -10px;
+    cursor: pointer; min-width: 0; min-height: 44px;
+    border-radius: var(--r-md);
+    transition: background .15s ease;
+  }
+  .stop:hover, .stop[aria-pressed="true"] { background: rgba(14, 59, 44, .05); }
+  .stop[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--rc); }
+  .c-later .stop { opacity: .85; }
+  .c-later .stop:hover, .c-later .stop[aria-pressed="true"] { opacity: 1; }
+
+  .dot {
+    position: absolute; top: 0; left: 10px;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--paper); border: 6px solid var(--rc);
+    z-index: 3; transition: background .15s, transform .15s;
+  }
+  .stop.exp .dot {
+    border-radius: 3px; width: 21px; height: 21px; top: 1.5px; left: 11px;
+    border-width: 5px; transform: rotate(45deg);
+  }
+  .stop:hover .dot, .stop[aria-pressed="true"] .dot { background: var(--rc); }
+
+  .shead { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 20px; }
+  .sid { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+  .adj, .exptag, .spec-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700; line-height: 1.2;
+    padding: 2px 7px; border-radius: var(--r-sm); white-space: nowrap;
+  }
+  .adj { background: var(--ochre-soft); border: 1px solid var(--ochre-rule); color: var(--ochre); }
+  .exptag { background: var(--plum-soft); border: 1px solid var(--plum-rule); color: var(--plum); }
+  .spec-pill { background: var(--spruce-soft); border: 1px solid var(--clear-rule); color: var(--spruce); }
+  .chev {
+    margin-inline-start: auto; font-size: 15px; line-height: 1; color: var(--muted);
+    opacity: .65; transition: transform .15s, opacity .15s, color .15s;
+  }
+  .stop:hover .chev, .stop[aria-pressed="true"] .chev { opacity: 1; color: var(--spruce); transform: translateX(2px); }
+
+  .sn {
+    display: block; margin-top: 4px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 15px; line-height: 1.26; font-weight: 700; color: var(--ink);
+    letter-spacing: -.01em; max-width: 24ch;
+  }
+  .dep-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: 5px; font-size: 11.5px; font-weight: 700; color: var(--muted);
+  }
+
+  /* Value & Effort bars */
+  .ve {
+    display: grid; grid-template-columns: 36px auto auto; align-items: center;
+    column-gap: 6px; row-gap: 4px; margin-top: 9px; font-size: 11.5px; width: max-content;
+  }
+  .ve .l { color: var(--muted); font-weight: 600; }
+  .seg { display: flex; gap: 2.5px; }
+  .seg b { width: 10px; height: 6.5px; border-radius: 1.5px; background: var(--limestone-deep); }
+  .seg.v b.on { background: var(--rc); }
+  .seg.e b.on { background: var(--ink-2); }
+  .ve .n { font-size: 12px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 10px; }
+
+  .empty { grid-column: 1 / -1; padding-top: 24px; font-size: 13px; color: var(--muted); font-style: italic; }
+
+  /* Terminus target */
+  .term { position: relative; padding: calc(var(--ty) - 24px) 18px 24px 0; }
+  .term .tb {
+    position: relative; z-index: 2;
+    background: var(--rc); color: var(--rt, var(--paper));
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+    padding: 12px 14px 13px;
+  }
+  .tb .tv {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 34px; line-height: 1; font-weight: 800; letter-spacing: -.035em;
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+    color: var(--rv, var(--rt, var(--paper)));
+  }
+  .tb .tv small { font-size: 17px; font-weight: 700; letter-spacing: 0; margin-inline-start: 3px; }
+  .tb .tc { margin-top: 6px; font-size: 12.5px; line-height: 1.32; font-weight: 600; }
+  .term .tt { margin: 8px 0 0; padding-inline-start: 12px; font-size: 12.5px; color: var(--muted); line-height: 1.38; }
+
+  /* Dependency connector SVG */
+  .xchg-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
+
+  /* ==================== CONNECTED NOW PILOT SUITE LEDGER ==================== */
+  .suite-section { margin-top: 34px; }
+  .suite-head {
+    display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    padding-bottom: 12px; border-bottom: 2px solid var(--spruce); margin-bottom: 0;
+  }
+  .suite-head h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 21px; font-weight: 800; letter-spacing: -.02em; margin: 0; color: var(--ink);
+  }
+  .suite-head p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  .suite-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--rule-strong);
+    background: var(--paper);
+  }
+  .suite-col {
+    padding: 18px 20px 20px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .suite-col + .suite-col { border-inline-start: 1px solid var(--rule); }
+  .suite-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .suite-id {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 13px; font-weight: 800; color: var(--spruce);
+    background: var(--spruce-soft); padding: 2px 8px; border-radius: var(--r-sm);
+  }
+  .suite-id.r1 { background: var(--ochre-soft); color: var(--ochre); }
+  .suite-id.r3 { background: var(--plum-soft); color: var(--plum); }
+  .suite-col h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 16.5px; font-weight: 700; margin: 0; color: var(--ink); line-height: 1.25;
+  }
+  .suite-desc { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.48; flex: 1; }
+  .suite-links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
+  .suite-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 12px; min-height: 40px; border-radius: var(--r-sm);
+    font-size: 13px; font-weight: 700; text-decoration: none;
+    transition: background .15s, border-color .15s;
+  }
+  .suite-link.primary { background: var(--spruce); color: var(--hivis); }
+  .suite-link.primary:hover { background: var(--spruce-mid); color: var(--hivis); }
+  .suite-link.secondary { background: var(--limestone); color: var(--ink); border: 1px solid var(--rule); }
+  .suite-link.secondary:hover { background: var(--limestone-deep); color: var(--spruce); }
+
+  /* ==================== CANCELLED STRIP (Full 1px semantic border, zero side-tab) ==================== */
+  .cancelled {
+    margin-top: 24px;
+    background: var(--vermilion-soft);
+    border: 1px solid var(--vermilion-rule);
+    border-radius: var(--r-md);
+    display: grid; grid-template-columns: 248px 1fr; align-items: center;
+  }
+  .cancelled .ch { padding: 18px 22px; display: flex; gap: 10px; align-items: flex-start; }
+  .cancel-ico { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; color: var(--vermilion); }
+  .cancelled h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    margin: 0; font-size: 16px; font-weight: 800; color: var(--vermilion);
+  }
+  .cancelled .ch p { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+  .stubs {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+    padding: 12px 18px 12px 6px;
+  }
+  .stub {
+    display: grid; grid-template-columns: 42px 1fr auto; gap: 12px; align-items: start;
+    background: transparent; border: 0; padding: 10px 12px; min-height: 44px;
+    text-align: start; cursor: pointer; border-radius: var(--r-sm);
+    transition: background .15s;
+  }
+  .stub:hover, .stub[aria-pressed="true"] { background: rgba(200, 40, 29, .07); }
+  .stub .track { position: relative; height: 22px; margin-top: 2px; }
+  .stub .track::before {
+    content: ""; position: absolute; left: 0; right: 6px; top: 8px; height: 6px;
+    background: var(--rule-strong); border-radius: 2px 0 0 2px;
+  }
+  .stub .track::after {
+    content: ""; position: absolute; right: 0; top: 1px; width: 5px; height: 20px;
+    background: var(--vermilion); border-radius: 1.5px;
+  }
+  .stub .sn {
+    margin-top: 2px; font-size: 14.5px; font-weight: 700; color: var(--ink-2);
+    text-decoration: line-through; text-decoration-color: rgba(200, 40, 29, .55);
+    text-decoration-thickness: 1.5px; max-width: none;
+  }
+  .stub .sq { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .stub .smeta { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .stub .sscore {
+    display: inline-block; margin-top: 5px; font-size: 11.5px; font-weight: 700;
+    color: var(--ink-2); background: var(--paper); border: 1px solid var(--vermilion-rule);
+    padding: 2px 8px; border-radius: var(--r-sm);
+  }
+  .stub .chev { margin-top: 2px; }
+
+  .foot { margin: 16px 0 0; font-size: 13px; color: var(--muted); max-width: 96ch; }
+
+  /* ==================== STATION DETAIL DRAWER (square edge, zero side-tab on rounded) ==================== */
+  .scrim {
+    position: fixed; inset: 0; background: rgba(14, 59, 44, .45);
+    opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 50;
+  }
+  .open .scrim { opacity: 1; pointer-events: auto; }
+  .drawer {
+    visibility: hidden; position: fixed; top: 0; right: 0; height: 100%;
+    width: min(470px, 100%); background: var(--paper); z-index: 51;
+    transform: translateX(100%);
+    transition: transform .22s ease, visibility 0s linear .22s;
+    overflow: auto;
+    border-inline-start: 6px solid var(--rc, var(--spruce));
+    box-shadow: -8px 0 32px rgba(14, 59, 44, .18);
+  }
+  .open .drawer { transform: none; visibility: visible; transition: transform .22s ease; }
+  .dh { padding: 20px 24px 18px; border-bottom: 1px solid var(--rule); background: var(--chalk); }
+  .dh .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .close {
+    background: var(--spruce); color: var(--paper); border: 0; border-radius: var(--r-sm);
+    padding: 8px 14px; min-height: 40px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .close:hover { background: var(--spruce-mid); }
+  .dh h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    margin: 10px 0 3px; font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -.025em;
+    color: var(--ink);
+  }
+  .dh .sub { font-size: 14px; color: var(--muted); }
+  .db { padding: 20px 24px 36px; }
+
+  .drawer-ctas {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--rule);
+  }
+  .d-btn-primary {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--spruce); color: var(--hivis);
+    padding: 10px 15px; min-height: 42px; border-radius: var(--r-sm);
+    font-size: 13.5px; font-weight: 700; text-decoration: none;
+  }
+  .d-btn-primary:hover { background: var(--spruce-mid); color: var(--hivis); }
+  .d-btn-secondary {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--limestone); color: var(--ink); border: 1px solid var(--rule);
+    padding: 10px 15px; min-height: 42px; border-radius: var(--r-sm);
+    font-size: 13.5px; font-weight: 700; text-decoration: none;
+  }
+  .d-btn-secondary:hover { background: var(--limestone-deep); color: var(--spruce); }
+
+  .facts {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border: 1px solid var(--rule); border-radius: var(--r-sm); overflow: hidden;
+    margin-bottom: 20px; background: var(--chalk);
+  }
+  .facts div { padding: 10px 14px; }
+  .facts div:nth-child(odd) { border-inline-end: 1px solid var(--rule); }
+  .facts div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .facts small { display: block; font-size: 12px; color: var(--muted); }
+  .facts b { font-size: 15.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .db h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    margin: 18px 0 4px; font-size: 15px; font-weight: 700; color: var(--ink);
+  }
+  .db p { margin: 0; font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
+  .note {
+    margin-top: 20px; background: var(--ochre-soft); border: 1px solid var(--ochre-rule);
+    color: var(--ink); padding: 12px 14px; border-radius: var(--r-sm); font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .note strong { color: var(--ochre); }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 1180px) {
+    .grid { grid-template-columns: 208px minmax(0, 1.35fr) minmax(0, 1.35fr) minmax(0, .85fr) 182px; }
+    .tb .tv { font-size: 30px; }
+    .suite-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .suite-col:nth-child(3) { border-inline-start: none; }
+    .suite-col:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  }
+  @media (max-width: 920px) {
+    .topbar { padding: 10px 16px; flex-wrap: wrap; gap: 8px 12px; position: static; }
+    .brand-sub { display: none; }
+    .artifact-nav { order: 3; width: 100%; padding-top: 6px; border-top: 1px solid var(--spruce-line); }
+    .anav-link { padding: 8px 10px; min-height: 44px; font-size: 13px; }
+    .masthead-inner { padding: 28px 18px 26px; }
+    .strategy-ledger { grid-template-columns: 1fr; gap: 16px; }
+    .wrap { padding: 22px 16px 44px; }
+    .key .hint { margin-inline-start: 0; }
+    .grid.zones { display: none; }
+    .grid { display: block; }
+    .row { padding-bottom: 8px; }
+    .row + .row { border-top: 1px solid var(--rule-strong); }
+    .row + .row > div { border-top: 0; }
+    .route { padding: 20px 18px 12px; }
+    .c-now, .c-next, .c-later { border-inline-start: 0; }
+    .cell { padding: 6px 18px 16px 60px; }
+    .cell::before {
+      left: 28px; right: auto; top: 0; bottom: 0; width: var(--lw); height: auto; margin: 0;
+      transform-origin: center top; animation-name: drawv;
+    }
+    .c-later::before {
+      background: transparent;
+      border-top: 0;
+      width: 0;
+      border-inline-start: var(--lw) dashed var(--rc);
+    }
+    @keyframes drawv { from { transform: scaleY(0); } }
+    .cell::after {
+      content: attr(data-label); display: block; position: absolute; top: 8px; left: 60px;
+      font-size: 13px; font-weight: 800; color: var(--muted);
+    }
+    .stops, .c-later .stops { display: block; padding: 28px 0 0; }
+    .stop { padding: 8px 10px 12px; margin: 0 -10px 4px; width: calc(100% + 20px); }
+    .dot { left: -30px; top: 6px; }
+    .stop.exp .dot { left: -28.5px; top: 7px; }
+    .empty { padding: 26px 0 4px; }
+    .term { padding: 4px 18px 14px 28px; }
+    .term .tb { border-radius: 0 0 var(--r-md) var(--r-md); padding-top: 12px; }
+    .xchg-svg { display: none; }
+    .suite-grid { grid-template-columns: 1fr; }
+    .suite-col + .suite-col { border-inline-start: none; border-top: 1px solid var(--rule); }
+    .suite-link { min-height: 44px; }
+    .cancelled { grid-template-columns: 1fr; }
+    .stubs { grid-template-columns: 1fr; padding: 0 12px 14px; }
+    .cancelled .ch { padding: 16px 18px 8px; }
+  }
+
+  @media print {
+    .topbar, .scrim, .drawer, .masthead-cta-row { display: none !important; }
+    .masthead { background: var(--paper) !important; color: var(--ink) !important; border-bottom: 2px solid var(--spruce); }
+    .masthead-lead, .doc-meta-row, .sl-text { color: var(--ink-2) !important; }
+    .sl-item { border-inline-start-color: var(--spruce) !important; }
+    .sl-label { color: var(--spruce) !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar spruce-zone">
+  <a class="brand" href="roadmap.html">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true"><path d="M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z" fill="currentColor"/></svg></span>
+    <span>RouteLogic Velocity</span>
+    <span class="brand-sub">Module 4 Product Suite</span>
+  </a>
+  <nav class="artifact-nav" aria-label="Product suite navigation">
+    <a class="anav-link current" href="roadmap.html" aria-current="page">Roadmap</a>
+    <a class="anav-link" href="b1-prd.html">B1 · Compliance</a>
+    <a class="anav-link" href="prd.html">B3 · Handoff</a>
+    <a class="anav-link" href="b5-prd.html">B5 · Step Bar</a>
+    <a class="anav-link" href="t1-prd.html">T1 · Message Log</a>
+  </nav>
+  <div class="top-actions">
+    <button type="button" class="btn-print" onclick="window.print()">Print / PDF</button>
+  </div>
+</header>
+
+<section class="masthead spruce-zone" aria-label="Roadmap strategy header">
+  <div class="masthead-inner">
+    <div class="doc-meta-row">
+      <span class="doc-id-pill">Q1 Pilot Roadmap</span>
+      <span>Scenario: RouteLogic Velocity (B2B)</span>
+      <span>Pilot: 8 depots (6 fleets), weeks 1–4 A/B</span>
+      <span>GA rollout: weeks 5–6</span>
+    </div>
+    <div class="masthead-top">
+      <div>
+        <h1>Velocity product roadmap</h1>
+        <p class="masthead-lead">Each line is an outcome for Fleet Coordinators. Follow it left to right: what ships in the Q1 pilot, what follows at general release, what stays directional, and the exact operational metric each line must hit.</p>
+      </div>
+      <div class="masthead-cta-row">
+        <a class="btn-hivis-lg" href="#now-suite">Explore 4 Now PRDs &amp; Prototypes</a>
+        <a class="btn-ghost-light" href="prototype.html">Launch B3 Prototype</a>
+      </div>
+    </div>
+    <div class="strategy-ledger" aria-label="Product strategy pillars">
+      <div class="sl-item goal">
+        <h2 class="sl-label">Goal</h2>
+        <p class="sl-text">Stop complexity churn in enterprise fleets. 4 of the last 5 lost accounts left because core dispatch flows grew too complex.</p>
+      </div>
+      <div class="sl-item">
+        <h2 class="sl-label">Crux</h2>
+        <p class="sl-text">Every stakeholder request shipped, slowing the Coordinator shift flow until teams escaped to WhatsApp and paper.</p>
+      </div>
+      <div class="sl-item hardno">
+        <h2 class="sl-label">Hard no</h2>
+        <p class="sl-text">No new manager analytics dashboards or in-app training content during the 6-week pilot charter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="key" aria-label="Map key">
+    <span class="key-item"><svg width="32" height="10" aria-hidden="true"><rect y="1" width="32" height="8" rx="1" fill="#0E3B2C"/></svg>Committed</span>
+    <span class="key-item"><svg width="32" height="10" aria-hidden="true"><rect y="1" width="12" height="8" rx="1" fill="#58665F"/><rect x="18" y="1" width="12" height="8" rx="1" fill="#58665F"/></svg>Direction</span>
+    <span class="key-item"><svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#FFFFFF" stroke="#0E3B2C" stroke-width="4.5"/></svg>Feature</span>
+    <span class="key-item"><svg width="20" height="20" aria-hidden="true"><rect x="4.5" y="4.5" width="11" height="11" rx="1.5" transform="rotate(45 10 10)" fill="#FFFFFF" stroke="#5C2899" stroke-width="3.5"/></svg>Experiment</span>
+    <span class="key-item"><svg width="20" height="20" aria-hidden="true"><path d="M15 3 H8 Q4 3 4 7 V13 Q4 17 8 17 H14" fill="none" stroke="#44504A" stroke-width="2" stroke-linecap="round"/><path d="M11.5 14.2 L15 17 L11.5 19.8" fill="none" stroke="#44504A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Depends on</span>
+    <span class="key-item"><span class="spec-pill"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>PRD + Proto</span>Clickable spec &amp; demo</span>
+    <span class="key-item"><span class="adj"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><polygon points="5,1 9,5 5,9 1,5" fill="currentColor"/></svg>Adjusted</span>PM override from AI baseline</span>
+    <span class="hint">Select any station for rationale &amp; links</span>
+  </div>
+
+  <section class="map" id="map" aria-label="Outcome roadmap map">
+    <div class="grid zones" aria-hidden="true">
+      <div></div>
+      <div class="z-now"><h2>Now</h2><small>Pilot, 8 depots (6 fleets), wks 1–4</small></div>
+      <div class="z-next"><h2>Next</h2><small>General release, weeks 5–6+</small></div>
+      <div class="z-later"><h2>Later</h2><small>Direction, not committed</small></div>
+      <div class="z-term"><h2>Target</h2><small>Where the line arrives</small></div>
+    </div>
+    <div id="rows"></div>
+  </section>
+
+  <!-- Connected PRDs & Interactive Prototypes for all 4 Now items -->
+  <section class="suite-section" id="now-suite" aria-label="Connected Now pilot PRDs and prototypes">
+    <div class="suite-head">
+      <h2>Now (Q1 Pilot) connected PRDs &amp; interactive prototypes</h2>
+      <p>Every pilot workstream has a standalone PRD and clickable prototype built on the same RouteLogic Velocity design system.</p>
+    </div>
+    <div class="suite-grid">
+      <article class="suite-col">
+        <div class="suite-meta">
+          <span class="suite-id r1">B1 · R1 Compliance</span>
+          <span class="sid tabnum">V5 / E2</span>
+        </div>
+        <h3>One-Click Compliance Checklist</h3>
+        <p class="suite-desc">Auto-populates 18-route compliance telemetry so Coordinators only review exceptions and lock an immutable certificate in ≤7.0 min.</p>
+        <div class="suite-links">
+          <a class="suite-link primary" href="b1-prototype.html">Launch Prototype</a>
+          <a class="suite-link secondary" href="b1-prd.html">Read B1 PRD</a>
+        </div>
+      </article>
+      <article class="suite-col">
+        <div class="suite-meta">
+          <span class="suite-id">B3 · R2 Handoff</span>
+          <span class="sid tabnum">V5 / E3</span>
+        </div>
+        <h3>Shift Handoff Wizard</h3>
+        <p class="suite-desc">Exception-only, asynchronous 3-step shift handoff with Audit Safety Guards and immutable waybill receipt to lift completion from 31% to ≥65%.</p>
+        <div class="suite-links">
+          <a class="suite-link primary" href="prototype.html">Launch Prototype</a>
+          <a class="suite-link secondary" href="prd.html">Read B3 PRD</a>
+        </div>
+      </article>
+      <article class="suite-col">
+        <div class="suite-meta">
+          <span class="suite-id">B5 · R2 Step Bar</span>
+          <span class="sid tabnum">V3 / E1</span>
+        </div>
+        <h3>Step Progress Indicator</h3>
+        <p class="suite-desc">Persistent 4-stage shift bar with shape-coded states and non-blocking skip warnings to close the 69% post-assignment drop-off.</p>
+        <div class="suite-links">
+          <a class="suite-link primary" href="b5-prototype.html">Launch Prototype</a>
+          <a class="suite-link secondary" href="b5-prd.html">Read B5 PRD</a>
+        </div>
+      </article>
+      <article class="suite-col">
+        <div class="suite-meta">
+          <span class="suite-id r3">T1 · R3 Experiment</span>
+          <span class="sid tabnum">0 Eng Hrs</span>
+        </div>
+        <h3>Driver Message Log</h3>
+        <p class="suite-desc">2-week CS-lead WhatsApp/phone tally tracker with PII scrubbing and a live ≥50% Go/No-Go decision gate for B11 in Next.</p>
+        <div class="suite-links">
+          <a class="suite-link primary" href="t1-prototype.html">Launch Tracker</a>
+          <a class="suite-link secondary" href="t1-prd.html">Read T1 Spec</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cancelled" aria-label="Cancelled requests">
+    <div class="ch">
+      <svg class="cancel-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><line x1="4.8" y1="11.2" x2="11.2" y2="4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <div>
+        <h2><span class="sr-only">Cut from pilot: </span>Cancelled</h2>
+        <p>Requests we explicitly say no to so the pilot stays focused on frontline Coordinator speed.</p>
+      </div>
+    </div>
+    <div class="stubs" id="cut"></div>
+  </section>
+
+  <p class="foot">Value and effort are rated 1 to 5. Scores start from an AI baseline and are overridden where discovery interviews (Module 2) or funnel data (Module 3) gave stronger evidence.</p>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
+  <div class="dh">
+    <div class="top"><span id="d-meta"></span><button class="close" id="d-close" type="button">Close</button></div>
+    <h2 id="d-title"></h2>
+    <div class="sub" id="d-sub"></div>
+  </div>
+  <div class="db" id="d-body"></div>
+</aside>
+
+<script>
+const quad = (v, e) => v >= 4 ? (e <= 2 ? 'Quick win' : 'Major project') : (e <= 2 ? 'Fill-in' : 'Time sinker');
+const LANE = { Now: 'Now · Pilot', Next: 'Next · General release', Later: 'Later · Direction', Cut: 'Cancelled' };
+const ROUTES = [
+  { id: 'R1', name: 'Compliance in minutes', desc: 'Coordinators clear post-assignment compliance checks without re-keying what telemetry already knows.',
+    from: '14.6', to: '7.0', pre: '≤', unit: 'min', cap: 'Compliance check time', today: '14.6 min today, benchmark 3 min' },
+  { id: 'R2', name: 'Handoffs that happen', desc: 'Every shift ends with a complete async handoff in the app, not in a WhatsApp thread.',
+    from: '31', to: '65', pre: '≥', unit: '%', cap: 'Shift handoff completion', today: '31% of Coordinators finish today' },
+  { id: 'R3', name: 'Drivers back on the system', desc: 'Drivers confirm stops in the app, so Coordinators stop chasing updates by phone and chat.',
+    from: '31', to: '15', pre: '≤', unit: 'min', cap: 'Daily workaround time per Coordinator', today: '31 min a day today, up from 9' }
+];
+
+const J = [
+  { id: 'B1', n: 'One-Click Compliance Checklist', r: 'R1', lane: 'Now', v: 5, e: 2, o: 'Funnel data',
+    prd: 'b1-prd.html', proto: 'b1-prototype.html', protoLabel: 'Launch B1 Prototype',
+    what: 'A compliance form pre-filled from live route, vehicle sensor, and driver roster data. The Coordinator only resolves exceptions.',
+    why: 'The check takes 14.6 minutes against a 3-minute benchmark, and it is where the funnel breaks: 71% assign routes but only 48% log compliance.',
+    know: 'Median check time falls to 7.0 minutes or less in pilot accounts, with audit completeness held at 99.5% or more.',
+    dep: 'Route and vehicle telemetry already in the dispatch board.' },
+  { id: 'B9', n: 'Compliance Audit Trail Export', r: 'R1', lane: 'Next', v: 3, e: 2, o: 'Legal and CS',
+    what: 'A one-click PDF of every compliance check for regulatory audits.',
+    why: 'Not a metric mover. Once checks get faster, auditors need proof nothing was skipped. This protects the compliance guardrail.',
+    know: 'Audit completeness stays at 99.5% or more after B1 ships.', dep: 'B1 compliance certificate data model.' },
+  { id: 'B3', n: 'Shift Handoff Wizard', r: 'R2', lane: 'Now', v: 5, e: 3, o: 'Interviews',
+    prd: 'prd.html', proto: 'prototype.html', protoLabel: 'Launch B3 Prototype',
+    what: 'A guided end-of-shift flow: open jobs, exceptions, Audit Safety Guards, and async one-way sign-off for Shift B, pre-filled from the day.',
+    why: 'Only 31% complete a handoff. It takes 11.3 minutes against 4.5, so teams hand over in WhatsApp instead. This is the primary metric step itself.',
+    know: 'Shift handoff completion rises from 31% to 65% or more across ≥328 pilot shifts (8 depots, 4-vs-4 cluster A/B; kill <50%).', dep: 'Reads existing compliance API directly in Wks 1–4 A/B; bundles with B1 post-gate.' },
+  { id: 'B5', n: 'Step Progress Indicator', r: 'R2', lane: 'Now', v: 3, e: 1, o: 'Funnel data', ovr: 'Fill-in moved to Now',
+    prd: 'b5-prd.html', proto: 'b5-prototype.html', protoLabel: 'Launch B5 Prototype',
+    what: 'A persistent 4-stage step bar across the Coordinator workflow: assign, compliance, handoff, report — with non-blocking jump alerts.',
+    why: '69% drop off after assigning routes with no shared view of what remains before shift close. Costs days, not weeks.',
+    know: 'Drop-off between assignment and handoff falls from 69% to ≤35% in pilot accounts.', dep: 'None.',
+    note: 'The matrix calls this a fill-in. It moves to Now because it is nearly free and shows where the pilot is losing Coordinators.' },
+  { id: 'B2', n: 'Smart Daily Report Auto-Fill', r: 'R2', lane: 'Next', v: 3, e: 3, o: 'Funnel data',
+    what: 'The daily report fills itself from the shift; the Coordinator reviews and submits.',
+    why: 'Only 18% file the report, at 9.7 minutes against 3. It sits after the handoff step, so it waits until handoff works.',
+    know: 'Daily report filing rate rises, and Manager Reporting satisfaction stays at 4.3 or more.', dep: 'B3 handoff data.' },
+  { id: 'B4', n: 'Mobile-First Coordinator Dashboard', r: 'R2', lane: 'Later', v: 3, e: 4, o: 'Journey map', ovr: 'Value 4 to 3',
+    what: 'Dispatch, compliance and handoff in two taps on a phone.',
+    why: 'The right direction, but too big for two engineers in a six-week pilot. Revisit once B1 and B3 prove the flow.',
+    know: 'To be shaped after the pilot read-out.', dep: 'B1 and B3 results.' },
+  { id: 'T1', n: 'Driver message log', r: 'R3', lane: 'Now', v: 3, e: 1, o: 'Our experiment', exp: true,
+    prd: 't1-prd.html', proto: 't1-prototype.html', protoLabel: 'Launch T1 Tracker',
+    what: 'For two weeks, the CS lead logs every WhatsApp and phone message between drivers and Coordinators at one pilot account.',
+    why: 'Sizes the driver data gap before engineers commit to B11. Uses the CS lead, so it takes zero engineering time from the pilot.',
+    know: 'If 50% or more of logged messages (n ≥ 40) are delivery confirmations or stop updates, B11 stays scheduled. Otherwise pivot Next.', dep: 'One pilot account agreeing to take part.' },
+  { id: 'B11', n: 'Offline 1-Tap Delivery Confirmation', r: 'R3', lane: 'Next', v: 4, e: 3, o: 'Our addition', ovr: 'Added from discovery',
+    what: 'Drivers confirm a stop with one tap, and it works offline and syncs later.',
+    why: 'Marking a stop delivered takes 3 taps across 3 screens, offline mode shows a blank route, and 5 of 7 drivers carry paper. Coordinator flows run on this data.',
+    know: 'Share of stops confirmed in the app within 5 minutes, and Coordinator workaround time.', dep: 'T1 Go/No-Go result (≥50%).' },
+  { id: 'B6', n: 'Driver Alert Notifications', r: 'R3', lane: 'Next', v: 4, e: 2, o: 'Interviews', ovr: 'Value 3 to 4',
+    what: 'Push alerts to drivers on route changes and compliance flags.',
+    why: 'Reroutes take 8–15 minutes to reach drivers with no alert, so teams keep a WhatsApp group as the real system.',
+    know: 'Time from reroute to driver acknowledgement.', dep: 'None.' },
+  { id: 'B7', n: 'Contextual AI ETA Display', r: 'R3', lane: 'Later', v: 2, e: 3, o: 'Adoption data',
+    what: 'Predictive ETAs shown inline on the board.',
+    why: 'Only 11% of drivers use AI ETAs today, and frontline satisfaction is low. It touches neither compliance nor handoff.',
+    know: 'Revisit if driver adoption of the app recovers.', dep: 'B11.' },
+  { id: 'B8', n: 'Fleet Analytics Manager View', r: null, lane: 'Cut', v: 1, e: 4, o: 'Sales', ovr: 'Value 3 to 1',
+    what: 'An executive dashboard with drill-down.',
+    why: 'Managers already rate reporting 4.5 out of 5, and it gives Coordinators nothing.', know: '—', dep: '—' },
+  { id: 'B10', n: 'In-App Coordinator Training', r: null, lane: 'Cut', v: 1, e: 2, o: 'CS', ovr: 'Value 3 to 1',
+    what: 'Guided onboarding for new Coordinators.',
+    why: 'Training people on a broken 14.6-minute flow does not fix the flow.', know: '—', dep: '—' }
+];
+J.forEach(j => j.q = j.exp ? 'Experiment' : quad(j.v, j.e));
+
+/* Harmonized Spruce / Ochre / Plum route accents */
+const RC = {
+  R1: ['var(--ochre-track)', '#FFFFFF', '#FFFFFF'],
+  R2: ['var(--spruce)', '#FFFFFF', 'var(--hivis)'],
+  R3: ['var(--plum)', '#FFFFFF', '#FFFFFF']
+};
+const SLOT = { B1: [1, 2], B9: [1, 2], B3: [1, 1], B5: [2, 1], B2: [1, 2], B4: [1, 1], T1: [1, 2], B6: [1, 1], B11: [2, 1], B7: [1, 1] };
+const ZONES = ['Now', 'Next', 'Later'];
+const ZC = { Now: 'c-now', Next: 'c-next', Later: 'c-later' };
+
+const ICON_DOT = '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>';
+const ICON_DIAMOND = '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><polygon points="5,1 9,5 5,9 1,5" fill="currentColor"/></svg>';
+
+const segs = (n, c) => `<span class="seg ${c}" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<b class="${k <= n ? 'on' : ''}"></b>`).join('')}</span>`;
+const ve = j => `<span class="ve" role="img" aria-label="Value ${j.v} of 5, effort ${j.e} of 5"><span class="l">Value</span>${segs(j.v, 'v')}<span class="n">${j.v}</span><span class="l">Effort</span>${segs(j.e, 'e')}<span class="n">${j.e}</span></span>`;
+
+function stop(j) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'stop' + (j.exp ? ' exp' : '');
+  b.dataset.id = j.id;
+  b.setAttribute('aria-pressed', 'false');
+  const s = SLOT[j.id];
+  if (s) b.style.gridColumn = `${s[0]} / span ${s[1]}`;
+  const specBadge = j.prd ? `<span class="spec-pill">${ICON_DOT}PRD + Proto</span>` : '';
+  const badge = j.exp
+    ? `<span class="exptag">${ICON_DIAMOND}Experiment</span>`
+    : j.ovr
+      ? `<span class="adj">${ICON_DIAMOND}${j.ovr === 'Added from discovery' ? 'Added' : 'Adjusted'}</span>`
+      : '';
+  const depTag = j.id === 'B3' ? `<span class="dep-tag">↳ Needs B1</span>` : '';
+  b.innerHTML = `<span class="dot" aria-hidden="true"></span>
+    <span class="shead"><span class="sid">${j.id}</span>${specBadge}${badge}<span class="chev" aria-hidden="true">›</span></span>
+    <span class="sn">${j.n}</span>${depTag}${ve(j)}`;
+  b.addEventListener('click', () => openJob(j, b));
+  return b;
+}
+
+const rows = document.getElementById('rows');
+ROUTES.forEach((r, ri) => {
+  const row = document.createElement('div');
+  row.className = 'grid row';
+  row.style.setProperty('--rc', RC[r.id][0]);
+  row.style.setProperty('--rt', RC[r.id][1]);
+  row.style.setProperty('--rv', RC[r.id][2]);
+  row.innerHTML = `<div class="route"><div class="rh"><span class="bullet">${r.id}</span><h3>${r.name}</h3></div><p>${r.desc}</p></div>`;
+  ZONES.forEach((z, zi) => {
+    const c = document.createElement('div');
+    c.className = 'cell ' + ZC[z];
+    c.dataset.label = LANE[z];
+    const d = ri * .12 + zi * .28;
+    c.style.setProperty('--d', d + 's');
+    const box = document.createElement('div');
+    box.className = 'stops';
+    const items = J.filter(j => j.r === r.id && j.lane === z);
+    items.sort((a, b) => (SLOT[a.id] || [9])[0] - (SLOT[b.id] || [9])[0]);
+    if (items.length) {
+      items.forEach(j => {
+        const s = stop(j);
+        s.querySelector('.dot').style.setProperty('--dd', (d + .22) + 's');
+        box.appendChild(s);
+      });
+    } else {
+      box.innerHTML = `<div class="empty">No stations planned</div>`;
+    }
+    c.appendChild(box);
+    row.appendChild(c);
+  });
+  const t = document.createElement('div');
+  t.className = 'term';
+  t.style.setProperty('--d', (ri * .12 + .85) + 's');
+  t.innerHTML = `<div class="tb" role="img" aria-label="Target: ${r.cap} ${r.pre} ${r.to} ${r.unit}"><div class="tv">${r.pre}${r.to}<small>${r.unit}</small></div><div class="tc">${r.cap}</div></div><p class="tt">${r.today}</p>`;
+  row.appendChild(t);
+  rows.appendChild(row);
+});
+
+const cut = document.getElementById('cut');
+J.filter(j => j.lane === 'Cut').forEach(j => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'stub';
+  b.dataset.id = j.id;
+  b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = `<span class="track" aria-hidden="true"></span><span><span class="smeta">${j.id} · Requested by ${j.o}</span><span class="sn">${j.n}</span><span class="sq">${j.why}</span><span class="sscore">Value ${j.v} · Effort ${j.e}</span></span><span class="chev" aria-hidden="true">›</span>`;
+  b.addEventListener('click', () => openJob(j, b));
+  cut.appendChild(b);
+});
+
+/* Dependency connector: B1 -> B3 along clean left gutter */
+const map = document.getElementById('map');
+const svgNS = 'http://www.w3.org/2000/svg';
+const xsvg = document.createElementNS(svgNS, 'svg');
+xsvg.setAttribute('class', 'xchg-svg');
+xsvg.setAttribute('aria-hidden', 'true');
+map.appendChild(xsvg);
+
+function placeX() {
+  const a = map.querySelector('[data-id="B1"] .dot');
+  const b = map.querySelector('[data-id="B3"] .dot');
+  const m = map.getBoundingClientRect();
+  if (!a || !b) return;
+  const ra = a.getBoundingClientRect();
+  const rb = b.getBoundingClientRect();
+  const x1 = ra.left + ra.width / 2 - m.left;
+  const y1 = ra.top + ra.height / 2 - m.top;
+  const x2 = rb.left + rb.width / 2 - m.left;
+  const y2 = rb.top + rb.height / 2 - m.top;
+  const gx = Math.min(x1, x2) - 26;
+  const r = 8;
+  const sx = x1 - 10, sy = y1 + 8, ex = x2 - 12, ey = y2 - 9;
+  const d = `M ${sx} ${sy} H ${gx + r} Q ${gx} ${sy} ${gx} ${sy + r} V ${ey - r} Q ${gx} ${ey} ${gx + r} ${ey} H ${ex}`;
+  xsvg.innerHTML = `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#44504A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M ${ex - 5} ${ey - 4.2} L ${ex + 1} ${ey} L ${ex - 5} ${ey + 4.2}" fill="none" stroke="#44504A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+placeX();
+addEventListener('resize', placeX);
+if (document.fonts) document.fonts.ready.then(placeX);
+
+/* Station Detail Drawer */
+const body = document.body;
+const drawer = document.getElementById('drawer');
+let lastBtn = null;
+
+function openJob(j, btn) {
+  document.querySelectorAll('[aria-pressed="true"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  btn.setAttribute('aria-pressed', 'true');
+  lastBtn = btn;
+  const r = ROUTES.find(x => x.id === j.r);
+  drawer.style.setProperty('--rc', r ? RC[r.id][0] : 'var(--vermilion)');
+  document.getElementById('d-meta').textContent = `${j.id} · ${LANE[j.lane]}`;
+  document.getElementById('d-title').textContent = j.n;
+  document.getElementById('d-sub').textContent = r ? `On line ${r.id}: ${r.name}` : `Requested by ${j.o}`;
+
+  const ctaHtml = (j.prd && j.proto)
+    ? `<div class="drawer-ctas">
+        <a class="d-btn-primary" href="${j.proto}">${j.protoLabel || 'Launch Prototype'}</a>
+        <a class="d-btn-secondary" href="${j.prd}">Read ${j.id} PRD</a>
+       </div>`
+    : '';
+
+  document.getElementById('d-body').innerHTML = `
+    ${ctaHtml}
+    <div class="facts">
+      <div><small>Type</small><b>${j.q}</b></div>
+      <div><small>Source</small><b>${j.o}</b></div>
+      <div><small>Value</small><b>${j.v} of 5</b></div>
+      <div><small>Effort</small><b>${j.e} of 5</b></div>
+    </div>
+    <h3>What it is</h3><p>${j.what}</p>
+    <h3>${j.lane === 'Cut' ? 'Why we cancelled it' : 'Why we think it works'}</h3><p>${j.why}</p>
+    ${j.lane !== 'Cut' ? `<h3>How we'll know</h3><p>${j.know}</p><h3>Depends on</h3><p>${j.dep}</p>` : ''}
+    ${j.ovr ? `<div class="note"><strong>Override:</strong> ${j.note || j.ovr + '. The AI baseline scored this differently; research evidence above wins.'}</div>` : ''}`;
+  body.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+  document.getElementById('d-close').focus();
+}
+
+function closeJob() {
+  body.classList.remove('open');
+  drawer.setAttribute('aria-hidden', 'true');
+  if (lastBtn) {
+    lastBtn.setAttribute('aria-pressed', 'false');
+    lastBtn.focus();
+  }
+}
+document.getElementById('d-close').addEventListener('click', closeJob);
+document.getElementById('scrim').addEventListener('click', closeJob);
+addEventListener('keydown', e => { if (e.key === 'Escape' && body.classList.contains('open')) closeJob(); });
+if (location.hash) {
+  const b = document.querySelector(`[data-id="${location.hash.slice(1)}"]`);
+  if (b) b.click();
+}
+</script>
+</body>
+</html>

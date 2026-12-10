@@ -1,4 +1,7 @@
-# Experimentation Plan
+# Experimentation Plan — A/B Experiment Brief
+
+> **Module 5 · ★ Deliverable 5.** Scenario 2: **RouteLogic Velocity** (B2B · Risk: Usability).
+> Validates **B3 · Shift Handoff Wizard** ([PRD](https://justynaszczepankowska.github.io/pm-final-project/04-roadmap/prd.html) · [Live Prototype](https://justynaszczepankowska.github.io/pm-final-project/04-roadmap/prototype.html)) before general release.
 
 ## 🧪 Overview — Unified Pilot Charter
 
@@ -81,4 +84,3 @@ Holding **B1 (One-Click Compliance UI)** and **B5 (Step Progress)** out of the 2
 - ❌ **Kill / Pivot:** Completion stays **<50%** after Day 28 (exact match to M3 kill gate), **OR** either guardrail breaches its floor (`<99.5%` audit completeness or `<4.3` Manager CSAT) — halt rollout and pivot to fixing upstream driver capture reliability (`B11` / `B6`) first.
 
 > 🚫 **No peeking rule:** Primary readout is locked to **Day 28** (end of Week 4). Only automated guardrail circuit-breakers (audit completeness `<99.5%` or critical sync outage) are monitored continuously.
-_____

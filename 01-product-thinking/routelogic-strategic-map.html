@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RouteLogic Velocity — Strategic Discovery Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F7F4;
+    --paper-deep: #EFEFE9;
+    --rule: #D6D5CC;
+    --ink: #131A26;
+    --ink-2: #4A5568;
+    --ink-3: #717B8C;
+    --hazard: #C62828;
+    --hazard-tint: #FDECEC;
+    --cobalt: #0052CC;
+    --cobalt-tint: #EBF2FF;
+    --ochre: #B45309;
+    --ochre-tint: #FEF6E7;
+    --teal: #0F6E66;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 36px 14px;
+    border-bottom: 1.5px solid var(--ink);
+    background: var(--paper);
+    flex-wrap: wrap;
+  }
+
+  .title-wrap h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .title-wrap p {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+
+  .lens-group {
+    display: inline-flex;
+    gap: 4px;
+    border: 1px solid var(--rule);
+    background: var(--paper-deep);
+    padding: 3px;
+    border-radius: 4px;
+  }
+
+  .lens-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: 'Barlow', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 3px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: background 140ms ease, color 140ms ease;
+  }
+
+  .lens-btn:hover { color: var(--ink); }
+
+  .lens-btn.active {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px 8px;
+    background-image:
+      linear-gradient(to right, rgba(19, 26, 38, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(19, 26, 38, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  svg#schematic {
+    width: 100%;
+    max-width: 1580px;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+
+  .map-el {
+    transition: opacity 200ms ease;
+  }
+
+  .dimmed {
+    opacity: 0.13 !important;
+  }
+
+  .hit {
+    cursor: pointer;
+  }
+
+  .hit:hover .hover-ring,
+  .hit.selected .hover-ring {
+    stroke-opacity: 1;
+  }
+
+  .hit:hover .hover-underline,
+  .hit.selected .hover-underline {
+    stroke-width: 3;
+  }
+
+  footer.rail {
+    border-top: 1.5px solid var(--ink);
+    background: var(--paper-deep);
+    padding: 13px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 66px;
+  }
+
+  .rail-left {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .rail-kicker {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 2px;
+    white-space: nowrap;
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .rail-kicker.hazard { background: var(--hazard); }
+  .rail-kicker.cobalt { background: var(--cobalt); }
+  .rail-kicker.teal { background: var(--teal); }
+  .rail-kicker.ochre { background: var(--ochre); }
+  .rail-kicker.cut { background: var(--ink-2); }
+
+  .rail-text {
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .rail-text strong { font-weight: 700; }
+
+  .rail-source {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    header, footer.rail { padding: 14px 18px; }
+    .rail-source { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-wrap">
+    <h1>RouteLogic Velocity — Strategic Discovery Map</h1>
+    <p>Grounded in 12 user interviews and 10 bug reports from frontline delivery fleets</p>
+  </div>
+
+  <div class="lens-group" role="tablist" aria-label="Spotlight lenses">
+    <button class="lens-btn active" data-lens="all">Full map</button>
+    <button class="lens-btn" data-lens="crisis">
+      <span class="swatch" style="background:#C62828"></span>Operational crisis
+    </button>
+    <button class="lens-btn" data-lens="bets">
+      <span class="swatch" style="background:#0052CC"></span>Now vs. cut
+    </button>
+    <button class="lens-btn" data-lens="tensions">
+      <span class="swatch" style="background:#B45309"></span>Strategic tensions
+    </button>
+  </div>
+</header>
+
+<main>
+  <svg id="schematic" viewBox="0 0 1560 830" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RouteLogic Velocity Strategic Discovery Map">
+    <defs>
+      <marker id="arrowOchre" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B45309"/>
+      </marker>
+    </defs>
+
+    <!-- Editorial Zone Orientation (sentence case, quiet weight) -->
+    <text x="36" y="34" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#717B8C">Field reality and renewal stakes</text>
+    <text x="1524" y="34" text-anchor="end" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#717B8C">Strategic bets and deliberate cuts</text>
+    <line x1="780" y1="86" x2="780" y2="758" stroke="#D6D5CC" stroke-width="1" stroke-dasharray="3 6"/>
+
+    <!-- =========================================================== -->
+    <!-- PRIMARY SCHEMATIC ROUTE TRUNKS (HUB -> 6 MAJOR STATIONS)    -->
+    <!-- =========================================================== -->
+    <g class="trunks">
+      <!-- Hub Left (650, 415) -> Users station (495, 168) -->
+      <path class="map-el" data-groups="all user" d="M 650 392 L 580 392 Q 558 392 558 370 L 558 190 Q 558 168 536 168 L 498 168" fill="none" stroke="#0F6E66" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Hub Left (650, 415) -> Crisis station (495, 415) -->
+      <path class="map-el" data-groups="all crisis" d="M 650 415 L 498 415" fill="none" stroke="#C62828" stroke-width="4.5"/>
+      <!-- Hub Left (650, 415) -> Stakes station (495, 678) -->
+      <path class="map-el" data-groups="all crisis user" d="M 650 438 L 580 438 Q 558 438 558 460 L 558 656 Q 558 678 536 678 L 498 678" fill="none" stroke="#0F6E66" stroke-width="3.5" stroke-linejoin="round"/>
+
+      <!-- Hub Right (910, 415) -> Speed station (1062, 168) -->
+      <path class="map-el" data-groups="all bets" d="M 910 392 L 980 392 Q 1002 392 1002 370 L 1002 190 Q 1002 168 1024 168 L 1062 168" fill="none" stroke="#0052CC" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Hub Right (910, 415) -> Reliability station (1062, 448) -->
+      <path class="map-el" data-groups="all bets" d="M 910 415 L 980 415 Q 1002 415 1002 431 Q 1002 448 1024 448 L 1062 448" fill="none" stroke="#0052CC" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Hub Right (910, 415) -> Cuts station (1062, 678) -->
+      <path class="map-el" data-groups="all bets cut" d="M 910 438 L 966 438 Q 988 438 988 460 L 988 656 Q 988 678 1010 678 L 1062 678" fill="none" stroke="#8C95A6" stroke-width="2.5" stroke-dasharray="6 4"/>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- SECONDARY BRANCHES (STATIONS -> OPEN LEAF TRACKS)           -->
+    <!-- =========================================================== -->
+    <g class="sub-tracks">
+      <!-- Left Top: Users (378, 168) -> 3 open leaves -->
+      <path class="map-el" data-groups="all user" d="M 378 168 L 360 168 Q 348 168 348 154 L 348 116 Q 348 102 334 102 L 320 102" fill="none" stroke="#0F6E66" stroke-width="2"/>
+      <path class="map-el" data-groups="all user" d="M 378 168 L 320 168" fill="none" stroke="#0F6E66" stroke-width="2"/>
+      <path class="map-el" data-groups="all user tensions" d="M 378 168 L 360 168 Q 348 168 348 182 L 348 220 Q 348 234 334 234 L 320 234" fill="none" stroke="#0F6E66" stroke-width="2"/>
+
+      <!-- Left Mid: Crisis (378, 415) -> 3 alarm blocks -->
+      <path class="map-el" data-groups="all crisis" d="M 378 415 L 360 415 Q 348 415 348 401 L 348 344 Q 348 330 334 330 L 320 330" fill="none" stroke="#C62828" stroke-width="2.5"/>
+      <path class="map-el" data-groups="all crisis" d="M 378 415 L 320 415" fill="none" stroke="#C62828" stroke-width="2.5"/>
+      <path class="map-el" data-groups="all crisis tensions" d="M 378 415 L 360 415 Q 348 415 348 429 L 348 486 Q 348 500 334 500 L 320 500" fill="none" stroke="#C62828" stroke-width="2.5"/>
+
+      <!-- Left Bottom: Stakes (378, 678) -> 2 open leaves -->
+      <path class="map-el" data-groups="all crisis tensions" d="M 378 678 L 360 678 Q 348 678 348 664 L 348 656 Q 348 644 334 644 L 320 644" fill="none" stroke="#C62828" stroke-width="2.2"/>
+      <path class="map-el" data-groups="all user tensions" d="M 378 678 L 360 678 Q 348 678 348 692 L 348 704 Q 348 716 334 716 L 320 716" fill="none" stroke="#0F6E66" stroke-width="2"/>
+
+      <!-- Right Top: Speed (1182, 168) -> 3 open leaves -->
+      <path class="map-el" data-groups="all bets tensions" d="M 1182 168 L 1200 168 Q 1212 168 1212 154 L 1212 116 Q 1212 102 1226 102 L 1240 102" fill="none" stroke="#0052CC" stroke-width="2.2"/>
+      <path class="map-el" data-groups="all bets" d="M 1182 168 L 1240 168" fill="none" stroke="#8C95A6" stroke-width="2"/>
+      <path class="map-el" data-groups="all bets tensions" d="M 1182 168 L 1200 168 Q 1212 168 1212 182 L 1212 220 Q 1212 234 1226 234 L 1240 234" fill="none" stroke="#0052CC" stroke-width="2.2"/>
+
+      <!-- Right Mid: Trust / Plumbing (1182, 448) -> 3 open leaves -->
+      <path class="map-el" data-groups="all bets tensions" d="M 1182 448 L 1200 448 Q 1212 448 1212 434 L 1212 388 Q 1212 374 1226 374 L 1240 374" fill="none" stroke="#0052CC" stroke-width="2.4"/>
+      <path class="map-el" data-groups="all bets" d="M 1182 448 L 1240 448" fill="none" stroke="#0052CC" stroke-width="2.4"/>
+      <path class="map-el" data-groups="all bets tensions" d="M 1182 448 L 1200 448 Q 1212 448 1212 462 L 1212 508 Q 1212 522 1226 522 L 1240 522" fill="none" stroke="#0052CC" stroke-width="2.4"/>
+
+      <!-- Right Bottom: Cuts (1182, 678) -> 2 open leaves -->
+      <path class="map-el" data-groups="all bets cut" d="M 1182 678 L 1200 678 Q 1212 678 1212 664 L 1212 656 Q 1212 644 1226 644 L 1240 644" fill="none" stroke="#8C95A6" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <path class="map-el" data-groups="all bets cut" d="M 1182 678 L 1200 678 Q 1212 678 1212 692 L 1212 704 Q 1212 716 1226 716 L 1240 716" fill="none" stroke="#8C95A6" stroke-width="1.8" stroke-dasharray="4 3"/>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- 3 STRATEGIC TENSION ARCS (CLEAN CORRIDORS, ZERO CROSSINGS)  -->
+    <!-- =========================================================== -->
+    <g class="tensions">
+      <!-- Tension 1: Doorstep speed vs. reporting data depth (top corridor) -->
+      <path class="map-el" data-groups="all tensions"
+            d="M 443 136 C 443 58, 540 58, 594 58"
+            fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="6 4"
+            marker-start="url(#arrowOchre)"/>
+      <path class="map-el" data-groups="all tensions"
+            d="M 966 58 C 1020 58, 1117 58, 1117 136"
+            fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="6 4"
+            marker-end="url(#arrowOchre)"/>
+      <g class="map-el hit" data-groups="all tensions" data-id="t1">
+        <rect x="594" y="43" width="372" height="30" rx="3" fill="#FEF6E7" stroke="#B45309" stroke-width="1.6"/>
+        <text x="780" y="63" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#92400E">Tension 1: Doorstep speed vs. reporting data depth</text>
+      </g>
+
+      <!-- Tension 2: Invisible plumbing vs. visible renewal relief (bottom corridor) -->
+      <path class="map-el" data-groups="all tensions"
+            d="M 443 710 C 443 786, 540 786, 586 786"
+            fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="6 4"
+            marker-start="url(#arrowOchre)"/>
+      <path class="map-el" data-groups="all tensions"
+            d="M 974 786 C 1030 786, 1024 532, 1094 484"
+            fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="6 4"
+            marker-end="url(#arrowOchre)"/>
+      <g class="map-el hit" data-groups="all tensions" data-id="t2">
+        <rect x="586" y="771" width="388" height="30" rx="3" fill="#FEF6E7" stroke="#B45309" stroke-width="1.6"/>
+        <text x="780" y="791" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#92400E">Tension 2: Invisible plumbing vs. visible renewal relief</text>
+      </g>
+
+      <!-- Tension 3: One-tap completion vs. verified proof of delivery (right mid corridor) -->
+      <path class="map-el" data-groups="all tensions"
+            d="M 1236 250 C 1218 266, 1212 280, 1212 290"
+            fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="6 4"
+            marker-start="url(#arrowOchre)"/>
+      <path class="map-el" data-groups="all tensions"
+            d="M 1212 320 C 1212 332, 1218 346, 1236 360"
+            fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="6 4"
+            marker-end="url(#arrowOchre)"/>
+      <g class="map-el hit" data-groups="all tensions" data-id="t3">
+        <rect x="1032" y="290" width="286" height="30" rx="3" fill="#FEF6E7" stroke="#B45309" stroke-width="1.6"/>
+        <text x="1175" y="310" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="15.5" font-weight="700" fill="#92400E">Tension 3: One-tap speed vs. audit proof</text>
+      </g>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- CENTER ANCHOR — THE STRATEGIC BET                           -->
+    <!-- =========================================================== -->
+    <g class="map-el hit" data-groups="all crisis bets tensions user" data-id="hub">
+      <rect x="650" y="352" width="260" height="126" rx="4" fill="#131A26"/>
+      <rect class="hover-ring" x="646" y="348" width="268" height="134" rx="6" fill="none" stroke="#0052CC" stroke-width="2" stroke-opacity="0"/>
+      <rect x="650" y="352" width="260" height="5" fill="#0052CC"/>
+      <text x="780" y="391" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF">RouteLogic Velocity</text>
+      <text x="780" y="416" text-anchor="middle" font-family="Barlow, sans-serif" font-size="13.5" font-weight="500" fill="#D4DCE8">Strip legacy noise from daily work</text>
+      <text x="780" y="435" text-anchor="middle" font-family="Barlow, sans-serif" font-size="13.5" font-weight="500" fill="#D4DCE8">and restore offline and live-sync trust</text>
+      <text x="780" y="455" text-anchor="middle" font-family="Barlow, sans-serif" font-size="13.5" font-weight="700" fill="#7FB2FF">to protect enterprise renewals</text>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- 6 ROUTE STATION HEADERS (DISCRETE GEOMETRY BY ROLE)         -->
+    <!-- =========================================================== -->
+    <!-- Left 1: Users & JTBD -->
+    <g class="map-el hit" data-groups="all user tensions" data-id="b-users">
+      <rect x="378" y="140" width="124" height="56" rx="3" fill="#F7F7F4" stroke="#0F6E66" stroke-width="2.2"/>
+      <circle cx="502" cy="168" r="5" fill="#0F6E66"/>
+      <text x="440" y="164" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="17" font-weight="700" fill="#0F6E66">Users &amp; jobs</text>
+      <text x="440" y="182" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12" fill="#4A5568">Who hurts vs. buys</text>
+    </g>
+
+    <!-- Left 2: Operational Crisis (Solid Hazard Block — Visual Focal Point) -->
+    <g class="map-el hit" data-groups="all crisis" data-id="b-crisis">
+      <rect x="378" y="384" width="124" height="62" rx="3" fill="#C62828"/>
+      <circle cx="502" cy="415" r="5.5" fill="#131A26" stroke="#C62828" stroke-width="2"/>
+      <text x="440" y="411" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Crisis &amp; hacks</text>
+      <text x="440" y="430" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12" fill="#FDECEC">Status quo winning</text>
+    </g>
+
+    <!-- Left 3: Renewal Stakes -->
+    <g class="map-el hit" data-groups="all crisis user tensions" data-id="b-stakes">
+      <rect x="378" y="650" width="124" height="56" rx="3" fill="#F7F7F4" stroke="#0F6E66" stroke-width="2.2"/>
+      <circle cx="502" cy="678" r="5" fill="#0F6E66"/>
+      <text x="440" y="674" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="17" font-weight="700" fill="#0F6E66">Renewal stakes</text>
+      <text x="440" y="692" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12" fill="#4A5568">Churn &amp; moat</text>
+    </g>
+
+    <!-- Right 1: Now — Frontline speed -->
+    <g class="map-el hit" data-groups="all bets tensions" data-id="b-speed">
+      <rect x="1058" y="140" width="124" height="56" rx="3" fill="#EBF2FF" stroke="#0052CC" stroke-width="2.2"/>
+      <circle cx="1058" cy="168" r="5" fill="#0052CC"/>
+      <text x="1120" y="164" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="17" font-weight="700" fill="#0052CC">Now: speed</text>
+      <text x="1120" y="182" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12" fill="#1E3A8A">Cut 95% UI clutter</text>
+    </g>
+
+    <!-- Right 2: Now — Core trust (Solid Cobalt Block — Primary Engineering Focus) -->
+    <g class="map-el hit" data-groups="all bets tensions" data-id="b-plumbing">
+      <rect x="1058" y="417" width="124" height="62" rx="3" fill="#0052CC"/>
+      <circle cx="1058" cy="448" r="5.5" fill="#131A26" stroke="#0052CC" stroke-width="2"/>
+      <text x="1120" y="444" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Now: trust</text>
+      <text x="1120" y="463" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12" fill="#DBEAFE">Fix reliability first</text>
+    </g>
+
+    <!-- Right 3: Deliberate cuts -->
+    <g class="map-el hit" data-groups="all bets cut" data-id="b-cut">
+      <rect x="1058" y="650" width="124" height="56" rx="3" fill="#EFEFE9" stroke="#8C95A6" stroke-width="1.8" stroke-dasharray="5 3"/>
+      <circle cx="1058" cy="678" r="4.5" fill="#8C95A6"/>
+      <text x="1120" y="674" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="17" font-weight="700" fill="#4A5568">Deliberate cuts</text>
+      <text x="1120" y="692" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12" fill="#717B8C">What we refuse</text>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- LEFT LEAVES (OPEN STATION TRACKS; ALARM BLOCKS FOR CRISIS)  -->
+    <!-- =========================================================== -->
+    <!-- Users (Open typographic branches resting on clean underlines) -->
+    <g class="map-el hit" data-groups="all user" data-id="u-driver">
+      <line class="hover-underline" x1="36" y1="102" x2="320" y2="102" stroke="#0F6E66" stroke-width="1.5"/>
+      <circle cx="320" cy="102" r="4" fill="#F7F7F4" stroke="#0F6E66" stroke-width="2"/>
+      <text x="36" y="94" font-family="Barlow, sans-serif" font-size="14" font-weight="700" fill="#131A26">Delivery drivers (primary, 40+ stops)</text>
+      <text x="36" y="120" font-family="Barlow, sans-serif" font-size="12.5" fill="#4A5568">Finish routes and prove delivery one-handed</text>
+    </g>
+
+    <g class="map-el hit" data-groups="all user" data-id="u-dispatch">
+      <line class="hover-underline" x1="36" y1="168" x2="320" y2="168" stroke="#0F6E66" stroke-width="1.5"/>
+      <circle cx="320" cy="168" r="4" fill="#F7F7F4" stroke="#0F6E66" stroke-width="2"/>
+      <text x="36" y="160" font-family="Barlow, sans-serif" font-size="14" font-weight="700" fill="#131A26">Fleet dispatchers (3PL and night shift)</text>
+      <text x="36" y="186" font-family="Barlow, sans-serif" font-size="12.5" fill="#4A5568">Reroute drivers live and trust one status board</text>
+    </g>
+
+    <g class="map-el hit" data-groups="all user tensions" data-id="u-buyer">
+      <line class="hover-underline" x1="36" y1="234" x2="320" y2="234" stroke="#0F6E66" stroke-width="1.5"/>
+      <circle cx="320" cy="234" r="4" fill="#F7F7F4" stroke="#0F6E66" stroke-width="2"/>
+      <text x="36" y="226" font-family="Barlow, sans-serif" font-size="14" font-weight="700" fill="#131A26">Ops and regional managers (buyers)</text>
+      <text x="36" y="252" font-family="Barlow, sans-serif" font-size="12.5" fill="#4A5568">Renew for admin reporting if adoption holds</text>
+    </g>
+
+    <!-- Crisis & Shadow Hacks (Enclosed Hazard Blocks — ONLY boxed leaves so the fire stands out) -->
+    <g class="map-el hit" data-groups="all crisis" data-id="c-sync">
+      <rect x="24" y="294" width="296" height="72" rx="3" fill="#FDECEC" stroke="#C62828" stroke-width="1.6"/>
+      <circle cx="320" cy="330" r="4.5" fill="#C62828"/>
+      <text x="38" y="317" font-family="Barlow Condensed, sans-serif" font-size="17.5" font-weight="700" fill="#991B1B">WhatsApp is "the real system"</text>
+      <text x="38" y="336" font-family="Barlow, sans-serif" font-size="12.5" font-weight="500" fill="#7F1D1D">8–15 min reroute lag and 20–60 min board lag</text>
+      <text x="38" y="355" font-family="Barlow, sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">Critical BUG-2044, BUG-2072, UXR-02 and 09</text>
+    </g>
+
+    <g class="map-el hit" data-groups="all crisis" data-id="c-crash">
+      <rect x="24" y="379" width="296" height="72" rx="3" fill="#FDECEC" stroke="#C62828" stroke-width="1.6"/>
+      <circle cx="320" cy="415" r="4.5" fill="#C62828"/>
+      <text x="38" y="402" font-family="Barlow Condensed, sans-serif" font-size="17.5" font-weight="700" fill="#991B1B">5 of 7 drivers carry paper manifests</text>
+      <text x="38" y="421" font-family="Barlow, sans-serif" font-size="12.5" font-weight="500" fill="#7F1D1D">Android >40-stop crash and blank offline routes</text>
+      <text x="38" y="440" font-family="Barlow, sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">Critical BUG-2031, BUG-2050, UXR-03, 06, 12</text>
+    </g>
+
+    <g class="map-el hit" data-groups="all crisis tensions" data-id="c-bloat">
+      <rect x="24" y="464" width="296" height="72" rx="3" fill="#FDECEC" stroke="#C62828" stroke-width="1.6"/>
+      <circle cx="320" cy="500" r="4.5" fill="#C62828"/>
+      <text x="38" y="487" font-family="Barlow Condensed, sans-serif" font-size="17.5" font-weight="700" fill="#991B1B">3 screens in the rain, only 5% used</text>
+      <text x="38" y="506" font-family="Barlow, sans-serif" font-size="12.5" font-weight="500" fill="#7F1D1D">Start Route buried; ~35% silent POD failures</text>
+      <text x="38" y="525" font-family="Barlow, sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">BUG-2055, 2061, 2079 and UXR-01, 04, 07, 11</text>
+    </g>
+
+    <!-- Renewal Stakes (Open station tracks) -->
+    <g class="map-el hit" data-groups="all crisis tensions" data-id="s-churn">
+      <line class="hover-underline" x1="36" y1="644" x2="320" y2="644" stroke="#C62828" stroke-width="2"/>
+      <circle cx="320" cy="644" r="4" fill="#C62828"/>
+      <text x="36" y="636" font-family="Barlow, sans-serif" font-size="14" font-weight="700" fill="#991B1B">Flagship account trialing a leaner rival</text>
+      <text x="36" y="662" font-family="Barlow, sans-serif" font-size="12.5" fill="#4A5568">Daily driver friction is actively threatening renewal</text>
+    </g>
+
+    <g class="map-el hit" data-groups="all user tensions" data-id="s-moat">
+      <line class="hover-underline" x1="36" y1="716" x2="320" y2="716" stroke="#0F6E66" stroke-width="1.5"/>
+      <circle cx="320" cy="716" r="4" fill="#F7F7F4" stroke="#0F6E66" stroke-width="2"/>
+      <text x="36" y="708" font-family="Barlow, sans-serif" font-size="14" font-weight="700" fill="#131A26">Defensible moat: speed plus compliance</text>
+      <text x="36" y="734" font-family="Barlow, sans-serif" font-size="12.5" fill="#4A5568">Pair 1-tap frontline flow with existing admin depth</text>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- RIGHT LEAVES (OPEN STATION TRACKS — CLEAN AIR & HIERARCHY)  -->
+    <!-- =========================================================== -->
+    <!-- Top-Right: Now — Speed + Next -->
+    <g class="map-el hit" data-groups="all bets tensions" data-id="b-home">
+      <line class="hover-underline" x1="1240" y1="102" x2="1524" y2="102" stroke="#0052CC" stroke-width="2"/>
+      <circle cx="1240" cy="102" r="4" fill="#0052CC"/>
+      <text x="1252" y="94" font-family="Barlow, sans-serif" font-size="14" font-weight="700" fill="#131A26">Pinned driver home (the 5% core)</text>
+      <text x="1252" y="120" font-family="Barlow, sans-serif" font-size="12.5" fill="#4A5568">Surface Start Route; tuck admin menus by role</text>
+    </g>
+
+    <g class="map-el hit" data-groups="all bets" data-id="b-next">
+      <line class="hover-underline" x1="1240" y1="168" x2="1524" y2="168" stroke="#8C95A6" stroke-width="1.5"/>
+      <circle cx="1240" cy="168" r="4" fill="#F7F7F4" stroke="#8C95A6" stroke-width="2"/>
+      <text x="1252" y="160" font-family="Barlow, sans-serif" font-size="14" font-weight="600" fill="#4A5568">Next: local road and dock overrides</text>
+      <text x="1252" y="186" font-family="Barlow, sans-serif" font-size="12.5" fill="#717B8C">Save closed roads and loading docks (BUG-2068)</text>
+    </g>
+
+    <g class="map-el hit" data-groups="all bets tensions" data-id="b-onetap">
+      <line class="hover-underline" x1="1240" y1="234" x2="1524" y2="234" stroke="#0052CC" stroke-width="2"/>
+      <circle cx="1240" cy="234" r="4" fill="#0052CC"/>
+      <text x="1252" y="226" font-family="Barlow, sans-serif" font-size="14" font-weight="700" fill="#131A26">One-tap doorstep Mark Delivered</text>
+      <text x="1252" y="252" font-family="Barlow, sans-serif" font-size="12.5" fill="#4A5568">One-handed flow beats texting dispatch (BUG-2055)</text>
+    </g>
+
+    <!-- Mid-Right: Now — Trust / Reliability -->
+    <g class="map-el hit" data-groups="all bets tensions" data-id="b-pod">
+      <line class="hover-underline" x1="1240" y1="374" x2="1524" y2="374" stroke="#0052CC" stroke-width="2.2"/>
+      <circle cx="1240" cy="374" r="4.5" fill="#0052CC"/>
+      <text x="1252" y="366" font-family="Barlow, sans-serif" font-size="14" font-weight="700" fill="#131A26">Queued POD upload with confirmation</text>
+      <text x="1252" y="392" font-family="Barlow, sans-serif" font-size="12.5" fill="#4A5568">Background retry stops 3x photo retakes (BUG-2061)</text>
+    </g>
+
+    <g class="map-el hit" data-groups="all bets" data-id="b-sync">
+      <line class="hover-underline" x1="1240" y1="448" x2="1524" y2="448" stroke="#0052CC" stroke-width="2.2"/>
+      <circle cx="1240" cy="448" r="4.5" fill="#0052CC"/>
+      <text x="1252" y="440" font-family="Barlow, sans-serif" font-size="14" font-weight="700" fill="#131A26">Instant push reroutes and live board</text>
+      <text x="1252" y="466" font-family="Barlow, sans-serif" font-size="12.5" fill="#4A5568">Real-time sync retires WhatsApp (BUG-2044, 2072)</text>
+    </g>
+
+    <g class="map-el hit" data-groups="all bets tensions" data-id="b-offline">
+      <line class="hover-underline" x1="1240" y1="522" x2="1524" y2="522" stroke="#0052CC" stroke-width="2.2"/>
+      <circle cx="1240" cy="522" r="4.5" fill="#0052CC"/>
+      <text x="1252" y="514" font-family="Barlow, sans-serif" font-size="14" font-weight="700" fill="#131A26">Offline stop cache and crash-safe state</text>
+      <text x="1252" y="540" font-family="Barlow, sans-serif" font-size="12.5" fill="#4A5568">Keep 40+ stops locally; kill paper (BUG-2031, 2050)</text>
+    </g>
+
+    <!-- Bottom-Right: Deliberate Cuts -->
+    <g class="map-el hit" data-groups="all bets cut" data-id="cut-bloat">
+      <line class="hover-underline" x1="1240" y1="644" x2="1524" y2="644" stroke="#8C95A6" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <circle cx="1240" cy="644" r="3.5" fill="#8C95A6"/>
+      <text x="1252" y="636" font-family="Barlow, sans-serif" font-size="14" font-weight="600" fill="#717B8C" text-decoration="line-through">New admin buttons and niche requests</text>
+      <text x="1252" y="662" font-family="Barlow, sans-serif" font-size="12.5" fill="#717B8C">Freeze feature bloat until core speed wins (UXR-11)</text>
+    </g>
+
+    <g class="map-el hit" data-groups="all bets cut" data-id="cut-low">
+      <line class="hover-underline" x1="1240" y1="716" x2="1524" y2="716" stroke="#8C95A6" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <circle cx="1240" cy="716" r="3.5" fill="#8C95A6"/>
+      <text x="1252" y="708" font-family="Barlow, sans-serif" font-size="14" font-weight="600" fill="#717B8C" text-decoration="line-through">Low-priority GPS drift and tutorial rework</text>
+      <text x="1252" y="734" font-family="Barlow, sans-serif" font-size="12.5" fill="#717B8C">Defer BUG-2085 and BUG-2090; simplify UI first</text>
+    </g>
+  </svg>
+</main>
+
+<footer class="rail" aria-live="polite">
+  <div class="rail-left">
+    <span id="railKicker" class="rail-kicker">Core bet</span>
+    <div id="railText" class="rail-text">
+      <strong>Select or hover any station, alarm, or tension arc</strong> to read the supporting user quotes, bug reports, and product tradeoff.
+    </div>
+  </div>
+  <div id="railSource" class="rail-source">Evidence: 12 UXR notes, 10 bugs</div>
+</footer>
+
+<script>
+  const DETAILS = {
+    hub: {
+      cls: '', kicker: 'Core bet',
+      text: '<strong>RouteLogic Velocity:</strong> Stop losing enterprise renewals by stripping legacy noise from the 5% of actions used daily and restoring crash-free, offline-first, real-time execution.',
+      src: 'Updated Problem Hook v2'
+    },
+    'b-users': {
+      cls: 'teal', kicker: 'Users and jobs',
+      text: '<strong>Split buyer vs. user dynamic:</strong> Regional and ops managers buy RouteLogic for enterprise reporting, but frontline drivers and dispatchers decide whether adoption survives renewal.',
+      src: 'UXR-01, 02, 04, 10'
+    },
+    'u-driver': {
+      cls: 'teal', kicker: 'Primary user',
+      text: '<strong>Delivery drivers (40+ stops per shift):</strong> Work one-handed in rain and low-signal rural zones. All 7 focus-group drivers said speed of core actions matters more than any new feature.',
+      src: 'UXR-01, 03, 06, 11, 12'
+    },
+    'u-dispatch': {
+      cls: 'teal', kicker: 'Co-user',
+      text: '<strong>Fleet dispatchers:</strong> Need live route changes to land immediately and status boards to reflect reality. Today they treat a WhatsApp group as the real operating system.',
+      src: 'UXR-02, 09'
+    },
+    'u-buyer': {
+      cls: 'teal', kicker: 'Renewal buyer',
+      text: '<strong>Ops and regional managers:</strong> "The admin reporting is genuinely powerful, that\'s why we bought it. But the daily driver experience is dragging down adoption and now renewal is at risk."',
+      src: 'UXR-04, 10'
+    },
+    'b-crisis': {
+      cls: 'hazard', kicker: 'Operational crisis',
+      text: '<strong>Our biggest competitor is the status quo:</strong> WhatsApp, paper manifests, morning screenshots, and 20-minute recovery phone calls are outperforming RouteLogic mid-shift.',
+      src: 'UXR-01, 02, 03, 06, 12'
+    },
+    'c-sync': {
+      cls: 'hazard', kicker: 'Critical sync lag',
+      text: '<strong>Shadow system takeover:</strong> Route reassignments take 8–15 minutes with no push alert; completed stops lag 20–60 minutes on the dispatch board. "We keep a WhatsApp group as the real system."',
+      src: 'BUG-2044 (Critical), BUG-2072, UXR-02, 09'
+    },
+    'c-crash': {
+      cls: 'hazard', kicker: 'Critical stability',
+      text: '<strong>Mid-route route loss:</strong> Android 12/13 crashes past ~40 stops and loses remaining stops (20 min calling the office). Offline mode shows a blank route. 5 of 7 drivers carry paper manifests.',
+      src: 'BUG-2031 (Critical), BUG-2050, UXR-03, 06, 12'
+    },
+    'c-bloat': {
+      cls: 'hazard', kicker: 'High friction',
+      text: '<strong>Doorstep and menu bloat:</strong> Marking delivered takes 3 taps across 3 screens in the rain holding a package; Start Route (30x/day) is buried 2–3 menus deep; ~35% of POD photos fail silently.',
+      src: 'BUG-2055, 2061, 2079, UXR-01, 04, 07, 11'
+    },
+    'b-stakes': {
+      cls: 'teal', kicker: 'Renewal stakes',
+      text: '<strong>12-month crisis:</strong> Without action, nimble rivals take over daily fleet execution while RouteLogic gets squeezed out at renewal as an expensive back-office reporting tool.',
+      src: 'UXR-04, 10, Module 1 brief'
+    },
+    's-churn': {
+      cls: 'hazard', kicker: 'Active churn risk',
+      text: '<strong>Flagship account trialing a rival:</strong> "My frontline people use maybe 5% of it and can\'t find that 5%. We\'re evaluating a leaner competitor that just does routing well."',
+      src: 'UXR-04, UXR-10'
+    },
+    's-moat': {
+      cls: 'teal', kicker: 'Defensible moat',
+      text: '<strong>Only RouteLogic can own both halves:</strong> WhatsApp has no compliance trail and lean routing apps lack enterprise admin reporting. Fast frontline execution turns our existing reporting into a lock-in moat.',
+      src: 'UXR-10, Module 1 brief'
+    },
+    'b-speed': {
+      cls: 'cobalt', kicker: 'Now: speed',
+      text: '<strong>Strip 95% UI clutter for frontline roles:</strong> Make the 5% of actions drivers use 30 times a day faster than texting dispatch, while separating admin controls by role.',
+      src: 'BUG-2055, 2079, UXR-01, 04, 11'
+    },
+    'b-home': {
+      cls: 'cobalt', kicker: 'Now bet',
+      text: '<strong>Pinned frontline home:</strong> Put Start Route, active stop list, and Failed Delivery on the top screen with zero nested menus, tucking enterprise configuration out of drivers\' way.',
+      src: 'BUG-2079, UXR-08, 11'
+    },
+    'b-next': {
+      cls: 'cut', kicker: 'Next phase',
+      text: '<strong>Local route intelligence:</strong> Let drivers save persistent overrides for closed roads and back loading docks once core route stability and sync are restored.',
+      src: 'BUG-2068, UXR-05'
+    },
+    'b-onetap': {
+      cls: 'cobalt', kicker: 'Now bet',
+      text: '<strong>One-tap doorstep completion:</strong> Replace the 3-screen delivery flow with a single thumb-reachable action built for wet weather and one-handed operation.',
+      src: 'BUG-2055, UXR-01'
+    },
+    'b-plumbing': {
+      cls: 'cobalt', kicker: 'Now: trust',
+      text: '<strong>Fix core reliability first:</strong> A cleaner interface will still fail adoption if Android crashes mid-shift, rural routes go blank offline, or dispatch updates lag 15 minutes.',
+      src: 'BUG-2031, 2044, 2050, 2061, 2072'
+    },
+    'b-pod': {
+      cls: 'cobalt', kicker: 'Now bet',
+      text: '<strong>Queued POD upload with explicit feedback:</strong> Save photos locally, retry automatically on weak signal, and confirm capture immediately so drivers stop retaking photos three times.',
+      src: 'BUG-2061 (~35% silent failure), UXR-07'
+    },
+    'b-sync': {
+      cls: 'cobalt', kicker: 'Now bet',
+      text: '<strong>Instant push reroutes and live board:</strong> Deliver route changes in seconds with an unmistakable alert and sync completions immediately so dispatchers can shut down WhatsApp.',
+      src: 'BUG-2044 (Critical), BUG-2072'
+    },
+    'b-offline': {
+      cls: 'cobalt', kicker: 'Now bet',
+      text: '<strong>Offline stop cache and crash-safe persistence:</strong> Cache full 40+ stop manifests locally at shift launch and fix the Android 12/13 crash so paper backups become unnecessary.',
+      src: 'BUG-2031 (Critical), BUG-2050'
+    },
+    'b-cut': {
+      cls: 'cut', kicker: 'Deliberate cuts',
+      text: '<strong>What we say no to defines strategy:</strong> Years of saying yes to niche requests created the bloat. Pause new feature additions and defer low-severity polish until core trust recovers.',
+      src: 'UXR-11, 12, BUG-2085, 2090'
+    },
+    'cut-bloat': {
+      cls: 'cut', kicker: 'Cut for now',
+      text: '<strong>Freeze new admin buttons and niche requests:</strong> "Every update adds a button. Nothing gets removed." Adding features right now actively deepens frontline abandonment.',
+      src: 'UXR-04, 11, 12'
+    },
+    'cut-low': {
+      cls: 'cut', kicker: 'Deferred debt',
+      text: '<strong>Defer low-severity items:</strong> Urban 200m GPS drift (BUG-2085) and reopening the onboarding tutorial (BUG-2090) wait behind critical stability; simplifying core screens also reduces training need.',
+      src: 'BUG-2085 (Low), BUG-2090 (Low)'
+    },
+    t1: {
+      cls: 'ochre', kicker: 'Strategic tension 1',
+      text: '<strong>Doorstep speed vs. reporting data depth:</strong> Every mandatory field or reason code Ops wants in executive compliance reports adds taps in the rain; stripping inputs speeds drivers up but risks starving the reports buyers renew for. Resolve by capturing only essential compliance signals automatically (timestamps, queued POD) and moving non-critical inputs off the doorstep path.',
+      src: 'UXR-01, 04 vs. UXR-10'
+    },
+    t2: {
+      cls: 'ochre', kicker: 'Strategic tension 2',
+      text: '<strong>Invisible plumbing vs. visible renewal relief:</strong> Fixing crashes, offline caching, and sync lag takes quiet backend work while flagship accounts are already trialing rivals. Pair an early visible win (pinned home + 1-tap deliver) with reliability milestones so buyers see momentum fast.',
+      src: 'BUG-2031, 2044 vs. UXR-04'
+    },
+    t3: {
+      cls: 'ochre', kicker: 'Strategic tension 3',
+      text: '<strong>One-tap speed vs. audit-grade proof:</strong> Drivers need one-handed completion at the doorstep, while warehouse and enterprise buyers require verified photo evidence. A local capture queue with immediate confirmation and silent background retry satisfies both.',
+      src: 'BUG-2055 vs. BUG-2061, UXR-07'
+    }
+  };
+
+  const kickerEl = document.getElementById('railKicker');
+  const textEl = document.getElementById('railText');
+  const srcEl = document.getElementById('railSource');
+
+  function showDetail(id) {
+    const d = DETAILS[id];
+    if (!d) return;
+    kickerEl.className = 'rail-kicker' + (d.cls ? ' ' + d.cls : '');
+    kickerEl.textContent = d.kicker;
+    textEl.innerHTML = d.text;
+    srcEl.textContent = d.src;
+  }
+
+  document.querySelectorAll('[data-id]').forEach(el => {
+    el.addEventListener('mouseenter', () => showDetail(el.dataset.id));
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.selected').forEach(s => s.classList.remove('selected'));
+      el.classList.add('selected');
+      showDetail(el.dataset.id);
+    });
+  });
+
+  const lensButtons = document.querySelectorAll('.lens-btn');
+  const mapEls = document.querySelectorAll('.map-el');
+
+  lensButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      lensButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const lens = btn.dataset.lens;
+
+      mapEls.forEach(el => {
+        const groups = (el.dataset.groups || 'all').split(' ');
+        if (lens === 'all' || groups.includes(lens)) {
+          el.classList.remove('dimmed');
+        } else {
+          el.classList.add('dimmed');
+        }
+      });
+
+      if (lens === 'crisis') showDetail('b-crisis');
+      else if (lens === 'bets') showDetail('b-plumbing');
+      else if (lens === 'tensions') showDetail('t1');
+      else showDetail('hub');
+    });
+  });
+</script>
+</body>
+</html>

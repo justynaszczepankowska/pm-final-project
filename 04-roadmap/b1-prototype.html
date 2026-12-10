@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RouteLogic Velocity · One-Click Compliance Checklist (B1)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23C8F169'/%3E%3Cpath d='M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z' fill='%230E3B2C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FFFFFF;
+    --chalk: #FAF9F6;
+    --limestone: #F0EFEA;
+    --limestone-deep: #E5E3DC;
+    --spruce: #0E3B2C;
+    --spruce-mid: #164C3A;
+    --spruce-hover: #1D5C47;
+    --spruce-line: #235D49;
+    --spruce-muted: #B6D6C9;
+    --spruce-ink: #E4F0EA;
+    --spruce-copy: #C8DFD5;
+    --spruce-done: #CBEAD9;
+    --spruce-dock: #09251C;
+    --spruce-err-ink: #FECACA;
+    --spruce-err-soft: #FEE2E2;
+    --spruce-err-icon: #FCA5A5;
+    --spruce-err-border: #F87171;
+    --spruce-warn-ink: #FDE68A;
+    --spruce-warn-time: #FCD34D;
+    --locked-led: #7CC8FF;
+    --hivis: #C8F169;
+    --hivis-hover: #D5F684;
+    --ink: #1B231F;
+    --ink-2: #44504A;
+    --muted: #58665F;
+    --rule: #DAD7CE;
+    --rule-strong: #C2BEB3;
+    --rule-hover: #9A968B;
+
+    --vermilion: #C8281D;
+    --vermilion-ink: #7C1912;
+    --vermilion-bright: #F05248;
+    --vermilion-soft: #FDF2F1;
+    --vermilion-bg-err: #FFF8F7;
+    --vermilion-rule: #F2C4BF;
+    --ochre: #8F4400;
+    --ochre-ink: #6E3600;
+    --ochre-bar: #DE7A00;
+    --ochre-bright: #F59E0B;
+    --ochre-track: #FBBF24;
+    --ochre-soft: #FEF6EA;
+    --ochre-rule: #F0CFA3;
+    --clear: #126E47;
+    --clear-soft: #EDF8F2;
+    --clear-rule: #B6E1CC;
+    --plum: #5C2899;
+    --plum-soft: #F5F0FC;
+    --plum-rule: #D6C2F0;
+
+    --r-sm: 4px;
+    --r-md: 6px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--chalk);
+    color: var(--ink);
+    font-size: 14.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 54px;
+  }
+
+  ::selection { background: var(--hivis); color: var(--spruce); }
+  input, textarea { caret-color: var(--spruce); }
+  button, input, select, textarea { font-family: inherit; }
+  .tabnum { font-variant-numeric: tabular-nums; }
+  .disp { font-family: 'Bricolage Grotesque', sans-serif; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  :focus-visible { outline: 2.5px solid var(--spruce); outline-offset: 2px; }
+  .spruce-zone :focus-visible { outline-color: var(--hivis); }
+  h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }
+  .note-in, .sp-select, .stale-ack-box { scroll-margin-top: 96px; }
+
+  /* ==================== TOP APPLICATION BAR ==================== */
+  .topbar {
+    background: var(--spruce);
+    color: var(--white);
+    height: 56px;
+    padding-inline: 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    border-bottom: 1px solid var(--spruce-line);
+    position: sticky; top: 0; z-index: 30;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 11px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700; font-size: 16px; letter-spacing: -.02em; color: var(--white);
+    white-space: nowrap;
+  }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: var(--r-sm);
+    background: var(--hivis); color: var(--spruce);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 12px; letter-spacing: -.04em;
+  }
+  .brand-depot {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500; color: var(--spruce-muted);
+    padding-inline-start: 11px; border-inline-start: 1px solid var(--spruce-line);
+  }
+
+  /* B5 Workflow Stepper */
+  .nav-steps {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; white-space: nowrap;
+  }
+  .nstep {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: var(--r-sm);
+    color: var(--spruce-muted); font-weight: 500;
+  }
+  .nstep .ndot {
+    width: 18px; height: 18px; border-radius: 999px;
+    display: grid; place-items: center;
+    font-size: 11px; font-weight: 700;
+    border: 1px solid var(--spruce-line); color: var(--spruce-muted);
+  }
+  .nstep.done { color: var(--spruce-done); }
+  .nstep.done .ndot { background: rgba(200,241,105,.16); border-color: rgba(200,241,105,.45); color: var(--hivis); }
+  .nstep.active {
+    color: var(--white); font-weight: 600;
+    background: var(--spruce-mid);
+  }
+  .nstep.active .ndot { background: var(--hivis); border-color: var(--hivis); color: var(--spruce); }
+  .nstep.active.done {
+    color: var(--white); font-weight: 600;
+    background: var(--spruce-mid);
+    box-shadow: inset 0 -2px 0 var(--hivis);
+  }
+  .nstep.active.done .ndot { background: var(--hivis); border-color: var(--hivis); color: var(--spruce); }
+  .nsep { color: var(--spruce-line); }
+
+  .top-right { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+  .shift-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 500; color: var(--spruce-ink);
+    padding: 5px 11px; border-radius: var(--r-sm);
+    background: var(--spruce-mid); border: 1px solid var(--spruce-line);
+  }
+  .s-led { width: 7px; height: 7px; border-radius: 50%; background: var(--hivis); }
+  .s-led.locked { background: var(--locked-led); }
+  .op-user { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--spruce-ink); }
+  .op-avatar {
+    width: 28px; height: 28px; border-radius: var(--r-sm);
+    background: var(--spruce-mid); border: 1px solid var(--spruce-line);
+    color: var(--white); font-size: 11.5px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+
+  .mobile-step-strip { display: none; }
+
+  /* ==================== BUTTONS ==================== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border-radius: var(--r-sm);
+    font-size: 14px; font-weight: 700; letter-spacing: -.01em;
+    border: 1px solid transparent; cursor: pointer;
+    min-height: 44px; text-decoration: none;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .btn-hivis {
+    background: var(--hivis); color: var(--spruce); border-color: var(--hivis);
+  }
+  .btn-hivis:hover:not(:disabled) { background: var(--hivis-hover); border-color: var(--hivis-hover); }
+  .btn-spruce {
+    background: var(--spruce); color: var(--white); border-color: var(--spruce);
+  }
+  .btn-spruce:hover:not(:disabled) { background: var(--spruce-mid); }
+  .btn-outline {
+    background: var(--chalk); color: var(--ink); border-color: var(--rule-strong);
+  }
+  .btn-outline:hover:not(:disabled) { background: var(--limestone); border-color: var(--rule-hover); }
+  .btn-ghost {
+    background: transparent; color: var(--ink-2); border-color: transparent;
+  }
+  .btn-ghost:hover:not(:disabled) { background: var(--limestone); color: var(--ink); }
+  .btn-sm { padding: 8px 14px; font-size: 13px; font-weight: 600; min-height: 40px; }
+
+  /* ==================== SHAPE-CODED STATUS TAGS ==================== */
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 9px; border-radius: var(--r-sm);
+    font-size: 12px; font-weight: 600; line-height: 1.35; white-space: nowrap;
+  }
+  .st-ico { width: 10px; height: 10px; flex-shrink: 0; display: inline-block; }
+  .t-crit { background: var(--vermilion-soft); color: var(--vermilion); border: 1px solid var(--vermilion-rule); }
+  .t-adv  { background: var(--ochre-soft); color: var(--ochre); border: 1px solid var(--ochre-rule); }
+  .t-ok   { background: var(--clear-soft); color: var(--clear); border: 1px solid var(--clear-rule); }
+  .t-esc  { background: var(--plum-soft); color: var(--plum); border: 1px solid var(--plum-rule); }
+  .t-neu  { background: var(--limestone); color: var(--ink-2); border: 1px solid var(--rule); }
+
+  /* ==================== SCREEN CONTAINERS ==================== */
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn .16s ease-out; }
+  @keyframes fadeIn { from { opacity: .65; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .screen.active { animation: none; }
+    .comp-seg, .meter-fill, .ex-entry, .btn { transition: none; }
+  }
+
+  /* ==================== ALERT BANDS ==================== */
+  .alert-band {
+    display: none;
+    background: var(--ochre-soft);
+    border-bottom: 1px solid var(--ochre-rule);
+    padding: 12px 32px;
+    font-size: 13.5px; color: var(--ochre-ink);
+  }
+  .alert-band.show { display: block; }
+  .alert-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+  .alert-ico { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; color: var(--ochre); }
+  .alert-band strong { font-weight: 700; }
+
+  /* ==================== SCREEN 1: COMPLIANCE QUEUE ==================== */
+  .stage-band {
+    background: var(--spruce);
+    color: var(--white);
+    padding: 36px 32px 30px;
+  }
+  .stage-band.locked { border-bottom: 4px solid var(--hivis); }
+  .stage-band.stale  { border-bottom: 4px solid var(--ochre-bar); }
+  .stage-inner { max-width: 1200px; margin: 0 auto; }
+
+  .stage-top {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 28px; flex-wrap: wrap;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--spruce-line);
+  }
+  .stage-copy { max-width: 680px; }
+  .stage-time {
+    font-size: 13.5px; font-weight: 500; color: var(--hivis);
+    margin-bottom: 8px;
+  }
+  .stage-band.stale .stage-time { color: var(--spruce-warn-time); }
+  .stage-copy h1 {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(30px, 3.6vw, 42px);
+    font-weight: 800; letter-spacing: -.035em; line-height: 1.05;
+    color: var(--white);
+  }
+  .stage-copy p {
+    margin: 12px 0 0; font-size: 15px; color: var(--spruce-copy); max-width: 60ch; line-height: 1.5;
+  }
+
+  .stage-cta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+  .stage-cta .btn { min-height: 50px; padding: 12px 26px; font-size: 15px; }
+  .stage-cta-note { font-size: 12.5px; color: var(--spruce-muted); }
+
+  .fleet-bar-wrap { padding-top: 22px; }
+  .fleet-legend {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .fleet-counts { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+  .fc-item { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--spruce-ink); }
+  .fc-item strong {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 20px; font-weight: 700; color: var(--white); letter-spacing: -.02em;
+  }
+  .fc-shape { display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; flex-shrink: 0; }
+  .sw-clear { color: var(--hivis); }
+  .sw-stale { color: var(--ochre-bright); }
+  .sw-crit  { color: var(--vermilion-bright); }
+  .sw-adv   { color: var(--ochre-track); }
+  .fleet-total { font-size: 13px; color: var(--spruce-muted); }
+
+  .comp-track {
+    display: flex; width: 100%; height: 10px;
+    background: var(--spruce-mid); border-radius: 3px;
+    overflow: hidden; gap: 2px;
+  }
+  .comp-seg { height: 100%; transition: width .25s ease; }
+  .seg-clear { background: var(--hivis); }
+  .seg-stale { background: var(--ochre-bright); }
+  .seg-crit  { background: var(--vermilion-bright); }
+  .seg-adv   { background: var(--ochre-track); }
+
+  .sheet-wrap { max-width: 1200px; margin: 0 auto; padding: 32px 32px 60px; }
+  .sheet-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .sheet-head h2 {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 20px; font-weight: 700; letter-spacing: -.025em;
+  }
+  .sheet-sub { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .filter-tabs { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+  .filter-tabs button {
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    padding: 8px 14px; border-radius: var(--r-sm);
+    font-size: 13px; font-weight: 600; cursor: pointer; min-height: 40px;
+  }
+  .filter-tabs button:hover { color: var(--ink); background: var(--limestone); }
+  .filter-tabs button[aria-pressed="true"] {
+    background: var(--spruce); color: var(--white);
+  }
+
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table.manifest { width: 100%; border-collapse: collapse; }
+  table.manifest th {
+    text-align: start; padding: 12px 14px 10px;
+    font-size: 12.5px; font-weight: 600; color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+  }
+  table.manifest th:first-child, table.manifest td:first-child { padding-inline-start: 14px; }
+  table.manifest td {
+    padding: 14px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: middle; font-size: 14px;
+  }
+  table.manifest tbody tr:hover td { background: var(--limestone); }
+  table.manifest tr.row-clickable { cursor: pointer; }
+  table.manifest tr.row-clickable:focus-visible { outline: 2.5px solid var(--spruce); outline-offset: -2px; }
+  table.manifest tr.row-ex td:first-child { box-shadow: inset 4px 0 0 var(--vermilion); }
+  table.manifest tr.row-adv td:first-child { box-shadow: inset 4px 0 0 var(--ochre-bar); }
+  table.manifest tr.row-more td, table.manifest tr.row-empty td {
+    color: var(--muted); font-size: 13.5px; padding: 16px 14px; background: var(--limestone);
+  }
+
+  .rt-code {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700; font-size: 15.5px; letter-spacing: -.015em; color: var(--ink);
+  }
+  .rt-note { display: block; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .unit-sub { display: block; font-size: 12.5px; color: var(--muted); }
+
+  .chk-cell { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--ink-2); }
+  .chk-track { display: inline-block; width: 48px; height: 5px; background: var(--limestone-deep); border-radius: 2px; overflow: hidden; }
+  .chk-fill { display: block; height: 100%; background: var(--clear); }
+  .chk-fill.warn { background: var(--vermilion); }
+  .chk-fill.adv { background: var(--ochre-bar); }
+
+  /* ==================== SCREEN 2: SPLIT WORKBENCH ==================== */
+  .split-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 396px;
+    max-width: 1264px;
+    margin-inline: auto;
+    min-height: calc(100vh - 104px);
+    align-items: stretch;
+  }
+
+  .triage-pane {
+    padding: 32px 44px 72px 32px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: none; border: none; padding: 6px 0; margin-bottom: 10px; min-height: 44px;
+    font-size: 13.5px; font-weight: 600; color: var(--spruce); cursor: pointer;
+    text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14,59,44,.35);
+  }
+  .back-link:hover { text-decoration-color: var(--spruce); }
+
+  .triage-head {
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 22px;
+  }
+  .triage-head h1 {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
+  }
+  .triage-head p { margin: 6px 0 0; font-size: 14.5px; color: var(--muted); }
+  .req-legend { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); font-weight: 500; }
+  .req-star { color: var(--vermilion); font-weight: 700; }
+  .spruce-zone .req-star { color: var(--hivis); }
+
+  /* Inline Alerts (full 1px semantic border + leading icon — zero side-tab) */
+  .inline-alert {
+    display: none;
+    gap: 10px; align-items: flex-start;
+    padding: 13px 16px; border-radius: var(--r-sm);
+    margin-bottom: 18px; font-size: 13.5px;
+    background: var(--ochre-soft); border: 1px solid var(--ochre-rule);
+    color: var(--ochre-ink);
+  }
+  .inline-alert.show { display: flex; }
+  .inline-alert.red {
+    background: var(--vermilion-soft); border-color: var(--vermilion-rule);
+    color: var(--vermilion-ink);
+  }
+  .inline-alert .alert-ico { color: var(--ochre); }
+  .inline-alert.red .alert-ico { color: var(--vermilion); }
+  .inline-alert-body strong { display: block; margin-bottom: 2px; }
+  .mobile-err-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .mobile-err-links .err-jump {
+    background: var(--white); border: 1px solid var(--vermilion-rule); color: var(--vermilion-ink);
+    min-height: 40px;
+  }
+  .mobile-err-links .err-jump:hover { background: var(--vermilion); border-color: var(--vermilion); color: var(--white); }
+
+  /* Collapsible Auto-Verified Drawer + Bulk Confirm Control */
+  .cleared-well {
+    background: var(--limestone);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+    padding: 14px 16px;
+    margin-bottom: 26px;
+    scroll-margin-top: 96px;
+  }
+  .cleared-well.has-err { border-color: var(--vermilion); background: var(--vermilion-soft); }
+  .cleared-well.has-err .err-msg { display: block; }
+  .cw-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .cw-left { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: var(--ink); flex-wrap: wrap; }
+  .cw-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cleared-grid {
+    display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule);
+    grid-template-columns: repeat(3, 1fr); gap: 8px;
+  }
+  .cleared-grid.open { display: grid; }
+  .cg-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    padding: 6px 10px; border-radius: var(--r-sm);
+    background: var(--chalk); border: 1px solid var(--rule); font-size: 12.5px;
+  }
+  .cg-item b { font-family: 'Bricolage Grotesque', sans-serif; color: var(--ink); }
+
+  /* Stale Telemetry Manual Ack Box (1px border, zero side-tab) */
+  .stale-ack-box {
+    display: none;
+    background: var(--ochre-soft);
+    border: 1px solid var(--ochre-rule);
+    border-radius: var(--r-sm);
+    padding: 14px 16px;
+    margin-bottom: 24px;
+  }
+  .stale-ack-box.show { display: block; }
+  .stale-ack-box.has-err { border-color: var(--vermilion); background: var(--vermilion-soft); }
+  .stale-ack-label {
+    display: flex; align-items: flex-start; gap: 11px;
+    font-size: 13.5px; color: var(--ink); cursor: pointer;
+  }
+  .stale-ack-label input[type="checkbox"] {
+    width: 20px; height: 20px; margin-top: 2px; accent-color: var(--spruce); flex-shrink: 0; cursor: pointer;
+  }
+
+  .sec-bar {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin: 0 0 8px; gap: 10px; flex-wrap: wrap;
+  }
+  .sec-bar h2 {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px; font-weight: 700; letter-spacing: -.02em;
+  }
+  .sec-bar span { font-size: 13px; color: var(--muted); }
+
+  /* Flat Architectural Ledger Exception Entries (border-radius: 0!) */
+  .ex-entry {
+    padding: 24px 0 26px;
+    padding-inline-start: 20px;
+    border-top: 1px solid var(--rule);
+    border-inline-start: 4px solid var(--vermilion);
+    margin-top: 12px;
+    transition: border-color .15s;
+  }
+  .ex-entry:first-child { margin-top: 6px; }
+  .ex-entry.advisory { border-inline-start-color: var(--ochre-bar); }
+  .ex-entry.advisory.compact { padding: 14px 0; padding-inline-start: 20px; }
+  .ex-entry.ready { border-inline-start-color: var(--clear); }
+  .ex-entry.has-err { background: var(--vermilion-bg-err); padding-inline-end: 16px; }
+
+  .ex-top {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .ex-route-col .rb-id {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 28px; font-weight: 800; letter-spacing: -.04em; line-height: 1;
+    color: var(--ink);
+  }
+  .ex-route-col .rb-driver { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-top: 6px; }
+  .ex-route-col .rb-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .ex-route-col .rb-hold { font-size: 12.5px; font-weight: 600; color: var(--vermilion); margin-top: 4px; }
+  .ex-entry.advisory .ex-route-col .rb-hold { color: var(--ochre); }
+
+  .ex-body-col { min-width: 0; }
+  .ex-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  .ex-title {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; color: var(--ink);
+  }
+  .ex-detail { margin: 5px 0 0; font-size: 14px; color: var(--ink-2); max-width: 62ch; }
+
+  /* Safety Guard Callout (1px border + icon, zero side-tab) */
+  .guard-note {
+    display: flex; gap: 8px; align-items: flex-start;
+    margin-top: 12px; padding: 9px 12px; border-radius: var(--r-sm);
+    background: var(--limestone); border: 1px solid var(--rule);
+    font-size: 13px; color: var(--ink-2);
+    max-width: 64ch;
+  }
+  .guard-ico { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; color: var(--vermilion); }
+  .guard-note strong { color: var(--ink); }
+
+  .ex-controls { margin-top: 18px; }
+  .ctrl-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .ctrl-lbl { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+
+  .seg-group {
+    display: inline-flex;
+    background: var(--limestone);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-sm);
+    padding: 3px; gap: 3px;
+  }
+  .seg-btn {
+    border: none; background: transparent; color: var(--ink-2);
+    padding: 8px 14px; border-radius: 3px;
+    font-size: 13px; font-weight: 600; cursor: pointer; min-height: 40px;
+  }
+  .seg-btn:hover { color: var(--ink); background: rgba(14,59,44,.06); }
+  .seg-btn[aria-pressed="true"] { background: var(--spruce); color: var(--white); }
+  .seg-btn.esc-opt[aria-pressed="true"] { background: var(--plum); color: var(--white); }
+  .seg-btn.res-opt[aria-pressed="true"] { background: var(--clear); color: var(--white); }
+
+  .esc-owner-tag {
+    display: none; font-size: 12.5px; font-weight: 600; color: var(--plum);
+    padding: 5px 10px; background: var(--plum-soft); border: 1px solid var(--plum-rule);
+    border-radius: var(--r-sm);
+  }
+  .esc-owner-tag.show { display: inline-flex; align-items: center; }
+
+  .qchips-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .qchips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .qchip {
+    border: 1px solid var(--rule-strong); background: var(--chalk); color: var(--ink);
+    padding: 8px 12px; border-radius: var(--r-sm);
+    font-size: 12.5px; font-weight: 500; cursor: pointer; min-height: 40px;
+    text-align: start; max-width: 100%; white-space: normal; line-height: 1.35;
+  }
+  .qchip:hover { background: var(--limestone); border-color: var(--spruce); }
+  .qchip.used { background: var(--spruce); color: var(--white); border-color: var(--spruce); }
+
+  .note-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; gap: 8px; }
+  .note-label { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .field-help { margin: 0 0 7px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .char-hint { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .char-hint.short { color: var(--ochre); }
+  .char-hint.ok { color: var(--clear); }
+
+  .note-in {
+    width: 100%; min-height: 70px; resize: vertical;
+    padding: 10px 13px; border-radius: var(--r-sm);
+    border: 1.5px solid var(--rule-strong);
+    font-size: 14px; color: var(--ink); background: var(--white);
+    line-height: 1.5;
+  }
+  .note-in:focus-visible { outline: 2.5px solid var(--spruce); outline-offset: 1px; border-color: var(--spruce); }
+  .ex-entry.has-err .note-in { border-color: var(--vermilion); }
+
+  .err-msg { display: none; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--vermilion); }
+  .ex-entry.has-err .err-msg, .stale-ack-box.has-err .err-msg { display: block; }
+
+  .adv-compact {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .adv-compact-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-2); }
+  .adv-rt { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 15px; color: var(--ink); }
+
+  .clear-hero {
+    background: var(--clear-soft); border: 1px solid var(--clear-rule);
+    padding: 20px 22px; margin: 12px 0 22px; border-radius: var(--r-sm);
+  }
+  .clear-hero h3 { margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; color: var(--spruce); }
+  .clear-hero p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+  .gen-block {
+    margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--rule);
+  }
+  .gen-block label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+  .gen-block .note-in { min-height: 58px; }
+  .opt-note { font-weight: 400; color: var(--muted); }
+
+  /* ==================== RIGHT DEEP SPRUCE RAIL ==================== */
+  .spruce-rail {
+    background: var(--spruce);
+    color: var(--white);
+    padding: 32px 28px 48px;
+    display: flex; flex-direction: column;
+  }
+  .rail-sticky { position: sticky; top: 84px; }
+
+  .rail-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    padding-bottom: 16px; margin-bottom: 18px;
+    border-bottom: 1px solid var(--spruce-line);
+  }
+  .rail-head h2 {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 22px; font-weight: 700; letter-spacing: -.025em; color: var(--white);
+  }
+  .due-tag { font-size: 13px; font-weight: 600; color: var(--hivis); }
+
+  /* Live Check Timer & Audit Preview */
+  .rail-telemetry {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .rt-stat {
+    background: var(--spruce-mid);
+    border: 1px solid var(--spruce-line);
+    border-radius: var(--r-sm);
+    padding: 11px 12px;
+  }
+  .rt-stat-lbl { display: block; font-size: 12px; color: var(--spruce-muted); font-weight: 500; }
+  .rt-stat-val {
+    display: block; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 21px; font-weight: 800; color: var(--hivis); line-height: 1.15; margin-top: 3px;
+  }
+  .rt-stat-val.warn { color: var(--spruce-warn-time); }
+  .rt-stat-sub { display: block; font-size: 12px; color: var(--spruce-copy); margin-top: 2px; }
+
+  .meter-wrap { margin-bottom: 20px; }
+  .meter-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 13px; color: var(--spruce-muted); margin-bottom: 8px; font-weight: 500;
+  }
+  .meter-top b { color: var(--white); font-weight: 700; }
+  .meter-bar {
+    height: 7px; background: var(--spruce-mid); border-radius: 3px;
+    overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%; width: 25%; background: var(--hivis);
+    transition: width .22s ease;
+  }
+
+  .sp-checklist {
+    list-style: none; margin: 0 0 20px; padding: 0;
+    border-top: 1px solid var(--spruce-line);
+  }
+  .sp-checklist li {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--spruce-line);
+    font-size: 13.5px; color: var(--spruce-ink);
+  }
+  .sp-l { display: flex; align-items: center; gap: 10px; }
+  .sp-dot {
+    width: 20px; height: 20px; border-radius: 999px;
+    display: grid; place-items: center; font-size: 11px; font-weight: 700;
+    background: var(--spruce-mid); color: var(--spruce-muted); flex-shrink: 0;
+  }
+  .sp-checklist li.ck-ok .sp-dot { background: rgba(200,241,105,.2); color: var(--hivis); }
+  .sp-checklist li.ck-warn .sp-dot { background: rgba(245,158,11,.24); color: var(--spruce-warn-time); }
+  .sp-checklist li.ck-err .sp-dot { background: rgba(240,82,72,.28); color: var(--spruce-err-icon); }
+  .sp-checklist li.ck-err { color: var(--spruce-err-ink); }
+
+  .sp-field { margin-bottom: 18px; }
+  .sp-field label { display: block; font-size: 13px; font-weight: 600; color: var(--spruce-ink); margin-bottom: 6px; }
+  .sp-select {
+    width: 100%; padding: 10px 12px; border-radius: var(--r-sm);
+    border: 1.5px solid var(--spruce-line); background: var(--spruce-mid); color: var(--white);
+    font-size: 13.5px; min-height: 44px;
+  }
+  .sp-select option { background: var(--spruce); color: var(--white); }
+  .sp-help { display: block; margin-top: 6px; font-size: 12px; color: var(--spruce-muted); }
+
+  .sp-rail-err {
+    display: none; margin-bottom: 16px; padding: 12px 14px;
+    border-radius: var(--r-sm); background: rgba(200,40,29,.28);
+    border: 1px solid rgba(252,165,165,.5); color: var(--spruce-err-soft);
+    font-size: 13px; line-height: 1.45;
+  }
+  .sp-rail-err.show { display: block; }
+  .rail-err-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .err-jump {
+    background: rgba(255,255,255,.12); border: 1px solid rgba(254,202,202,.45); color: var(--white);
+    border-radius: var(--r-sm); padding: 7px 11px; min-height: 36px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .err-jump:hover { background: var(--vermilion); border-color: var(--vermilion); }
+
+  .signoff-btn {
+    width: 100%; padding: 14px 18px; font-size: 15px; font-weight: 700;
+    min-height: 50px; white-space: normal; text-align: center; line-height: 1.3;
+  }
+  .signoff-btn.pending {
+    background: var(--spruce-mid); color: var(--spruce-ink); border: 1px solid var(--spruce-line);
+  }
+  .signoff-btn.pending:hover { background: var(--spruce-hover); color: var(--white); }
+  .sp-async {
+    margin: 12px 0 0; font-size: 12.5px; color: var(--spruce-muted); line-height: 1.5;
+  }
+  .sp-kbd {
+    margin: 10px 0 0; font-size: 12px; color: var(--spruce-muted);
+  }
+
+  @media (min-width: 981px) {
+    #mobile-err-banner { display: none !important; }
+  }
+  .mobile-bar { display: none; }
+
+  /* ==================== SCREEN 3: COMPLIANCE CERTIFICATE ==================== */
+  .wb-header {
+    background: var(--spruce);
+    color: var(--white);
+    padding: 36px 32px 32px;
+    border-bottom: 4px solid var(--hivis);
+  }
+  .wb-header-inner {
+    max-width: 1020px; margin: 0 auto;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  }
+  .wb-header h1 {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(28px, 3.2vw, 38px); font-weight: 800; letter-spacing: -.03em; line-height: 1.08;
+    color: var(--white);
+  }
+  .wb-header p { margin: 8px 0 0; font-size: 14.5px; color: var(--spruce-copy); }
+  .wb-delivery {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 12px; font-size: 13.5px; font-weight: 600; color: var(--hivis);
+  }
+
+  .seal {
+    border: 1.5px solid var(--hivis);
+    border-radius: var(--r-sm);
+    padding: 12px 16px;
+    text-align: end;
+    background: rgba(200,241,105,.07);
+    flex-shrink: 0;
+  }
+  .seal-kicker { display: block; font-size: 12px; font-weight: 700; color: var(--hivis); }
+  .seal-id {
+    display: block; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 17px; font-weight: 700; color: var(--white); margin-top: 2px; letter-spacing: -.01em;
+  }
+  .seal-ts { display: block; font-size: 12px; color: var(--spruce-muted); margin-top: 2px; }
+
+  .wb-body { max-width: 1020px; margin: 0 auto; padding: 28px 32px 64px; }
+
+  .wb-flags { margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .wb-flags:empty { display: none; }
+
+  .wb-meta-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 32px;
+  }
+  .wb-cell {
+    padding: 18px 20px;
+    border-inline-end: 1px solid var(--rule);
+  }
+  .wb-cell:first-child { padding-inline-start: 0; }
+  .wb-cell:last-child { border-inline-end: none; }
+  .wb-cell span { display: block; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .wb-cell b {
+    display: block; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 19px; font-weight: 700; color: var(--ink); margin-top: 4px; letter-spacing: -.015em;
+  }
+  .wb-cell small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .wb-sec { padding: 0 0 28px; margin-bottom: 28px; border-bottom: 1px solid var(--rule); }
+  .wb-sec h2 {
+    margin: 0 0 14px; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px; font-weight: 700; letter-spacing: -.02em;
+  }
+  .rec-row {
+    padding: 15px 0; border-top: 1px solid var(--rule);
+    display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 18px; align-items: start;
+  }
+  .rec-row:first-of-type { border-top: none; padding-top: 2px; }
+  .rec-row p { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); max-width: 62ch; }
+
+  .add-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .add-sub { font-size: 13px; color: var(--muted); }
+  .add-list { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .add-row {
+    padding: 11px 14px;
+    background: var(--limestone);
+    border-inline-start: 3px solid var(--spruce); font-size: 13.5px;
+  }
+  .add-row time { font-size: 12px; color: var(--muted); display: block; margin-bottom: 3px; }
+  .add-form { display: none; margin-top: 14px; flex-direction: column; gap: 6px; }
+  .add-form.open { display: flex; }
+  .add-label { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .add-input-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .add-form input {
+    flex: 1; min-width: 240px; padding: 10px 12px; border-radius: var(--r-sm);
+    border: 1.5px solid var(--rule-strong); background: var(--white); font-size: 14px; min-height: 44px;
+  }
+  .add-form.has-err input { border-color: var(--vermilion); }
+  .add-form.has-err .err-msg { display: block; }
+
+  .wb-foot {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .copy-ok { font-size: 13px; font-weight: 600; color: var(--clear); display: none; }
+  .copy-ok.show { display: inline; }
+  .copy-ok.err { color: var(--vermilion); }
+
+  /* ==================== QUARANTINED PROTOTYPE DOCK ==================== */
+  .proto-dock {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    min-height: 48px;
+    background: var(--spruce-dock); color: var(--spruce-muted);
+    border-top: 1px solid var(--spruce-line);
+    padding: 6px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 12.5px;
+  }
+  .proto-left { display: flex; align-items: center; gap: 10px; }
+  .proto-right { display: flex; align-items: center; gap: 8px; }
+  .proto-label { font-size: 12px; font-weight: 600; color: var(--hivis); white-space: nowrap; }
+  .proto-sim { display: inline-flex; gap: 6px; }
+  .proto-sim button {
+    border: 1px solid var(--spruce-line); background: var(--spruce); color: var(--spruce-ink);
+    padding: 6px 12px; border-radius: var(--r-sm); font-size: 12px; font-weight: 600;
+    cursor: pointer; min-height: 36px; white-space: nowrap;
+  }
+  .proto-sim button.on { background: var(--hivis); color: var(--spruce); border-color: var(--hivis); }
+  .proto-reset, .proto-link {
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--spruce-line); background: transparent; color: var(--spruce-ink);
+    padding: 6px 11px; border-radius: var(--r-sm); font-size: 12px; font-weight: 600;
+    cursor: pointer; min-height: 36px; white-space: nowrap; text-decoration: none;
+  }
+  .proto-reset:hover, .proto-link:hover { background: var(--spruce-mid); color: var(--white); }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 1120px) {
+    .brand-depot, .nav-steps { display: none; }
+    .mobile-step-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--limestone); border-bottom: 1px solid var(--rule);
+      padding: 8px 20px; font-size: 13px; font-weight: 600; color: var(--ink);
+    }
+  }
+  @media (max-width: 980px) {
+    .split-workbench { grid-template-columns: 1fr; }
+    .triage-pane { max-width: none; margin: 0; padding: 24px 24px 36px; }
+    .spruce-rail { padding: 28px 24px 48px; }
+    .rail-sticky { position: static; }
+    .wb-meta-grid { grid-template-columns: repeat(2, 1fr); }
+    .wb-cell { padding: 14px 14px 14px 0; border-inline-end: none; border-bottom: 1px solid var(--rule); }
+    .cleared-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    html, body { overflow-x: clip; }
+    body { padding-bottom: 72px; }
+    .topbar { padding-inline: 12px; height: 50px; gap: 6px; }
+    .brand { font-size: 13.5px; gap: 7px; min-width: 0; }
+    .op-user { display: none; }
+    .shift-pill { font-size: 12px; padding: 3px 7px; gap: 5px; }
+    .mobile-step-strip { padding: 8px 14px; }
+    .stage-band, .wb-header { padding: 22px 16px; }
+    .stage-cta { align-items: stretch; width: 100%; }
+    .stage-cta .btn { width: 100%; }
+    .sheet-wrap, .wb-body { padding: 20px 12px 40px; }
+    .split-workbench { display: block; width: 100%; }
+    .triage-pane { padding: 18px 14px 28px; width: 100%; min-width: 0; }
+    .spruce-rail { padding: 24px 14px 44px; width: 100%; }
+    .triage-head h1 { font-size: 24px; }
+    .ex-entry { padding: 18px 0 20px; padding-inline-start: 12px; min-width: 0; }
+    .ex-top { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .ex-route-col { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px; }
+    .ex-route-col .rb-id { font-size: 22px; }
+    .ex-route-col .rb-driver, .ex-route-col .rb-meta, .ex-route-col .rb-hold { margin-top: 0; }
+    .ex-head { flex-direction: column; gap: 6px; }
+    .seg-group { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .seg-btn { min-height: 44px; padding: 8px 6px; text-align: center; font-size: 12.5px; }
+    .qchip { min-height: 44px; padding: 8px 10px; width: 100%; }
+    .filter-tabs button, .btn-sm { min-height: 44px; }
+    .cleared-grid, .wb-meta-grid, .rec-row { grid-template-columns: 1fr; }
+    .rec-row { gap: 6px; }
+    table.manifest th:nth-child(3), table.manifest td:nth-child(3) { display: none; }
+    table.manifest th, table.manifest td { padding: 10px 6px; font-size: 13px; }
+    table.manifest th:first-child, table.manifest td:first-child { padding-inline-start: 10px; }
+    table.manifest .rt-code { font-size: 14px; }
+    table.manifest .rt-note { font-size: 12px; }
+    table.manifest .unit-sub { font-size: 11.5px; }
+    table.manifest .chk-track { display: none; }
+    table.manifest .tag { font-size: 11px; padding: 3px 6px; gap: 4px; white-space: normal; line-height: 1.25; }
+
+    .mobile-bar.show {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+      background: var(--spruce); color: var(--white);
+      border-top: 1px solid var(--spruce-line);
+      padding: 10px 12px;
+    }
+    .mb-status { font-size: 12.5px; font-weight: 600; color: var(--white); line-height: 1.25; min-width: 0; }
+    .mb-status small { display: block; font-weight: 400; color: var(--spruce-muted); font-size: 11.5px; }
+    .mb-status.err { color: var(--spruce-err-ink); }
+    .mobile-bar .btn-sm { padding: 8px 12px; font-size: 12.5px; flex-shrink: 0; min-height: 44px; }
+    .proto-dock {
+      position: static;
+      padding: 12px; gap: 8px;
+      flex-direction: column; align-items: stretch;
+    }
+    .proto-left, .proto-right { flex-wrap: wrap; gap: 6px; width: 100%; }
+    .proto-label { display: block; width: 100%; font-size: 11.5px; }
+    .proto-sim { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+    .proto-sim button, .proto-reset, .proto-link {
+      flex: 1 1 auto; justify-content: center; text-align: center;
+      padding: 8px 10px; font-size: 12px; min-height: 44px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar spruce-zone">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true"><path d="M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z" fill="currentColor"/></svg></div>
+    <span>RouteLogic Velocity</span>
+    <span class="brand-depot">Depot North</span>
+  </div>
+
+  <nav class="nav-steps" aria-label="Shift workflow">
+    <span class="nstep done" id="step-assign"><span class="ndot">&#10003;</span>Assign routes</span>
+    <span class="nsep">/</span>
+    <span class="nstep active" id="step-comp"><span class="ndot">2</span>Compliance</span>
+    <span class="nsep">/</span>
+    <span class="nstep" id="step-handoff"><span class="ndot">3</span>Shift handoff</span>
+    <span class="nsep">/</span>
+    <span class="nstep" id="step-report"><span class="ndot">4</span>Daily report</span>
+  </nav>
+
+  <div class="top-right">
+    <span class="shift-pill tabnum"><span class="s-led" id="chrome-dot"></span><span id="chrome-shift-lbl">Shift A (06:00&ndash;14:00)</span></span>
+    <div class="op-user">
+      <div class="op-avatar">JS</div>
+      <span>Justyna S.</span>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-step-strip">
+  <span id="steps-mobile">Step 2 of 4: Compliance</span>
+  <span class="tabnum" id="subbar-shift-time">Target &le;7.0m</span>
+</div>
+
+<!-- ==================== SCREEN 1: POST-ASSIGNMENT COMPLIANCE QUEUE ==================== -->
+<section class="screen active" id="screen-1" aria-labelledby="s1-h1">
+
+  <div class="alert-band" id="s1-stale-banner" role="alert">
+    <div class="alert-inner">
+      <svg class="alert-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5L14.5 13.5H1.5L8 1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6V9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.5" r=".85" fill="currentColor"/></svg>
+      <div>
+        <span class="sr-only">Warning: </span>
+        <strong>Sensor feed lag is 19 minutes (&gt;15m cap).</strong>
+        <span>Last live vehicle telemetry arrived at 06:21. One-click bulk auto-pass is disabled until live feeds recover.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-band spruce-zone" id="s1-hero">
+    <div class="stage-inner">
+      <div class="stage-top">
+        <div class="stage-copy">
+          <div class="stage-time tabnum" id="s1-kicker">18 routes assigned &middot; Live telemetry synced 2 min ago (06:38)</div>
+          <h1 id="s1-h1" tabindex="-1">Post-assignment compliance queue</h1>
+          <p id="s1-hero-desc">14 routes auto-verified across driver license, cold-chain temp-sensor, ADR hazmat, and POD feeds. Review only the 4 flagged items below and lock compliance straight into Shift Handoff (B3).</p>
+        </div>
+        <div class="stage-cta">
+          <button class="btn btn-hivis" id="btn-start" type="button">Start 1-Click Compliance Review</button>
+          <span class="stage-cta-note" id="s1-cta-hint">Baseline 14.6 min &rarr; Pilot target &le;7.0 min</span>
+        </div>
+      </div>
+
+      <div class="fleet-bar-wrap">
+        <div class="fleet-legend">
+          <div class="fleet-counts tabnum">
+            <span class="fc-item"><span class="fc-shape sw-clear" id="sw-ok" aria-hidden="true"><svg class="st-ico" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span><strong id="kpi-ok">14</strong> <span id="kpi-ok-lbl">auto-verified</span></span>
+            <span class="fc-item"><span class="fc-shape sw-crit" aria-hidden="true"><svg class="st-ico" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><strong id="kpi-crit">3</strong> critical holds</span>
+            <span class="fc-item"><span class="fc-shape sw-adv" aria-hidden="true"><svg class="st-ico" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg></span><strong id="kpi-adv">1</strong> advisory</span>
+          </div>
+          <span class="fleet-total tabnum" id="kpi-total-lbl">18 routes assigned in Shift A</span>
+        </div>
+        <div class="comp-track" aria-hidden="true">
+          <div class="comp-seg seg-clear" id="seg-ok" style="width:77.8%"></div>
+          <div class="comp-seg seg-crit" id="seg-crit" style="width:16.7%"></div>
+          <div class="comp-seg seg-adv" id="seg-adv" style="width:5.5%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-wrap">
+    <div class="sheet-head">
+      <div>
+        <h2>Shift A compliance ledger</h2>
+        <span class="sheet-sub tabnum" id="s1-subtitle">18 assigned routes &middot; live telemetry &amp; roster synced 2 min ago</span>
+      </div>
+      <div class="filter-tabs" role="group" aria-label="Filter compliance routes">
+        <button type="button" data-f="all" aria-pressed="true" id="f-all">All (18)</button>
+        <button type="button" data-f="ex" aria-pressed="false" id="f-ex">Needs check (4)</button>
+        <button type="button" data-f="ok" aria-pressed="false" id="f-ok">Auto-verified (14)</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="manifest">
+        <thead>
+          <tr>
+            <th>Route &amp; compliance signal</th>
+            <th>Driver &amp; vehicle</th>
+            <th>Feed source</th>
+            <th>Checks</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="board-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SCREEN 2: SPLIT WORKBENCH EXCEPTION REVIEW ==================== -->
+<section class="screen" id="screen-2" aria-labelledby="s2-h1">
+  <div class="split-workbench">
+
+    <!-- Left Chalk Paper Workbench -->
+    <div class="triage-pane">
+      <button class="back-link" id="btn-back" type="button">Back to compliance queue</button>
+
+      <div class="triage-head">
+        <h1 id="s2-h1" tabindex="-1">Shift A compliance review</h1>
+        <p>Resolve or hold each flagged route below. Auto-verified routes confirm in one click and sync into Shift Handoff (B3).</p>
+        <p class="req-legend"><span class="req-star" aria-hidden="true">*</span> Required fields before certification</p>
+      </div>
+
+      <div class="inline-alert" id="stale-banner" role="alert">
+        <svg class="alert-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5L14.5 13.5H1.5L8 1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6V9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.5" r=".85" fill="currentColor"/></svg>
+        <div class="inline-alert-body">
+          <strong><span class="sr-only">Warning: </span>Telemetry feed lag is 19 minutes (exceeds 15-minute limit)</strong>
+          <span>Bulk one-click auto-pass is disabled so stale cold-chain readings are never silently certified. Confirm manual depot spot-check below to lock with a stale-lag flag.</span>
+        </div>
+      </div>
+
+      <div class="inline-alert red" id="mobile-err-banner" role="alert">
+        <svg class="alert-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.2" r=".85" fill="currentColor"/></svg>
+        <div class="inline-alert-body">
+          <strong><span class="sr-only">Error: </span>Action needed before locking certificate</strong>
+          <span id="mobile-err-text"></span>
+          <div class="mobile-err-links" id="mobile-err-links"></div>
+        </div>
+      </div>
+
+      <!-- Collapsible Auto-Verified Drawer + One-Click Bulk Confirm -->
+      <div class="cleared-well" id="cleared-well">
+        <div class="cw-head">
+          <div class="cw-left">
+            <span class="tag t-ok" id="cleared-badge">Auto-verified</span>
+            <span id="cleared-summary">14 routes passed license, temp-sensor, ADR &amp; POD checks</span>
+          </div>
+          <div class="cw-actions">
+            <button class="btn btn-spruce btn-sm" id="btn-bulk-confirm" type="button">Bulk confirm 14 routes</button>
+            <button class="btn btn-outline btn-sm" id="btn-toggle-cleared" type="button" aria-expanded="false" aria-controls="cleared-wrap">Show routes</button>
+          </div>
+        </div>
+        <div class="err-msg" id="bulk-err">Confirm the auto-verified routes above before locking the Compliance Certificate.</div>
+        <div class="cleared-grid" id="cleared-wrap"></div>
+      </div>
+
+      <!-- Manual Stale-Lag Spot Check Acknowledgment (only in 19m lag scenario) -->
+      <div class="stale-ack-box" id="stale-ack-box">
+        <label class="stale-ack-label" for="stale-ack-input">
+          <input type="checkbox" id="stale-ack-input" aria-describedby="stale-ack-err">
+          <span><strong>Manual cold-chain spot-check confirmed <span class="req-star" aria-hidden="true">*</span></strong> &mdash; Telemetry is 19 minutes behind. I confirmed bay supervisor spot-checks for the remaining routes and accept stamping a stale-lag flag onto the Compliance Certificate.</span>
+        </label>
+        <div class="err-msg" id="stale-ack-err">Confirm the manual spot-check acknowledgment before locking during telemetry lag.</div>
+      </div>
+
+      <div class="sec-bar">
+        <h2 id="ex-heading">Compliance exceptions (4)</h2>
+        <span id="ex-sub">3 critical holds require an action note before certification</span>
+      </div>
+
+      <div id="ex-container"></div>
+
+      <div class="gen-block">
+        <label for="gen-note">Depot compliance note <span class="opt-note">(optional)</span></label>
+        <p class="field-help" id="help-gen-note">Gate seal inspections, bay temperature notes, or instructions passed to Shift Handoff (B3).</p>
+        <textarea class="note-in" id="gen-note" aria-describedby="help-gen-note"></textarea>
+      </div>
+    </div>
+
+    <!-- Right Deep Spruce Sticky Rail -->
+    <aside class="spruce-rail spruce-zone" aria-label="Compliance certification panel">
+      <div class="rail-sticky">
+        <div class="rail-head">
+          <h2>Compliance lock</h2>
+          <span class="due-tag tabnum">Step 2 &rarr; B3</span>
+        </div>
+
+        <div class="rail-telemetry tabnum">
+          <div class="rt-stat">
+            <span class="rt-stat-lbl">Elapsed check time</span>
+            <span class="rt-stat-val" id="live-timer">00:00</span>
+            <span class="rt-stat-sub">vs. 14.6m baseline (&le;7m)</span>
+          </div>
+          <div class="rt-stat">
+            <span class="rt-stat-lbl">Audit completeness</span>
+            <span class="rt-stat-val" id="audit-preview">99.8%</span>
+            <span class="rt-stat-sub" id="audit-preview-sub">Guardrail &ge;99.5%</span>
+          </div>
+        </div>
+
+        <div class="meter-wrap">
+          <div class="meter-top">
+            <span>Compliance readiness</span>
+            <b class="tabnum" id="meter-pct">1 of 5 checks</b>
+          </div>
+          <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+        </div>
+
+        <ul class="sp-checklist tabnum">
+          <li id="ck-bulk">
+            <span class="sp-l"><span class="sp-dot" id="ck-bulk-dot">!</span><span id="ck-bulk-lbl">Auto-verified routes</span></span>
+            <span id="ck-bulk-val">14 pending</span>
+          </li>
+          <li id="ck-crit">
+            <span class="sp-l"><span class="sp-dot" id="ck-crit-dot">!</span><span>Critical holds logged</span></span>
+            <span id="ck-crit-val">0/3</span>
+          </li>
+          <li id="ck-guard" class="ck-ok">
+            <span class="sp-l"><span class="sp-dot">&#10003;</span><span>Safety Guard active</span></span>
+            <span style="color:var(--hivis);font-weight:600">0 overrides</span>
+          </li>
+        </ul>
+
+        <div class="sp-field">
+          <label for="verifier-select">Verifier badge <span style="font-weight:400;color:var(--spruce-muted)">(optional co-sign)</span></label>
+          <select class="sp-select" id="verifier-select" aria-describedby="verifier-help">
+            <option value="FC-104|Justyna S. (Shift A Lead)" selected>FC-104 &middot; Justyna S. (Shift A Lead)</option>
+            <option value="OPS-209|K. Berg (Depot Ops Lead)">OPS-209 &middot; K. Berg (Depot Ops Lead)</option>
+            <option value="QA-041|M. Lindholm (Cold-Chain QA)">QA-041 &middot; M. Lindholm (Cold-Chain QA)</option>
+          </select>
+          <span class="sp-help" id="verifier-help">Stamped on the immutable certificate feeding B3.</span>
+        </div>
+
+        <div class="sp-rail-err" id="rail-err" role="alert">
+          <div id="rail-err-msg"></div>
+          <div class="rail-err-links" id="rail-err-links"></div>
+        </div>
+
+        <button class="btn btn-hivis signoff-btn" id="btn-signoff" type="button">Lock Compliance &amp; Sync to B3</button>
+        <p class="sp-async">Generates an immutable Compliance Certificate and pushes verified and held routes straight into Shift Handoff (B3).</p>
+        <p class="sp-kbd">Tip: Press <strong>Alt+N</strong> / <strong>Alt+P</strong> to step through open holds.</p>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- ==================== SCREEN 3: LOCKED COMPLIANCE CERTIFICATE ==================== -->
+<section class="screen" id="screen-3" aria-labelledby="s3-h1">
+  <div class="wb-header spruce-zone">
+    <div class="wb-header-inner">
+      <div>
+        <h1 id="s3-h1" tabindex="-1">Shift A compliance certificate</h1>
+        <p id="rec-sub">Locked and verified as an immutable pre-departure compliance record.</p>
+        <div class="wb-delivery" id="rec-delivery">Auto-synced to Shift Handoff (B3) &mdash; held routes pre-loaded for Shift B</div>
+      </div>
+      <div class="seal tabnum">
+        <span class="seal-kicker">Certified &amp; locked</span>
+        <span class="seal-id" id="rec-cert-id">CMP-20261202-SHIFTA-0000</span>
+        <span class="seal-ts" id="rec-cert-ts">Immutable record</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wb-body">
+    <div class="wb-flags" id="rec-flags"></div>
+
+    <div class="wb-meta-grid tabnum">
+      <div class="wb-cell">
+        <span>Verified by</span>
+        <b id="rec-verifier">Justyna S.</b>
+        <small id="rec-verifier-id">Badge FC-104</small>
+      </div>
+      <div class="wb-cell">
+        <span>Routes certified</span>
+        <b id="rec-routes">18 / 18</b>
+        <small id="rec-routes-sub">14 auto-verified, 3 holds, 1 advisory</small>
+      </div>
+      <div class="wb-cell">
+        <span>Check duration</span>
+        <b id="rec-dur">42s</b>
+        <small id="rec-baseline-diff">Saved 13.9m vs. 14.6m baseline</small>
+      </div>
+      <div class="wb-cell">
+        <span>Audit completeness</span>
+        <b id="rec-audit">99.8%</b>
+        <small id="rec-locked-at">Auto-synced to B3</small>
+      </div>
+    </div>
+
+    <div class="wb-sec">
+      <h2>Recorded compliance exception decisions</h2>
+      <div id="rec-items"></div>
+      <div id="rec-gen-wrap" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)">
+        <span style="font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">Depot compliance note</span>
+        <p id="rec-gen-text" style="margin:0;font-size:14px;color:var(--ink)"></p>
+      </div>
+    </div>
+
+    <div class="wb-sec">
+      <div class="add-head">
+        <div>
+          <h2 style="margin-bottom:3px">Post-lock addenda</h2>
+          <span class="add-sub">Original Compliance Certificate is immutable. Late telemetry or permit updates append below with timestamp.</span>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btn-open-addendum" type="button">Append addendum</button>
+      </div>
+      <div class="add-list" id="addendum-list"></div>
+      <form class="add-form" id="add-form" novalidate>
+        <label class="add-label" for="add-input">Addendum note</label>
+        <p class="field-help" id="help-add">Example: Reefer sensor on TR-408 reconnected at 06:54 showing 2.8&deg;C.</p>
+        <div class="add-input-row">
+          <input type="text" id="add-input" aria-describedby="help-add add-err">
+          <button class="btn btn-spruce btn-sm" id="btn-save-addendum" type="submit">Append</button>
+          <button class="btn btn-ghost btn-sm" id="btn-cancel-addendum" type="button">Cancel</button>
+        </div>
+        <div class="err-msg" id="add-err">Enter an addendum note before appending.</div>
+      </form>
+    </div>
+
+    <div class="wb-foot">
+      <a class="btn btn-spruce" href="prototype.html">Continue to Shift Handoff (B3)</a>
+      <button class="btn btn-outline" id="btn-copy" type="button">Copy plain-text compliance log</button>
+      <button class="btn btn-outline" id="btn-return" type="button">Return to compliance queue</button>
+      <a class="btn btn-ghost" href="b1-prd.html">Back to B1 PRD</a>
+      <span class="copy-ok" id="copy-ok" role="status">Copied to clipboard</span>
+    </div>
+  </div>
+</section>
+
+<!-- Sticky Mobile Action Bar (Screen 2 only on <=640px) -->
+<div class="mobile-bar spruce-zone" id="mobile-bar" aria-label="Quick compliance lock bar">
+  <div class="mb-status" id="mb-status">0 of 3 critical holds logged</div>
+  <button class="btn btn-hivis btn-sm" id="btn-mobile-signoff" type="button">Lock &amp; sync B3</button>
+</div>
+
+<!-- Quarantined Prototype Controls Dock -->
+<footer class="proto-dock spruce-zone" aria-label="Prototype test controls">
+  <div class="proto-left">
+    <span class="proto-label">B1 prototype scenarios</span>
+    <div class="proto-sim" role="group" aria-label="Test scenarios">
+      <button type="button" class="on" data-sc="standard">4 exceptions (default)</button>
+      <button type="button" data-sc="clear">All 18 auto-verified (0)</button>
+      <button type="button" data-sc="stale">Sensor feed lag (19m)</button>
+    </div>
+  </div>
+  <div class="proto-right">
+    <button type="button" class="proto-reset" id="btn-reset">Reset demo</button>
+    <a class="proto-link" href="b1-prd.html">B1 PRD</a>
+    <a class="proto-link" href="roadmap.html">Roadmap</a>
+  </div>
+</footer>
+
+<script>
+const ALL_ROUTES = [
+  { id: 'RT-101', driver: 'S. Lindqvist', unit: 'TR-401', feed: 'Telemetry + Roster' },
+  { id: 'RT-102', driver: 'J. Holm',      unit: 'TR-403', feed: 'Telemetry + Roster' },
+  { id: 'RT-103', driver: 'A. Kovacs',    unit: 'TR-404', feed: 'Telemetry + Roster' },
+  { id: 'RT-104', driver: 'D. Patel',     unit: 'TR-405', feed: 'Telemetry + Roster' },
+  { id: 'RT-105', driver: 'M. Svensson',  unit: 'TR-406', feed: 'Telemetry + Roster' },
+  { id: 'RT-106', driver: 'R. Novak',     unit: 'TR-407', feed: 'Telemetry + Roster' },
+  { id: 'RT-107', driver: 'T. Berg',      unit: 'TR-409', feed: 'Telemetry + Roster' },
+  { id: 'RT-108', driver: 'L. Silva',     unit: 'TR-402', feed: 'ADR Registry' },
+  { id: 'RT-109', driver: 'K. Osei',      unit: 'TR-410', feed: 'Telemetry + Roster' },
+  { id: 'RT-110', driver: 'H. Park',      unit: 'TR-412', feed: 'Telemetry + Roster' },
+  { id: 'RT-111', driver: 'N. Becker',    unit: 'TR-413', feed: 'Telemetry + Roster' },
+  { id: 'RT-112', driver: 'Marcus Lind',  unit: 'TR-408', feed: 'Reefer Temp Sensor' },
+  { id: 'RT-114', driver: 'C. Morales',   unit: 'TR-411', feed: 'Dock Seal Scanner' },
+  { id: 'RT-116', driver: 'P. Kowalski',  unit: 'TR-414', feed: 'Telemetry + Roster' },
+  { id: 'RT-118', driver: 'E. Johansson', unit: 'TR-415', feed: 'Telemetry + Roster' },
+  { id: 'RT-119', driver: 'Sofia Berg',   unit: 'TR-419', feed: 'Mobile POD Gateway' },
+  { id: 'RT-121', driver: 'F. Conti',     unit: 'TR-416', feed: 'Telemetry + Roster' },
+  { id: 'RT-125', driver: 'Priya Nair',   unit: 'TR-418', feed: 'Telemetry + Roster' }
+];
+
+const SCENARIOS = {
+  standard: {
+    stale: false,
+    syncText: '18 assigned routes · live telemetry & roster synced 2 min ago (06:38)',
+    exceptions: [
+      {
+        id: 'RT-112', driver: 'Marcus Lind', unit: 'TR-408', feed: 'Reefer Temp Sensor',
+        checks: '3/4', pct: 75,
+        severity: 'critical', signal: 'Temp sensor gap',
+        allowConfirm: false,
+        guardReason: 'Safety Guard: "Mark Compliant" is blocked on failed cold-chain telemetry. Place on Hold for Shift B or reassign to a verified reefer.',
+        title: 'Cold-chain sensor gap on Reef-Bay 2 (silent 18 min)',
+        detail: 'Last temperature packet arrived at 06:20 reading 5.4°C (above 4.0°C cold-chain cap). Automated pass is blocked.',
+        chips: [
+          { disp: 'hold', text: 'Held at Bay 2 pending reefer sensor reset and Shift B temp audit' },
+          { disp: 'reassign', text: 'Reassigning load to backup reefer TR-422 (verified 2.4°C)' }
+        ]
+      },
+      {
+        id: 'RT-119', driver: 'Sofia Berg', unit: 'TR-419', feed: 'Mobile POD Gateway',
+        checks: '3/4', pct: 75,
+        severity: 'critical', signal: 'Offline POD module',
+        allowConfirm: false,
+        guardReason: 'Safety Guard: "Mark Compliant" is blocked while the mobile POD module is offline. Place on Hold (feeds B3) or reassign device/driver.',
+        title: 'Offline POD module failed pre-departure heartbeat',
+        detail: 'Handheld POD terminal #882 failed cellular handshake at 06:34; paper-only departure without hold violates audit rules.',
+        chips: [
+          { disp: 'hold', text: 'Placed on Hold for B3; spare POD handset #904 issued at gate' },
+          { disp: 'reassign', text: 'Reassigning route to standby driver with active POD terminal' }
+        ]
+      },
+      {
+        id: 'RT-108', driver: 'L. Silva', unit: 'TR-402', feed: 'ADR Registry',
+        checks: '3/4', pct: 75,
+        severity: 'critical', signal: 'ADR expires <48h',
+        allowConfirm: false,
+        guardReason: 'Safety Guard: "Mark Compliant" is blocked on expiring ADR hazmat credentials without registry renewal. Hold or reassign ADR-certified driver.',
+        title: 'ADR hazmat certificate expires in 48 hours (renewal missing)',
+        detail: 'Class 3 flammable permit on file expires Thursday 08:00; multi-day regional run requires verified renewal upload.',
+        chips: [
+          { disp: 'hold', text: 'Held pending HR upload of renewed ADR certificate before departure' },
+          { disp: 'reassign', text: 'Reassigning Class 3 load to ADR-verified driver D. Patel (TR-405)' }
+        ]
+      },
+      {
+        id: 'RT-114', driver: 'C. Morales', unit: 'TR-411', feed: 'Dock Seal Scanner',
+        checks: '4/4', pct: 100,
+        severity: 'advisory', signal: 'Door seal mismatch',
+        allowConfirm: true,
+        guardReason: '',
+        title: 'Trailer door seal mismatch (manifest #88411 vs scan #88412)',
+        detail: 'Physical lock is intact and non-hazmat; dock clerk replaced damaged plastic tag at Bay 7.',
+        chips: [
+          { disp: 'confirm', text: 'Physical lock verified at Bay 7; replacement seal #88412 logged' },
+          { disp: 'hold', text: 'Flagged for Shift B gate verification before release' }
+        ]
+      }
+    ]
+  },
+  clear: {
+    stale: false,
+    syncText: '18 assigned routes · live telemetry & roster synced 1 min ago (06:39)',
+    exceptions: []
+  },
+  stale: {
+    stale: true,
+    syncText: '18 assigned routes · telemetry feed lag 19 min (last sync 06:21 — stale)',
+    exceptions: [
+      {
+        id: 'RT-112', driver: 'Marcus Lind', unit: 'TR-408', feed: 'Reefer Temp Sensor (19m lag)',
+        checks: '3/4', pct: 75,
+        severity: 'critical', signal: 'Stale temp (19m)',
+        allowConfirm: false,
+        guardReason: 'Safety Guard: Telemetry lag is 19 min (>15m cap). Bulk pass is disabled and verbal pass is blocked; hold or reassign.',
+        title: 'Cold-chain sensor unverified during 19-min telemetry lag',
+        detail: 'Reefer TR-408 has not reported since 06:21. Automated pass paused until live telemetry resumes.',
+        chips: [
+          { disp: 'hold', text: 'Held for Shift B re-check once live cold-chain telemetry recovers' },
+          { disp: 'reassign', text: 'Reassigning cold-chain stops to depot-verified backup TR-422' }
+        ]
+      },
+      {
+        id: 'RT-119', driver: 'Sofia Berg', unit: 'TR-419', feed: 'Mobile POD Gateway',
+        checks: '3/4', pct: 75,
+        severity: 'critical', signal: 'Offline POD module',
+        allowConfirm: false,
+        guardReason: 'Safety Guard: Offline POD cannot be marked compliant verbally. Place on Hold (feeds B3) or reassign.',
+        title: 'Offline POD module failed pre-departure heartbeat',
+        detail: 'POD terminal #882 offline since 06:19; cannot auto-verify.',
+        chips: [
+          { disp: 'hold', text: 'Placed on Hold for B3 until POD gateway reconnects' },
+          { disp: 'reassign', text: 'Reassigning stops to driver with active POD terminal' }
+        ]
+      },
+      {
+        id: 'RT-108', driver: 'L. Silva', unit: 'TR-402', feed: 'ADR Registry',
+        checks: '3/4', pct: 75,
+        severity: 'critical', signal: 'ADR expires <48h',
+        allowConfirm: false,
+        guardReason: 'Safety Guard: Expiring ADR hazmat certificate cannot be overridden verbally. Hold or reassign.',
+        title: 'ADR hazmat certificate expires in 48 hours',
+        detail: 'Renewal upload missing in registry feed; automated pass blocked.',
+        chips: [
+          { disp: 'hold', text: 'Held pending ADR renewal confirmation from Compliance desk' },
+          { disp: 'reassign', text: 'Reassigning Class 3 hazmat stops to certified standby driver' }
+        ]
+      },
+      {
+        id: 'RT-114', driver: 'C. Morales', unit: 'TR-411', feed: 'Dock Seal Scanner',
+        checks: '4/4', pct: 100,
+        severity: 'advisory', signal: 'Door seal mismatch',
+        allowConfirm: true,
+        guardReason: '',
+        title: 'Trailer door seal mismatch (manifest #88411 vs scan #88412)',
+        detail: 'Physical lock is intact and non-hazmat; dock clerk replaced damaged plastic tag at Bay 7.',
+        chips: [
+          { disp: 'confirm', text: 'Physical lock verified at Bay 7; replacement seal #88412 logged' },
+          { disp: 'hold', text: 'Flagged for Shift B gate verification before release' }
+        ]
+      }
+    ]
+  }
+};
+
+const state = {
+  scenario: 'standard',
+  screen: 1,
+  filter: 'all',
+  exceptions: [],
+  autoRoutes: [],
+  bulkConfirmed: false,
+  staleAck: false,
+  verifier: 'FC-104|Justyna S. (Shift A Lead)',
+  genNote: '',
+  startedAtMs: null,
+  timerHandle: null,
+  lockedCert: null,
+  addenda: [],
+  validatedOnce: false,
+  kbdCursor: -1
+};
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+const STATUS_ICONS = {
+  ok:   '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>',
+  adv:  '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg>',
+  crit: '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  esc:  '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><polygon points="5,0.8 9.2,5 5,9.2 0.8,5" fill="currentColor"/></svg>',
+  neu:  '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="2.4" y1="7.6" x2="7.6" y2="2.4" stroke="currentColor" stroke-width="1.5"/></svg>'
+};
+
+function statusTagHTML(kind, text, extraAttr) {
+  const attr = extraAttr ? ` ${extraAttr}` : '';
+  return `<span class="tag t-${kind}"${attr}>${STATUS_ICONS[kind] || ''}${escapeHtml(text)}</span>`;
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatTimerMMSS(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+
+function formatDuration(sec) {
+  const s = Math.max(1, Math.round(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m > 0 ? `${m}m ${String(r).padStart(2, '0')}s` : `${r}s`;
+}
+
+function formatAuditTimestamp(d) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const time = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  let tz = '';
+  try {
+    const parts = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' }).formatToParts(d);
+    tz = (parts.find(p => p.type === 'timeZoneName') || {}).value || '';
+  } catch (_) {}
+  return { date, time, tz, full: `${date} ${time}${tz ? ' ' + tz : ''}`, short: `${time}${tz ? ' ' + tz : ''}` };
+}
+
+function generateCertId(d) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const ymd = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  const rand = Math.random().toString(16).slice(2, 6).toUpperCase();
+  return `CMP-${ymd}-SHIFTA-${rand}`;
+}
+
+function stopTimer() {
+  if (state.timerHandle) {
+    clearInterval(state.timerHandle);
+    state.timerHandle = null;
+  }
+}
+
+function persistCertToSession() {
+  if (!state.lockedCert) return;
+  try {
+    sessionStorage.setItem('rl_b1_cert', JSON.stringify({
+      ...state.lockedCert,
+      addenda: state.addenda
+    }));
+  } catch (_) {}
+}
+
+function clearCertFromSession() {
+  try {
+    sessionStorage.removeItem('rl_b1_cert');
+  } catch (_) {}
+}
+
+function startTimer() {
+  stopTimer();
+  if (!state.startedAtMs) state.startedAtMs = Date.now();
+  const tick = () => {
+    const elapsed = (Date.now() - state.startedAtMs) / 1000;
+    const formatted = formatTimerMMSS(elapsed);
+    const timerEl = $('#live-timer');
+    timerEl.textContent = formatted;
+    timerEl.classList.toggle('warn', elapsed > 7 * 60);
+    if (state.screen === 2 && !state.lockedCert) {
+      $('#subbar-shift-time').textContent = `Elapsed ${formatted} · ≤7.0m`;
+    }
+  };
+  tick();
+  state.timerHandle = setInterval(tick, 1000);
+}
+
+function loadScenario(key, preserveScreen) {
+  stopTimer();
+  clearCertFromSession();
+  state.scenario = key;
+  const sc = SCENARIOS[key];
+  const exIds = new Set(sc.exceptions.map(e => e.id));
+  state.exceptions = sc.exceptions.map(e => ({
+    ...e,
+    disposition: e.severity === 'critical' ? 'hold' : 'confirm',
+    note: '',
+    expanded: e.severity === 'critical'
+  }));
+  state.autoRoutes = ALL_ROUTES.filter(r => !exIds.has(r.id));
+  state.filter = 'all';
+  state.bulkConfirmed = false;
+  state.staleAck = false;
+  state.verifier = 'FC-104|Justyna S. (Shift A Lead)';
+  state.genNote = '';
+  state.startedAtMs = null;
+  state.lockedCert = null;
+  state.addenda = [];
+  state.validatedOnce = false;
+  state.kbdCursor = -1;
+
+  $('#verifier-select').value = state.verifier;
+  $('#gen-note').value = '';
+  $('#stale-ack-input').checked = false;
+  $('#stale-ack-box').classList.remove('has-err');
+  $('#cleared-well').classList.remove('has-err');
+  $('#rail-err').classList.remove('show');
+  $('#mobile-err-banner').classList.remove('show');
+  $('#mobile-err-links').innerHTML = '';
+  $('#cleared-wrap').classList.remove('open');
+  $('#btn-toggle-cleared').setAttribute('aria-expanded', 'false');
+  $('#btn-toggle-cleared').textContent = 'Show routes';
+  $('#add-form').classList.remove('open', 'has-err');
+  $('#add-input').value = '';
+  $('#add-input').removeAttribute('aria-invalid');
+  $('#copy-ok').classList.remove('show', 'err');
+  $('#live-timer').textContent = '00:00';
+  $('#live-timer').classList.remove('warn');
+
+  $$('.proto-sim button').forEach(b => b.classList.toggle('on', b.dataset.sc === key));
+  $$('.filter-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === 'all' ? 'true' : 'false'));
+
+  renderS1();
+  renderS2();
+  updateRail();
+  if (!preserveScreen) goScreen(1);
+}
+
+function goScreen(n) {
+  if (n === 2 && state.lockedCert) n = 3;
+
+  state.screen = n;
+  $$('.screen').forEach(el => el.classList.remove('active'));
+  $(`#screen-${n}`).classList.add('active');
+
+  const s2 = $('#step-comp');
+  const s3 = $('#step-handoff');
+  if (state.lockedCert) {
+    s2.className = 'nstep active done';
+    s2.setAttribute('aria-current', 'step');
+    s2.innerHTML = '<span class="ndot">&#10003;</span>Compliance (locked)';
+    s3.className = 'nstep';
+    s3.removeAttribute('aria-current');
+    s3.innerHTML = '<span class="ndot">3</span>Shift handoff';
+    $('#steps-mobile').textContent = 'Step 2 of 4: Compliance locked';
+    $('#chrome-dot').classList.add('locked');
+    $('#chrome-shift-lbl').textContent = 'Shift A (certified)';
+    $('#subbar-shift-time').textContent = 'Synced to B3';
+    stopTimer();
+  } else {
+    s2.className = 'nstep active';
+    s2.setAttribute('aria-current', 'step');
+    s2.innerHTML = '<span class="ndot">2</span>Compliance';
+    s3.className = 'nstep';
+    s3.removeAttribute('aria-current');
+    s3.innerHTML = '<span class="ndot">3</span>Shift handoff';
+    $('#steps-mobile').textContent = 'Step 2 of 4: Compliance';
+    $('#chrome-dot').classList.remove('locked');
+    $('#chrome-shift-lbl').textContent = 'Shift A (06:00–14:00)';
+    if (n === 1) {
+      $('#subbar-shift-time').textContent = 'Target ≤7.0m';
+    }
+  }
+
+  if (n === 2 && !state.lockedCert) {
+    startTimer();
+  } else {
+    stopTimer();
+  }
+
+  $('#mobile-bar').classList.toggle('show', n === 2);
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  const h1 = $(`#s${n}-h1`);
+  if (h1) h1.focus({ preventScroll: true });
+}
+
+/* ==================== SCREEN 1 ==================== */
+function renderS1() {
+  const sc = SCENARIOS[state.scenario];
+  const total = ALL_ROUTES.length;
+  const critCount = state.exceptions.filter(e => e.severity === 'critical').length;
+  const advCount = state.exceptions.filter(e => e.severity === 'advisory').length;
+  const okCount = state.autoRoutes.length;
+
+  $('#s1-subtitle').textContent = sc.syncText;
+  $('#s1-stale-banner').classList.toggle('show', sc.stale && !state.lockedCert);
+
+  const hero = $('#s1-hero');
+  hero.classList.toggle('locked', !!state.lockedCert);
+  hero.classList.toggle('stale', sc.stale && !state.lockedCert);
+
+  if (state.lockedCert) {
+    $('#s1-kicker').textContent = `Compliance locked (${state.lockedCert.certId}) · Auto-synced to Shift Handoff (B3)`;
+    $('#s1-h1').textContent = `Shift A compliance certified in ${formatDuration(state.lockedCert.durationSec)}`;
+    $('#s1-hero-desc').textContent = `Locked at ${state.lockedCert.ts.full}. The Compliance Certificate is immutable and pre-loaded into Shift Handoff (B3); open the certificate to export logs or append an addendum.`;
+    $('#btn-start').textContent = 'View Compliance Certificate';
+    $('#s1-cta-hint').textContent = 'Certificate locked & synced to B3';
+  } else {
+    $('#s1-kicker').textContent = sc.stale
+      ? '18 routes assigned · Sensor feed lag 19 min (bulk auto-pass paused)'
+      : `18 routes assigned · ${okCount} auto-verified, ${critCount} critical hold${critCount === 1 ? '' : 's'}, ${advCount} advisory · synced ${state.scenario === 'clear' ? '1' : '2'}m ago`;
+    $('#s1-h1').textContent = state.exceptions.length === 0
+      ? 'All 18 routes auto-verified'
+      : 'Post-assignment compliance queue';
+    $('#s1-hero-desc').textContent = state.exceptions.length === 0
+      ? 'All 18 routes passed live driver license, cold-chain temp-sensor, ADR hazmat, and POD checks. Review and bulk-confirm in one click.'
+      : sc.stale
+        ? 'Live telemetry is 19 minutes behind (>15m cap). One-click bulk pass is disabled; review critical holds and confirm manual spot-checks.'
+        : `${okCount} auto-verified routes are ready for one-click bulk confirmation. Resolve or hold the ${state.exceptions.length} flagged routes below to sync straight into Shift Handoff (B3).`;
+    $('#btn-start').textContent = state.exceptions.length === 0
+      ? 'Confirm All 18 Routes (1-Click)'
+      : 'Start 1-Click Compliance Review';
+    $('#s1-cta-hint').textContent = 'Baseline 14.6 min → Pilot target ≤7.0 min';
+  }
+
+  $('#kpi-ok').textContent = okCount;
+  $('#kpi-ok-lbl').textContent = sc.stale ? 'last synced 19m ago' : 'auto-verified';
+  const swOk = $('#sw-ok');
+  swOk.className = `fc-shape ${sc.stale ? 'sw-stale' : 'sw-clear'}`;
+  swOk.innerHTML = sc.stale ? STATUS_ICONS.adv : STATUS_ICONS.ok;
+  $('#kpi-crit').textContent = critCount;
+  $('#kpi-adv').textContent = advCount;
+  $('#kpi-total-lbl').textContent = `${total} routes assigned in Shift A`;
+
+  $('#seg-ok').className = `comp-seg ${sc.stale ? 'seg-stale' : 'seg-clear'}`;
+  $('#seg-ok').style.width = `${(okCount / total) * 100}%`;
+  $('#seg-crit').style.width = `${(critCount / total) * 100}%`;
+  $('#seg-adv').style.width = `${(advCount / total) * 100}%`;
+
+  $('#f-all').textContent = `All (${total})`;
+  $('#f-ex').textContent = `Needs check (${state.exceptions.length})`;
+  $('#f-ok').textContent = sc.stale ? `Stale feed (${okCount})` : `Auto-verified (${okCount})`;
+
+  renderBoardTable();
+}
+
+function renderBoardTable() {
+  const sc = SCENARIOS[state.scenario];
+  const f = state.filter;
+  const rows = [];
+
+  if (f === 'all' || f === 'ex') {
+    state.exceptions.forEach(e => {
+      const isCrit = e.severity === 'critical';
+      const sevTag = isCrit
+        ? statusTagHTML('crit', e.signal)
+        : statusTagHTML('adv', e.signal);
+      rows.push(`
+        <tr class="${isCrit ? 'row-ex' : 'row-adv'} row-clickable" data-ex-id="${escapeHtml(e.id)}" tabindex="0" role="button" aria-label="Review compliance exception ${escapeHtml(e.id)}: ${escapeHtml(e.title)}">
+          <td><span class="rt-code tabnum">${escapeHtml(e.id)}</span><span class="rt-note">${escapeHtml(e.title)}</span></td>
+          <td>${escapeHtml(e.driver)}<span class="unit-sub tabnum">${escapeHtml(e.unit)}</span></td>
+          <td><span style="font-weight:600;color:${isCrit ? 'var(--vermilion)' : 'var(--ochre)'}">${escapeHtml(e.feed)}</span></td>
+          <td>
+            <div class="chk-cell tabnum">
+              <span>${escapeHtml(e.checks)}</span>
+              <span class="chk-track"><span class="chk-fill ${isCrit ? 'warn' : 'adv'}" style="width:${e.pct}%"></span></span>
+            </div>
+          </td>
+          <td>${sevTag}</td>
+        </tr>
+      `);
+    });
+  }
+
+  if (f === 'ex' && state.exceptions.length === 0) {
+    rows.push(`<tr class="row-empty"><td colspan="5">Zero compliance exceptions. All 18 routes passed live telemetry, license, ADR, and POD checks.</td></tr>`);
+  }
+
+  if (f === 'all' || f === 'ok') {
+    const showMax = f === 'ok' ? state.autoRoutes.length : Math.min(4, state.autoRoutes.length);
+    state.autoRoutes.slice(0, showMax).forEach(r => {
+      const feedCell = sc.stale
+        ? '<span style="color:var(--ochre);font-weight:600">Synced 19m ago</span>'
+        : '<span style="color:var(--clear);font-weight:600">&#10003; Live telemetry</span>';
+      const statusCell = sc.stale
+        ? statusTagHTML('adv', 'Spot-check required')
+        : statusTagHTML('ok', 'Auto-verified');
+      rows.push(`
+        <tr>
+          <td><span class="rt-code tabnum">${escapeHtml(r.id)}</span><span class="rt-note">License, cold-chain, ADR &amp; POD passed</span></td>
+          <td>${escapeHtml(r.driver)}<span class="unit-sub tabnum">${escapeHtml(r.unit)}</span></td>
+          <td>${feedCell}</td>
+          <td>
+            <div class="chk-cell tabnum">
+              <span>4/4</span>
+              <span class="chk-track"><span class="chk-fill" style="width:100%"></span></span>
+            </div>
+          </td>
+          <td>${statusCell}</td>
+        </tr>
+      `);
+    });
+    const hidden = state.autoRoutes.length - showMax;
+    if (hidden > 0) {
+      rows.push(`<tr class="row-more"><td colspan="5">+ ${hidden} more ${sc.stale ? 'stale-feed' : 'auto-verified'} routes in Shift A. Switch to ${sc.stale ? 'Stale feed' : 'Auto-verified'} (${state.autoRoutes.length}) to inspect all.</td></tr>`);
+    }
+  }
+
+  $('#board-tbody').innerHTML = rows.join('');
+}
+
+/* ==================== SCREEN 2 ==================== */
+function isCritReady(e) {
+  return e.severity !== 'critical' || e.note.trim().length >= 8;
+}
+
+function getDispositionLabels(e) {
+  if (e.allowConfirm) {
+    return [
+      { val: 'confirm', label: 'Confirm physical seal OK', cls: 'res-opt' },
+      { val: 'hold', label: 'Place on Hold for Shift B', cls: '' }
+    ];
+  }
+  return [
+    { val: 'hold', label: 'Place on Hold for Shift B', cls: '' },
+    { val: 'reassign', label: 'Reassign Vehicle/Driver', cls: 'esc-opt' }
+  ];
+}
+
+function syncBulkControls() {
+  const sc = SCENARIOS[state.scenario];
+  const okCount = state.autoRoutes.length;
+  const cBadge = $('#cleared-badge');
+  const bulkBtn = $('#btn-bulk-confirm');
+
+  if (sc.stale) {
+    cBadge.className = 'tag t-adv';
+    cBadge.innerHTML = `${STATUS_ICONS.adv}Last synced 19m ago`;
+    $('#cleared-summary').textContent = `${okCount} routes paused from bulk pass (telemetry lag >15m)`;
+    bulkBtn.disabled = true;
+    bulkBtn.className = 'btn btn-outline btn-sm';
+    bulkBtn.textContent = 'Bulk pass disabled (19m lag)';
+  } else if (state.bulkConfirmed) {
+    cBadge.className = 'tag t-ok';
+    cBadge.innerHTML = `${STATUS_ICONS.ok}Bulk confirmed`;
+    $('#cleared-summary').textContent = `${okCount} auto-verified routes confirmed for B3 certificate`;
+    bulkBtn.disabled = false;
+    bulkBtn.className = 'btn btn-outline btn-sm';
+    bulkBtn.textContent = `Confirmed (${okCount}/${okCount})`;
+  } else {
+    cBadge.className = 'tag t-ok';
+    cBadge.innerHTML = `${STATUS_ICONS.ok}Auto-verified`;
+    $('#cleared-summary').textContent = `${okCount} routes passed license, temp-sensor, ADR & POD checks`;
+    bulkBtn.disabled = false;
+    bulkBtn.className = 'btn btn-spruce btn-sm';
+    bulkBtn.textContent = `Bulk confirm ${okCount} routes`;
+  }
+}
+
+function renderS2() {
+  const sc = SCENARIOS[state.scenario];
+
+  $('#stale-banner').classList.toggle('show', sc.stale);
+  $('#stale-ack-box').classList.toggle('show', sc.stale);
+  syncBulkControls();
+
+  $('#cleared-wrap').innerHTML = state.autoRoutes.map(r => `
+    <div class="cg-item tabnum">
+      <b>${escapeHtml(r.id)}</b>
+      <span style="color:var(--muted)">${escapeHtml(r.driver)}</span>
+      <span style="color:${sc.stale ? 'var(--ochre)' : 'var(--clear)'};font-weight:700">${sc.stale ? '19m' : '4/4'}</span>
+    </div>
+  `).join('');
+
+  const exContainer = $('#ex-container');
+
+  if (state.exceptions.length === 0) {
+    $('#ex-heading').textContent = 'Compliance exceptions (0)';
+    $('#ex-sub').textContent = 'All 18 routes auto-verified';
+    exContainer.innerHTML = `
+      <div class="clear-hero">
+        <h3>All 18 routes auto-verified with zero compliance holds</h3>
+        <p>Live license, cold-chain temp-sensor, ADR hazmat, and POD feeds passed 18/18. Select <strong>Bulk confirm 18 routes</strong> above, then click <strong>Confirm All 18 &amp; Sync to B3</strong> to seal the certificate.</p>
+      </div>
+    `;
+    return;
+  }
+
+  const critCount = state.exceptions.filter(e => e.severity === 'critical').length;
+  $('#ex-heading').textContent = `Compliance exceptions (${state.exceptions.length})`;
+  $('#ex-sub').textContent = `${critCount} critical hold${critCount === 1 ? '' : 's'} need an action note before certification`;
+
+  exContainer.innerHTML = state.exceptions.map(e => renderExEntryHTML(e)).join('');
+
+  state.exceptions.forEach(e => {
+    const ta = $(`#note-${e.id}`);
+    if (ta) ta.value = e.note;
+  });
+}
+
+function renderExEntryHTML(e) {
+  const isCrit = e.severity === 'critical';
+  const ready = isCritReady(e);
+  const disps = getDispositionLabels(e);
+
+  if (!isCrit && !e.expanded) {
+    return `
+      <article class="ex-entry advisory compact" id="ex-${e.id}" data-id="${e.id}">
+        <div class="adv-compact">
+          <div class="adv-compact-left">
+            ${statusTagHTML('adv', 'Advisory')}
+            <span class="adv-rt tabnum">${escapeHtml(e.id)}</span>
+            <strong>${escapeHtml(e.driver)}</strong>
+            <span>${escapeHtml(e.title)}</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm btn-expand-adv" data-id="${e.id}">Add optional note</button>
+        </div>
+      </article>
+    `;
+  }
+
+  const badgeHtml = isCrit
+    ? (ready
+        ? statusTagHTML('ok', 'Decision logged', 'data-role="badge"')
+        : statusTagHTML('crit', 'Action note required', 'data-role="badge"'))
+    : statusTagHTML('adv', 'Advisory', 'data-role="badge"');
+
+  const guardHtml = e.guardReason
+    ? `<div class="guard-note"><svg class="guard-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.2" r=".85" fill="currentColor"/></svg><div><strong><span class="sr-only">Warning: </span></strong>${escapeHtml(e.guardReason)}</div></div>`
+    : '';
+
+  const segBtns = disps.map(d => `
+    <button type="button" class="seg-btn ${d.cls}" data-id="${e.id}" data-val="${d.val}" aria-pressed="${e.disposition === d.val ? 'true' : 'false'}">${escapeHtml(d.label)}</button>
+  `).join('');
+
+  const chipsHtml = e.chips.map((c, idx) => {
+    const used = e.note.includes(c.text);
+    const tag = c.disp === 'reassign' ? 'Reassign: ' : (c.disp === 'confirm' ? 'Confirm seal: ' : 'Hold: ');
+    return `<button type="button" class="qchip ${used ? 'used' : ''}" data-id="${e.id}" data-idx="${idx}" data-disp="${c.disp}" aria-pressed="${used ? 'true' : 'false'}">${tag}${escapeHtml(c.text)}</button>`;
+  }).join('');
+
+  const charCount = e.note.trim().length;
+  const charHint = isCrit
+    ? (charCount >= 8 ? `<span class="char-hint ok" data-role="ch">Note complete</span>`
+      : charCount > 0 ? `<span class="char-hint short tabnum" data-role="ch">${charCount} of 8 chars minimum</span>`
+      : `<span class="char-hint" data-role="ch">Minimum 8 characters</span>`)
+    : `<span class="char-hint" data-role="ch">Optional</span>`;
+
+  const helpText = isCrit
+    ? 'Record bay/sensor evidence and next verification step (minimum 8 characters; chips append without overwriting).'
+    : 'Optional seal verification details for the depot compliance log.';
+
+  return `
+    <article class="ex-entry ${isCrit ? (ready ? 'ready' : '') : 'advisory'}" id="ex-${e.id}" data-id="${e.id}">
+      <div class="ex-top">
+        <div class="ex-route-col tabnum">
+          <div class="rb-id">${escapeHtml(e.id)}</div>
+          <div class="rb-driver">${escapeHtml(e.driver)}</div>
+          <div class="rb-meta">Unit ${escapeHtml(e.unit)} &middot; ${escapeHtml(e.checks)}</div>
+          <div class="rb-hold">${escapeHtml(e.signal)}</div>
+        </div>
+
+        <div class="ex-body-col">
+          <div class="ex-head">
+            <h3 class="ex-title">${escapeHtml(e.title)}</h3>
+            ${badgeHtml}
+          </div>
+          <p class="ex-detail">${escapeHtml(e.detail)}</p>
+          ${guardHtml}
+
+          <div class="ex-controls">
+            <div class="ctrl-row">
+              <div>
+                <span class="ctrl-lbl" id="dl-${e.id}">Compliance disposition</span>
+                <div class="seg-group" role="group" aria-labelledby="dl-${e.id}">
+                  ${segBtns}
+                </div>
+              </div>
+              <div class="esc-owner-tag ${e.disposition === 'reassign' ? 'show' : ''}" data-role="esc-owner">Dispatch reassignment queued &rarr; Depot Ops</div>
+            </div>
+
+            <span class="qchips-label">Quick evidence chips (appends to note &amp; syncs disposition)</span>
+            <div class="qchips">${chipsHtml}</div>
+
+            <div class="note-head">
+              <label class="note-label" for="note-${e.id}">${isCrit ? 'Compliance action note <span class="req-star" aria-hidden="true">*</span>' : 'Optional compliance note'}</label>
+              ${charHint}
+            </div>
+            <p class="field-help" id="help-${e.id}">${helpText}</p>
+            <textarea class="note-in" id="note-${e.id}" data-id="${e.id}"${isCrit ? ' required aria-required="true"' : ''} aria-describedby="help-${e.id} err-${e.id}"></textarea>
+            <div class="err-msg" id="err-${e.id}">Add a compliance action note for ${escapeHtml(e.id)} (at least 8 characters) before locking the certificate.</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function syncCardInPlace(item) {
+  const card = $(`#ex-${item.id}`);
+  if (!card) return;
+  const isCrit = item.severity === 'critical';
+  const ready = isCritReady(item);
+
+  card.classList.toggle('ready', isCrit && ready);
+  if (ready) {
+    card.classList.remove('has-err');
+    const ta = $(`#note-${item.id}`);
+    if (ta) ta.removeAttribute('aria-invalid');
+  }
+
+  const badge = card.querySelector('[data-role="badge"]');
+  if (badge && isCrit) {
+    badge.className = ready ? 'tag t-ok' : 'tag t-crit';
+    badge.innerHTML = ready
+      ? `${STATUS_ICONS.ok}Decision logged`
+      : `${STATUS_ICONS.crit}Action note required`;
+  }
+
+  const ch = card.querySelector('[data-role="ch"]');
+  if (ch && isCrit) {
+    const len = item.note.trim().length;
+    if (len >= 8) {
+      ch.className = 'char-hint ok';
+      ch.textContent = 'Note complete';
+    } else if (len > 0) {
+      ch.className = 'char-hint short tabnum';
+      ch.textContent = `${len} of 8 chars minimum`;
+    } else {
+      ch.className = 'char-hint';
+      ch.textContent = 'Minimum 8 characters';
+    }
+  }
+
+  card.querySelectorAll('.seg-btn').forEach(btn => {
+    btn.setAttribute('aria-pressed', btn.dataset.val === item.disposition ? 'true' : 'false');
+  });
+
+  const escTag = card.querySelector('[data-role="esc-owner"]');
+  if (escTag) escTag.classList.toggle('show', item.disposition === 'reassign');
+
+  card.querySelectorAll('.qchip').forEach(btn => {
+    const chipObj = item.chips[Number(btn.dataset.idx)];
+    const isUsed = !!(chipObj && item.note.includes(chipObj.text));
+    btn.classList.toggle('used', isUsed);
+    btn.setAttribute('aria-pressed', isUsed ? 'true' : 'false');
+  });
+}
+
+function removeChipText(note, snippet) {
+  if (!note || !snippet) return note;
+  const idx = note.indexOf(snippet);
+  if (idx === -1) return note;
+  let before = note.slice(0, idx).replace(/[\s]+$/, '');
+  let after = note.slice(idx + snippet.length).replace(/^\.?\s*/, '');
+  if (before && after) {
+    const sep = before.endsWith('.') ? ' ' : '. ';
+    return `${before}${sep}${after}`;
+  }
+  return (before || after).trim();
+}
+
+function getBlockers() {
+  const sc = SCENARIOS[state.scenario];
+  const missingCrit = state.exceptions.filter(e => e.severity === 'critical' && !isCritReady(e));
+  const missingBulk = !sc.stale && !state.bulkConfirmed;
+  const missingStaleAck = sc.stale && !state.staleAck;
+  return { missingCrit, missingBulk, missingStaleAck };
+}
+
+function updateRail() {
+  const { missingCrit, missingBulk, missingStaleAck } = getBlockers();
+  const sc = SCENARIOS[state.scenario];
+  const crits = state.exceptions.filter(e => e.severity === 'critical');
+  const critDone = crits.length - missingCrit.length;
+  const okCount = state.autoRoutes.length;
+
+  // Honest Audit Completeness preview
+  const auditEl = $('#audit-preview');
+  const auditSub = $('#audit-preview-sub');
+  if (sc.stale) {
+    if (missingCrit.length > 0 && !state.staleAck) {
+      auditEl.textContent = 'Pending';
+      auditEl.className = 'rt-stat-val warn';
+      auditSub.textContent = `${missingCrit.length} hold${missingCrit.length === 1 ? '' : 's'} + spot-check open`;
+    } else if (missingCrit.length > 0) {
+      const pctCov = (((ALL_ROUTES.length - missingCrit.length) / ALL_ROUTES.length) * 100).toFixed(1);
+      auditEl.textContent = `${pctCov}%`;
+      auditEl.className = 'rt-stat-val warn';
+      auditSub.textContent = `Pending (${missingCrit.length} hold${missingCrit.length === 1 ? '' : 's'} open)`;
+    } else if (!state.staleAck) {
+      auditEl.textContent = 'Paused';
+      auditEl.className = 'rt-stat-val warn';
+      auditSub.textContent = '19m lag (>15m cap)';
+    } else {
+      auditEl.textContent = '99.6%';
+      auditEl.className = 'rt-stat-val';
+      auditSub.textContent = 'Stale flag stamped · ≥99.5%';
+    }
+  } else if (missingCrit.length > 0) {
+    const pctCov = (((ALL_ROUTES.length - missingCrit.length) / ALL_ROUTES.length) * 100).toFixed(1);
+    auditEl.textContent = `${pctCov}%`;
+    auditEl.className = 'rt-stat-val warn';
+    auditSub.textContent = `Pending (${missingCrit.length} hold${missingCrit.length === 1 ? '' : 's'} open)`;
+  } else if (missingBulk) {
+    auditEl.textContent = 'Pending';
+    auditEl.className = 'rt-stat-val warn';
+    auditSub.textContent = `Confirm ${okCount} auto-verified routes`;
+  } else {
+    auditEl.textContent = crits.length === 0 ? '100%' : '99.8%';
+    auditEl.className = 'rt-stat-val';
+    auditSub.textContent = 'Guardrail ≥99.5% met';
+  }
+
+  // Auto-verified / Bulk row
+  const ckBulk = $('#ck-bulk');
+  if (sc.stale) {
+    ckBulk.className = state.staleAck ? 'ck-ok' : (state.validatedOnce ? 'ck-err' : 'ck-warn');
+    $('#ck-bulk-dot').textContent = state.staleAck ? '✓' : '!';
+    $('#ck-bulk-lbl').textContent = 'Stale-lag spot-check';
+    $('#ck-bulk-val').textContent = state.staleAck ? 'Confirmed' : 'Required';
+    $('#ck-bulk-val').style.color = state.staleAck ? 'var(--hivis)' : (state.validatedOnce ? 'var(--spruce-err-ink)' : 'var(--spruce-warn-time)');
+  } else {
+    ckBulk.className = state.bulkConfirmed ? 'ck-ok' : (state.validatedOnce ? 'ck-err' : 'ck-warn');
+    $('#ck-bulk-dot').textContent = state.bulkConfirmed ? '✓' : '!';
+    $('#ck-bulk-lbl').textContent = 'Auto-verified routes';
+    $('#ck-bulk-val').textContent = state.bulkConfirmed ? `${okCount}/${okCount} confirmed` : `${okCount} pending`;
+    $('#ck-bulk-val').style.color = state.bulkConfirmed ? 'var(--hivis)' : (state.validatedOnce ? 'var(--spruce-err-ink)' : 'var(--spruce-warn-time)');
+  }
+
+  // Critical holds row
+  const ckCrit = $('#ck-crit');
+  const critAllDone = missingCrit.length === 0;
+  ckCrit.className = critAllDone ? 'ck-ok' : (state.validatedOnce ? 'ck-err' : '');
+  $('#ck-crit-dot').textContent = critAllDone ? '✓' : '!';
+  $('#ck-crit-val').textContent = `${critDone}/${crits.length}`;
+  $('#ck-crit-val').style.color = critAllDone ? 'var(--hivis)' : (state.validatedOnce ? 'var(--spruce-err-ink)' : 'var(--white)');
+
+  // Readiness meter (1 safety guard + 1 bulk/stale-ack gate + N critical holds)
+  const totalChecks = crits.length + 2;
+  const bulkOrStaleDone = sc.stale ? (state.staleAck ? 1 : 0) : (state.bulkConfirmed ? 1 : 0);
+  const doneChecks = 1 + bulkOrStaleDone + critDone;
+  const pct = Math.round((doneChecks / totalChecks) * 100);
+  $('#meter-pct').textContent = `${doneChecks} of ${totalChecks} checks`;
+  $('#meter-fill').style.width = `${pct}%`;
+
+  const railErr = $('#rail-err');
+  const mobErr = $('#mobile-err-banner');
+  const allReady = missingCrit.length === 0 && !missingBulk && !missingStaleAck;
+
+  if (state.validatedOnce && !allReady) {
+    const parts = [];
+    const jumpBtns = [];
+    if (missingBulk) {
+      parts.push(`bulk confirm the ${okCount} auto-verified routes`);
+      jumpBtns.push(`<button type="button" class="err-jump" data-jump="btn-bulk-confirm">Jump to bulk confirm</button>`);
+    }
+    if (missingStaleAck) {
+      parts.push('confirm the manual spot-check acknowledgment');
+      jumpBtns.push(`<button type="button" class="err-jump" data-jump="stale-ack-input">Jump to spot-check</button>`);
+    }
+    if (missingCrit.length) {
+      parts.push(`add an action note for ${missingCrit.map(e => e.id).join(', ')}`);
+      missingCrit.forEach(e => {
+        jumpBtns.push(`<button type="button" class="err-jump" data-jump="note-${e.id}">Jump to ${escapeHtml(e.id)}</button>`);
+      });
+    }
+    const msg = `Cannot lock certificate yet: ${parts.join('; ')}.`;
+    const jumpHtml = jumpBtns.join('');
+    $('#rail-err-msg').innerHTML = `<span class="sr-only">Error: </span>${escapeHtml(msg)}`;
+    $('#rail-err-links').innerHTML = jumpHtml;
+    railErr.classList.add('show');
+    $('#mobile-err-text').textContent = msg;
+    $('#mobile-err-links').innerHTML = jumpHtml;
+    mobErr.classList.add('show');
+  } else {
+    railErr.classList.remove('show');
+    mobErr.classList.remove('show');
+    $('#mobile-err-links').innerHTML = '';
+  }
+
+  const btn = $('#btn-signoff');
+  const mbBtn = $('#btn-mobile-signoff');
+  const mbStat = $('#mb-status');
+
+  if (allReady) {
+    btn.classList.remove('pending');
+    btn.textContent = crits.length === 0
+      ? 'Confirm All 18 & Sync to B3'
+      : 'Lock Compliance & Sync to B3';
+    mbBtn.classList.remove('pending');
+    mbBtn.textContent = 'Lock & sync B3';
+    mbStat.className = 'mb-status';
+    mbStat.innerHTML = `Ready to lock certificate<small>${crits.length === 0 ? 'All 18 auto-verified' : `${crits.length} of ${crits.length} critical holds logged`}</small>`;
+  } else {
+    btn.classList.add('pending');
+    const needParts = [];
+    if (missingBulk) needParts.push('bulk confirm');
+    if (missingStaleAck) needParts.push('spot-check');
+    if (missingCrit.length) needParts.push(`${missingCrit.length} hold note${missingCrit.length > 1 ? 's' : ''}`);
+    btn.textContent = `Lock Compliance (${needParts.join(' + ')} needed)`;
+    mbBtn.classList.add('pending');
+    mbBtn.textContent = 'Check & lock';
+    mbStat.className = state.validatedOnce ? 'mb-status err' : 'mb-status';
+    mbStat.innerHTML = `${needParts.join(' + ')} needed<small>${doneChecks} of ${totalChecks} readiness checks done</small>`;
+  }
+}
+
+/* ==================== LOCK CERTIFICATE & RECEIPT ==================== */
+function buildDeliverySummary(c) {
+  const heldCount = c.items.filter(i => i.disposition === 'hold').length;
+  const reassignedCount = c.items.filter(i => i.disposition === 'reassign').length;
+  if (heldCount > 0 && reassignedCount > 0) {
+    return `Auto-synced to Shift Handoff (B3) — ${heldCount} held route${heldCount === 1 ? '' : 's'} for Shift B, ${reassignedCount} route${reassignedCount === 1 ? '' : 's'} pending Depot Ops reassignment`;
+  }
+  if (heldCount > 0) {
+    return `Auto-synced to Shift Handoff (B3) — ${heldCount} held route${heldCount === 1 ? '' : 's'} pre-loaded for Shift B`;
+  }
+  if (reassignedCount > 0) {
+    return `Auto-synced to Shift Handoff (B3) — ${reassignedCount} route${reassignedCount === 1 ? '' : 's'} pending Depot Ops reassignment`;
+  }
+  return `Auto-synced to Shift Handoff (B3) — all ${ALL_ROUTES.length} routes cleared for handover`;
+}
+
+function getBaselineDelta(durationSec) {
+  const baselineSec = 14.6 * 60;
+  const targetSec = 7.0 * 60;
+  const diffMin = (Math.abs(baselineSec - durationSec) / 60).toFixed(1);
+  const exceededBaseline = durationSec > baselineSec;
+  const exceededTarget = durationSec > targetSec;
+  let sentence = exceededBaseline
+    ? `exceeded 14.6 min baseline by ${diffMin} min`
+    : `saved ${diffMin} min vs. 14.6 min baseline`;
+  let shortLabel = exceededBaseline
+    ? `Exceeded 14.6m baseline by ${diffMin}m`
+    : `Saved ${diffMin}m vs. 14.6m baseline`;
+  if (exceededTarget) {
+    sentence += '; exceeded ≤7.0 min pilot target';
+    shortLabel += ' · >7.0m pilot target';
+  }
+  return { sentence, shortLabel, exceededBaseline, exceededTarget };
+}
+
+function scrollAndFocus(el) {
+  if (!el) return;
+  if (state.focusTimer) {
+    clearTimeout(state.focusTimer);
+    state.focusTimer = null;
+  }
+  el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+  el.focus({ preventScroll: true });
+}
+
+function attemptLock() {
+  if (state.lockedCert) {
+    goScreen(3);
+    return;
+  }
+
+  state.validatedOnce = true;
+  const { missingCrit, missingBulk, missingStaleAck } = getBlockers();
+
+  state.exceptions.forEach(e => {
+    const card = $(`#ex-${e.id}`);
+    const ta = $(`#note-${e.id}`);
+    const isMissing = e.severity === 'critical' && !isCritReady(e);
+    if (card) card.classList.toggle('has-err', isMissing);
+    if (ta) {
+      if (isMissing) ta.setAttribute('aria-invalid', 'true');
+      else ta.removeAttribute('aria-invalid');
+    }
+  });
+
+  $('#cleared-well').classList.toggle('has-err', missingBulk);
+  $('#stale-ack-box').classList.toggle('has-err', missingStaleAck);
+  if (missingStaleAck) $('#stale-ack-input').setAttribute('aria-invalid', 'true');
+  else $('#stale-ack-input').removeAttribute('aria-invalid');
+
+  updateRail();
+
+  if (missingBulk || missingStaleAck || missingCrit.length) {
+    const targetId = missingBulk
+      ? 'btn-bulk-confirm'
+      : (missingStaleAck ? 'stale-ack-input' : `note-${missingCrit[0].id}`);
+    scrollAndFocus(document.getElementById(targetId));
+    return;
+  }
+
+  const sc = SCENARIOS[state.scenario];
+  const crits = state.exceptions.filter(e => e.severity === 'critical');
+
+  const now = new Date();
+  const elapsedSec = state.startedAtMs ? Math.max(1, (Date.now() - state.startedAtMs) / 1000) : 1;
+  const [badgeId, verifierLabel] = state.verifier.split('|');
+
+  state.lockedCert = {
+    certId: generateCertId(now),
+    ts: formatAuditTimestamp(now),
+    verifierId: badgeId,
+    verifierName: verifierLabel,
+    staleLag: sc.stale,
+    durationSec: elapsedSec,
+    autoCount: state.autoRoutes.length,
+    auditScore: sc.stale ? '99.6%' : (crits.length === 0 ? '100%' : '99.8%'),
+    genNote: state.genNote.trim(),
+    items: state.exceptions.map(e => ({
+      id: e.id,
+      driver: e.driver,
+      unit: e.unit,
+      title: e.title,
+      severity: e.severity,
+      disposition: e.disposition,
+      note: e.note.trim() || (e.disposition === 'hold'
+        ? 'Advisory placed on hold for Shift B gate verification.'
+        : 'Physical seal verified; no additional advisory note.')
+    }))
+  };
+
+  persistCertToSession();
+  renderS1();
+  renderS3();
+  goScreen(3);
+}
+
+function dispBadgeHTML(disp) {
+  if (disp === 'reassign') return statusTagHTML('esc', 'Vehicle/Driver Reassigned');
+  if (disp === 'confirm') return statusTagHTML('ok', 'Physical Seal Confirmed');
+  return statusTagHTML('neu', 'Placed on Hold (Feeds B3)');
+}
+
+function renderS3() {
+  const c = state.lockedCert;
+  if (!c) return;
+
+  const delta = getBaselineDelta(c.durationSec);
+
+  $('#rec-sub').textContent = `Locked at ${c.ts.full} in ${formatDuration(c.durationSec)} (${delta.sentence}).`;
+  $('#rec-delivery').textContent = buildDeliverySummary(c);
+  $('#rec-cert-id').textContent = c.certId;
+  $('#rec-cert-ts').textContent = `Locked ${c.ts.short}`;
+
+  $('#rec-verifier').textContent = c.verifierName.split(' (')[0];
+  $('#rec-verifier-id').textContent = `Badge ${c.verifierId}`;
+  $('#rec-routes').textContent = `${ALL_ROUTES.length} / ${ALL_ROUTES.length}`;
+  $('#rec-routes-sub').textContent = `${c.autoCount} ${c.staleLag ? 'spot-checked' : 'auto-verified'}, ${c.items.length} exception${c.items.length === 1 ? '' : 's'}`;
+  $('#rec-dur').textContent = formatDuration(c.durationSec);
+  $('#rec-baseline-diff').textContent = delta.shortLabel;
+  $('#rec-audit').textContent = c.auditScore;
+  $('#rec-locked-at').textContent = `Synced to B3 · ${c.ts.short}`;
+
+  const flags = [];
+  if (c.staleLag) {
+    flags.push(statusTagHTML('adv', 'Certified during 19m telemetry lag — bulk pass disabled, manual spot-check logged'));
+  }
+  if (delta.exceededTarget) {
+    flags.push(statusTagHTML('adv', delta.exceededBaseline
+      ? 'Check duration exceeded 14.6m baseline and ≤7.0m pilot target'
+      : 'Check duration exceeded ≤7.0m pilot target'));
+  }
+  flags.push(statusTagHTML('ok', 'Safety Guard enforced: 0 verbal sensor overrides'));
+  $('#rec-flags').innerHTML = flags.join('');
+
+  if (c.items.length === 0) {
+    $('#rec-items').innerHTML = `<p style="margin:4px 0 0;color:var(--clear);font-weight:600">All ${ALL_ROUTES.length} routes passed automated license, cold-chain, ADR, and POD checks with zero holds.</p>`;
+  } else {
+    $('#rec-items').innerHTML = c.items.map(it => `
+      <div class="rec-row">
+        <div>
+          <span class="rt-code tabnum">${escapeHtml(it.id)}</span>
+          <span class="rt-note">${escapeHtml(it.driver)} &middot; ${escapeHtml(it.unit)}</span>
+        </div>
+        <div>
+          <strong style="font-size:14.5px">${escapeHtml(it.title)}</strong>
+          <p>${escapeHtml(it.note)}</p>
+        </div>
+        <div>${dispBadgeHTML(it.disposition)}</div>
+      </div>
+    `).join('');
+  }
+
+  if (c.genNote) {
+    $('#rec-gen-wrap').style.display = 'block';
+    $('#rec-gen-text').textContent = c.genNote;
+  } else {
+    $('#rec-gen-wrap').style.display = 'none';
+  }
+
+  renderAddenda();
+}
+
+function renderAddenda() {
+  const list = $('#addendum-list');
+  if (!state.addenda.length) {
+    list.innerHTML = '<p style="margin:4px 0 0;font-size:13px;color:var(--muted)">No post-lock addenda recorded.</p>';
+    return;
+  }
+  list.innerHTML = state.addenda.map(a => `
+    <div class="add-row">
+      <time class="tabnum">${escapeHtml(a.ts)} by ${escapeHtml(a.author)} (${escapeHtml(a.authorId)})</time>
+      <div>${escapeHtml(a.text)}</div>
+    </div>
+  `).join('');
+}
+
+/* ==================== EVENTS ==================== */
+function openExceptionFromBoard(exId) {
+  if (state.lockedCert) {
+    goScreen(3);
+    return;
+  }
+  const item = state.exceptions.find(e => e.id === exId);
+  if (item && item.severity !== 'critical' && !item.expanded) {
+    item.expanded = true;
+    renderS2();
+  }
+  goScreen(2);
+  const card = document.getElementById(`ex-${exId}`);
+  const focusTarget = document.getElementById(`note-${exId}`) || card;
+  if (card) {
+    setTimeout(() => {
+      card.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+      if (focusTarget) {
+        if (focusTarget === card && !focusTarget.hasAttribute('tabindex')) {
+          focusTarget.setAttribute('tabindex', '-1');
+        }
+        focusTarget.focus({ preventScroll: true });
+      }
+    }, 60);
+  }
+}
+
+$('#board-tbody').addEventListener('click', (ev) => {
+  const row = ev.target.closest('tr[data-ex-id]');
+  if (!row) return;
+  openExceptionFromBoard(row.dataset.exId);
+});
+
+$('#board-tbody').addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Enter' && ev.key !== ' ') return;
+  const row = ev.target.closest('tr[data-ex-id]');
+  if (!row) return;
+  ev.preventDefault();
+  openExceptionFromBoard(row.dataset.exId);
+});
+
+$('#btn-start').addEventListener('click', () => {
+  if (state.lockedCert) goScreen(3);
+  else goScreen(2);
+});
+$('#btn-back').addEventListener('click', () => goScreen(1));
+$('#btn-return').addEventListener('click', () => goScreen(1));
+
+$$('.filter-tabs button').forEach(btn => btn.addEventListener('click', () => {
+  state.filter = btn.dataset.f;
+  $$('.filter-tabs button').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+  renderBoardTable();
+}));
+
+$('#btn-toggle-cleared').addEventListener('click', () => {
+  const wrap = $('#cleared-wrap');
+  const open = wrap.classList.toggle('open');
+  $('#btn-toggle-cleared').setAttribute('aria-expanded', open ? 'true' : 'false');
+  $('#btn-toggle-cleared').textContent = open ? 'Hide routes' : 'Show routes';
+});
+
+$('#btn-bulk-confirm').addEventListener('click', () => {
+  if (SCENARIOS[state.scenario].stale) return;
+  state.bulkConfirmed = !state.bulkConfirmed;
+  if (state.bulkConfirmed) {
+    $('#cleared-well').classList.remove('has-err');
+  }
+  syncBulkControls();
+  updateRail();
+});
+
+$('#stale-ack-input').addEventListener('change', (ev) => {
+  state.staleAck = ev.target.checked;
+  if (state.staleAck) {
+    $('#stale-ack-box').classList.remove('has-err');
+    $('#stale-ack-input').removeAttribute('aria-invalid');
+  }
+  updateRail();
+});
+
+$('#ex-container').addEventListener('click', (ev) => {
+  const expBtn = ev.target.closest('.btn-expand-adv');
+  if (expBtn) {
+    const item = state.exceptions.find(e => e.id === expBtn.dataset.id);
+    if (item) {
+      item.expanded = true;
+      const oldCard = $(`#ex-${item.id}`);
+      const tpl = document.createElement('div');
+      tpl.innerHTML = renderExEntryHTML(item).trim();
+      const newCard = tpl.firstElementChild;
+      oldCard.replaceWith(newCard);
+      const ta = $(`#note-${item.id}`);
+      if (ta) { ta.value = item.note; ta.focus(); }
+    }
+    return;
+  }
+
+  const seg = ev.target.closest('.seg-btn');
+  if (seg) {
+    const item = state.exceptions.find(e => e.id === seg.dataset.id);
+    if (item) {
+      item.disposition = seg.dataset.val;
+      syncCardInPlace(item);
+      updateRail();
+    }
+    return;
+  }
+
+  const chip = ev.target.closest('.qchip');
+  if (chip) {
+    const item = state.exceptions.find(e => e.id === chip.dataset.id);
+    if (!item) return;
+    const chipIdx = Number(chip.dataset.idx);
+    const chipObj = item.chips[chipIdx];
+    if (!chipObj) return;
+
+    if (item.note.includes(chipObj.text)) {
+      item.note = removeChipText(item.note, chipObj.text);
+    } else {
+      item.chips.forEach((other, idx) => {
+        if (idx !== chipIdx && item.note.includes(other.text)) {
+          item.note = removeChipText(item.note, other.text);
+        }
+      });
+      const cur = item.note.trim();
+      if (!cur) {
+        item.note = chipObj.text;
+      } else {
+        item.note = `${cur}${cur.endsWith('.') ? '' : '.'} ${chipObj.text}`;
+      }
+      item.disposition = chipObj.disp;
+    }
+
+    const ta = $(`#note-${item.id}`);
+    if (ta) ta.value = item.note;
+    syncCardInPlace(item);
+    updateRail();
+  }
+});
+
+$('#ex-container').addEventListener('input', (ev) => {
+  const ta = ev.target.closest('.note-in');
+  if (!ta) return;
+  const item = state.exceptions.find(e => e.id === ta.dataset.id);
+  if (!item) return;
+  item.note = ta.value;
+  syncCardInPlace(item);
+  updateRail();
+});
+
+$('#gen-note').addEventListener('input', (ev) => {
+  state.genNote = ev.target.value;
+});
+
+$('#verifier-select').addEventListener('change', (ev) => {
+  state.verifier = ev.target.value;
+});
+
+function handleJumpClick(ev) {
+  const btn = ev.target.closest('.err-jump');
+  if (!btn) return;
+  scrollAndFocus(document.getElementById(btn.dataset.jump));
+}
+
+$('#rail-err-links').addEventListener('click', handleJumpClick);
+$('#mobile-err-links').addEventListener('click', handleJumpClick);
+
+// C1: Keyboard shortcuts Alt+N (next) & Alt+P (previous) using ev.code (works with macOS Option+N/P)
+document.addEventListener('keydown', (ev) => {
+  if (state.screen !== 2 || !ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  const isNext = ev.code === 'KeyN';
+  const isPrev = ev.code === 'KeyP';
+  if (!isNext && !isPrev) return;
+
+  const allCrits = state.exceptions.filter(e => e.severity === 'critical');
+  if (!allCrits.length) return;
+  ev.preventDefault();
+
+  const unfinished = allCrits.filter(e => !isCritReady(e));
+  const pool = unfinished.length ? unfinished : allCrits;
+
+  const activeId = document.activeElement && document.activeElement.id && document.activeElement.id.startsWith('note-')
+    ? document.activeElement.id.slice(5)
+    : null;
+  const curIdx = activeId ? pool.findIndex(e => e.id === activeId) : -1;
+
+  let nextIdx;
+  if (curIdx !== -1) {
+    nextIdx = isNext
+      ? (curIdx + 1) % pool.length
+      : (curIdx - 1 + pool.length) % pool.length;
+  } else {
+    nextIdx = isNext ? 0 : pool.length - 1;
+  }
+
+  state.kbdCursor = nextIdx;
+  scrollAndFocus(document.getElementById(`note-${pool[nextIdx].id}`));
+});
+
+$('#btn-signoff').addEventListener('click', attemptLock);
+$('#btn-mobile-signoff').addEventListener('click', attemptLock);
+
+$('#btn-open-addendum').addEventListener('click', () => {
+  $('#add-form').classList.add('open');
+  $('#add-form').classList.remove('has-err');
+  $('#add-input').removeAttribute('aria-invalid');
+  $('#add-input').focus();
+});
+$('#btn-cancel-addendum').addEventListener('click', () => {
+  $('#add-input').value = '';
+  $('#add-input').removeAttribute('aria-invalid');
+  $('#add-form').classList.remove('open', 'has-err');
+});
+$('#add-input').addEventListener('input', () => {
+  if ($('#add-input').value.trim()) {
+    $('#add-form').classList.remove('has-err');
+    $('#add-input').removeAttribute('aria-invalid');
+  }
+});
+$('#add-form').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const txt = $('#add-input').value.trim();
+  if (!txt) {
+    $('#add-form').classList.add('has-err');
+    $('#add-input').setAttribute('aria-invalid', 'true');
+    $('#add-input').focus();
+    return;
+  }
+  const ts = formatAuditTimestamp(new Date());
+  const [badgeId, verifierLabel] = state.verifier.split('|');
+  state.addenda.push({
+    ts: ts.full,
+    author: verifierLabel.split(' (')[0],
+    authorId: badgeId,
+    text: txt
+  });
+  $('#add-input').value = '';
+  $('#add-input').removeAttribute('aria-invalid');
+  $('#add-form').classList.remove('open', 'has-err');
+  persistCertToSession();
+  renderAddenda();
+});
+
+async function copyComplianceText(text) {
+  if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {}
+  }
+  try {
+    const prevFocus = document.activeElement;
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus({ preventScroll: true });
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus({ preventScroll: true });
+    return !!ok;
+  } catch (_) {
+    return false;
+  }
+}
+
+$('#btn-copy').addEventListener('click', async () => {
+  const c = state.lockedCert;
+  if (!c) return;
+  const delta = getBaselineDelta(c.durationSec);
+  const lines = [
+    `RouteLogic Velocity Shift A Compliance Certificate (${c.certId})`,
+    `Locked: ${c.ts.full} | Duration: ${formatDuration(c.durationSec)} (${delta.shortLabel})`,
+    `Verifier: ${c.verifierName} (${c.verifierId}) | Audit Completeness: ${c.auditScore}`,
+    `Routes: ${ALL_ROUTES.length}/${ALL_ROUTES.length} (${c.autoCount} ${c.staleLag ? 'spot-checked' : 'auto-verified'}, ${c.items.length} exceptions)`,
+    `Downstream Sync: ${buildDeliverySummary(c)}`
+  ];
+  if (c.staleLag) lines.push('WARNING: Certified during 19m telemetry lag (bulk auto-pass disabled, manual spot-check acknowledged)');
+  if (c.items.length) {
+    lines.push('', 'Compliance Exceptions:');
+    c.items.forEach(it => {
+      const dLbl = it.disposition === 'reassign' ? 'REASSIGN VEHICLE/DRIVER'
+        : it.disposition === 'confirm' ? 'PHYSICAL SEAL CONFIRMED' : 'PLACE ON HOLD (FEEDS B3)';
+      lines.push(`- ${it.id} (${it.driver} / ${it.unit}) [${dLbl}]: ${it.note}`);
+    });
+  }
+  if (c.genNote) lines.push('', `Depot compliance note: ${c.genNote}`);
+  if (state.addenda.length) {
+    lines.push('', 'Post-lock addenda:');
+    state.addenda.forEach(a => lines.push(`- [${a.ts}] ${a.author} (${a.authorId}): ${a.text}`));
+  }
+  const text = lines.join('\n');
+  window.__lastCopiedComplianceLog = text;
+
+  const ok = await copyComplianceText(text);
+  const statusEl = $('#copy-ok');
+  statusEl.classList.remove('err');
+  if (ok) {
+    statusEl.textContent = 'Copied to clipboard';
+  } else {
+    statusEl.textContent = 'Copy failed — browser blocked clipboard access';
+    statusEl.classList.add('err');
+  }
+  statusEl.classList.add('show');
+  clearTimeout(window.__copyToastTimer);
+  window.__copyToastTimer = setTimeout(() => statusEl.classList.remove('show'), 3200);
+});
+
+$$('.proto-sim button').forEach(btn => btn.addEventListener('click', () => {
+  loadScenario(btn.dataset.sc, false);
+}));
+$('#btn-reset').addEventListener('click', () => loadScenario(state.scenario, false));
+
+function applyHash() {
+  const h = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const sc = h.get('sc');
+  if (sc && SCENARIOS[sc]) loadScenario(sc, true);
+  const scr = Number(h.get('screen'));
+  if (scr === 2) {
+    goScreen(2);
+    if (h.get('validate') === '1') {
+      attemptLock();
+    }
+  } else if (scr === 3) {
+    if (state.exceptions[0]) {
+      state.exceptions[0].note = 'Held at Bay 2 pending reefer sensor reset and Shift B temp audit.';
+      state.exceptions[0].disposition = 'hold';
+    }
+    if (state.exceptions[1]) {
+      state.exceptions[1].note = 'Placed on Hold for B3; spare POD handset #904 issued at gate.';
+      state.exceptions[1].disposition = 'hold';
+    }
+    if (state.exceptions[2]) {
+      state.exceptions[2].note = 'Reassigning Class 3 load to ADR-verified driver D. Patel (TR-405).';
+      state.exceptions[2].disposition = 'reassign';
+    }
+    if (SCENARIOS[state.scenario].stale) {
+      state.staleAck = true;
+      $('#stale-ack-input').checked = true;
+    } else {
+      state.bulkConfirmed = true;
+    }
+    state.startedAtMs = Date.now() - 42000;
+    renderS2();
+    attemptLock();
+  }
+}
+
+loadScenario('standard', true);
+applyHash();
+</script>
+</body>
+</html>

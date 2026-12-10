@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RouteLogic Velocity · T1 Driver Message Log</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23C8F169'/%3E%3Cpath d='M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z' fill='%230E3B2C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FFFFFF;
+    --chalk: #FAF9F6;
+    --limestone: #F0EFEA;
+    --limestone-deep: #E5E3DC;
+    --spruce: #0E3B2C;
+    --spruce-mid: #164C3A;
+    --spruce-hover: #1D5C47;
+    --spruce-line: #235D49;
+    --spruce-border-hover: #3D8068;
+    --spruce-muted: #B6D6C9;
+    --spruce-ink: #E4F0EA;
+    --spruce-copy: #C8DFD5;
+    --spruce-done: #CBEAD9;
+    --spruce-dock: #09251C;
+    --spruce-err-ink: #FECACA;
+    --spruce-err-soft: #FEE2E2;
+    --spruce-err-icon: #FCA5A5;
+    --spruce-err-border: #F87171;
+    --spruce-warn-ink: #FDE68A;
+    --spruce-warn-time: #FCD34D;
+    --locked-led: #7CC8FF;
+    --hivis: #C8F169;
+    --hivis-hover: #D5F684;
+    --ink: #1B231F;
+    --ink-2: #44504A;
+    --muted: #58665F;
+    --rule: #DAD7CE;
+    --rule-strong: #C2BEB3;
+    --rule-hover: #9A968B;
+
+    --vermilion: #C8281D;
+    --vermilion-ink: #7C1912;
+    --vermilion-bright: #F05248;
+    --vermilion-soft: #FDF2F1;
+    --vermilion-bg-err: #FFF8F7;
+    --vermilion-rule: #F2C4BF;
+    --ochre: #8F4400;
+    --ochre-ink: #6E3600;
+    --ochre-bar: #DE7A00;
+    --ochre-bright: #F59E0B;
+    --ochre-track: #FBBF24;
+    --ochre-soft: #FEF6EA;
+    --ochre-rule: #F0CFA3;
+    --clear: #126E47;
+    --clear-soft: #EDF8F2;
+    --clear-rule: #B6E1CC;
+    --plum: #5C2899;
+    --plum-bright: #A78BFA;
+    --plum-soft: #F5F0FC;
+    --plum-rule: #D6C2F0;
+
+    --r-sm: 4px;
+    --r-md: 6px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--chalk);
+    color: var(--ink);
+    font-size: 14.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 58px;
+  }
+
+  ::selection { background: var(--hivis); color: var(--spruce); }
+  input, textarea { caret-color: var(--spruce); }
+  button, input, select, textarea { font-family: inherit; }
+  .tabnum { font-variant-numeric: tabular-nums; }
+  .disp { font-family: 'Bricolage Grotesque', sans-serif; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  :focus-visible { outline: 2.5px solid var(--spruce); outline-offset: 2px; }
+  .spruce-zone :focus-visible { outline-color: var(--hivis); }
+  h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .tg-btn, .qchip, .gauge-seg, .bar-fill, .dock-link, .proto-sim button, .proto-reset, .undo-toast { transition: none; }
+  }
+
+  /* ==================== TOP APPLICATION BAR ==================== */
+  .topbar {
+    background: var(--spruce);
+    color: var(--white);
+    min-height: 56px;
+    padding-inline: 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    border-bottom: 1px solid var(--spruce-line);
+    position: sticky; top: 0; z-index: 30;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 11px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700; font-size: 16px; letter-spacing: -.02em; color: var(--white);
+    white-space: nowrap; min-width: 0;
+  }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: var(--r-sm);
+    background: var(--hivis); color: var(--spruce);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 12px; letter-spacing: -.04em;
+    flex-shrink: 0;
+  }
+  .brand-account {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500; color: var(--spruce-muted);
+    padding-inline-start: 11px; border-inline-start: 1px solid var(--spruce-line);
+    overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .top-right { display: flex; align-items: center; gap: 14px; white-space: nowrap; flex-shrink: 0; }
+  .exp-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 600; color: var(--spruce-ink);
+    padding: 5px 11px; border-radius: var(--r-sm);
+    background: var(--spruce-mid); border: 1px solid var(--spruce-line);
+  }
+  .s-led { width: 7px; height: 7px; border-radius: 50%; background: var(--hivis); flex-shrink: 0; }
+  .op-user { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--spruce-ink); }
+  .op-avatar {
+    width: 28px; height: 28px; border-radius: var(--r-sm);
+    background: var(--spruce-mid); border: 1px solid var(--spruce-line);
+    color: var(--white); font-size: 11.5px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+
+  /* ==================== BUTTONS & TAGS ==================== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px; border-radius: var(--r-sm);
+    font-size: 14px; font-weight: 700; letter-spacing: -.01em;
+    border: 1px solid transparent; cursor: pointer;
+    min-height: 44px; text-decoration: none;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .btn-hivis {
+    background: var(--hivis); color: var(--spruce); border-color: var(--spruce);
+  }
+  .btn-hivis:hover { background: var(--hivis-hover); }
+  .spruce-zone .btn-hivis { border-color: var(--hivis); }
+  .spruce-zone .btn-hivis:hover { border-color: var(--hivis-hover); }
+  .btn-spruce-ghost {
+    background: var(--spruce-mid); color: var(--white); border-color: var(--spruce-line);
+  }
+  .btn-spruce-ghost:hover { background: var(--spruce-hover); border-color: var(--spruce-border-hover); }
+  .btn-outline {
+    background: var(--chalk); color: var(--ink); border-color: var(--rule-strong);
+  }
+  .btn-outline:hover { background: var(--limestone); border-color: var(--rule-hover); }
+  .btn-outline:disabled { opacity: .48; cursor: not-allowed; }
+  .btn-sm { padding: 8px 13px; font-size: 13px; font-weight: 600; min-height: 40px; }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 9px; border-radius: var(--r-sm);
+    font-size: 12px; font-weight: 600; line-height: 1.35; white-space: nowrap;
+  }
+  .st-ico { width: 10px; height: 10px; flex-shrink: 0; display: inline-block; }
+  .t-b11  { background: var(--clear-soft); color: var(--clear); border: 1px solid var(--clear-rule); }
+  .t-b6   { background: var(--plum-soft); color: var(--plum); border: 1px solid var(--plum-rule); }
+  .t-b1   { background: var(--ochre-soft); color: var(--ochre); border: 1px solid var(--ochre-rule); }
+  .t-oth  { background: var(--limestone); color: var(--ink-2); border: 1px solid var(--rule); }
+  .t-chan { background: var(--white); color: var(--ink-2); border: 1px solid var(--rule-strong); }
+
+  /* ==================== FULL-BLEED SPRUCE EXPERIMENT STAGE BAND ==================== */
+  .stage-band {
+    background: var(--spruce);
+    color: var(--white);
+    padding: 30px 32px 26px;
+    border-bottom: 3px solid var(--hivis);
+  }
+  .stage-band.state-pivot { border-bottom-color: var(--ochre-bright); }
+  .stage-band.state-collect { border-bottom-color: var(--locked-led); }
+  .stage-inner { max-width: 1260px; margin: 0 auto; }
+
+  .stage-top {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--spruce-line);
+  }
+  .stage-kicker {
+    font-size: 13px; font-weight: 600; color: var(--hivis);
+    margin-bottom: 6px;
+  }
+  .stage-top h1 {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 800; letter-spacing: -.03em; line-height: 1.08;
+    color: var(--white);
+  }
+  .stage-sub {
+    margin: 8px 0 0; font-size: 14.5px; color: var(--spruce-copy); max-width: 64ch;
+  }
+
+  .stage-signal-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: var(--r-sm);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 15px; font-weight: 700;
+    border: 1px solid var(--hivis);
+    background: rgba(200,241,105,.12);
+    color: var(--hivis);
+    flex-shrink: 0;
+  }
+  .stage-signal-pill.pivot {
+    border-color: var(--ochre-track);
+    background: rgba(245,158,11,.16);
+    color: var(--spruce-warn-ink);
+  }
+  .stage-signal-pill.collect {
+    border-color: var(--locked-led);
+    background: rgba(124,200,255,.12);
+    color: var(--white);
+  }
+
+  /* Live 4-KPI Ledger */
+  .kpi-ledger {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px 0 22px;
+    border-bottom: 1px solid var(--spruce-line);
+  }
+  .kpi-item {
+    border-inline-start: 2px solid var(--spruce-line);
+    padding-inline-start: 14px;
+  }
+  .kpi-item.primary { border-inline-start-color: var(--hivis); }
+  .kpi-item.warn { border-inline-start-color: var(--ochre-track); }
+  .kpi-lbl { font-size: 12.5px; color: var(--spruce-muted); font-weight: 500; margin-bottom: 3px; }
+  .kpi-val {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 24px; font-weight: 800; letter-spacing: -.02em;
+    color: var(--white); line-height: 1.15;
+  }
+  .kpi-item.primary .kpi-val { color: var(--hivis); }
+  .kpi-item.warn .kpi-val { color: var(--spruce-warn-ink); }
+  .kpi-note { font-size: 12.5px; color: var(--spruce-copy); margin-top: 3px; }
+
+  /* Visual 50% Threshold Bar */
+  .gauge-wrap { padding-top: 18px; }
+  .gauge-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap; margin-bottom: 10px;
+    font-size: 13px; color: var(--spruce-ink);
+  }
+  .gauge-legend { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .gl-item { display: inline-flex; align-items: center; gap: 6px; }
+  .gl-b11 { color: var(--hivis); }
+  .gl-b6  { color: var(--plum-bright); }
+  .gl-b1  { color: var(--ochre-track); }
+  .gl-oth { color: var(--spruce-muted); }
+
+  .gauge-track-shell {
+    position: relative;
+    padding-top: 22px;
+  }
+  .gate-pin {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    font-size: 11.5px; font-weight: 700;
+    color: var(--white);
+    background: var(--spruce-mid);
+    border: 1px solid var(--spruce-border-hover);
+    padding: 1px 7px; border-radius: 3px;
+    white-space: nowrap;
+  }
+  .gauge-track {
+    position: relative;
+    display: flex;
+    width: 100%; height: 14px;
+    background: var(--spruce-mid);
+    border-radius: 3px;
+    overflow: hidden;
+    gap: 2px;
+  }
+  .gauge-seg { height: 100%; transition: width .22s ease; }
+  .gseg-b11 { background: var(--hivis); }
+  .gseg-b6  { background: var(--plum-bright); }
+  .gseg-b1  { background: var(--ochre-bright); }
+  .gseg-oth { background: var(--spruce-muted); }
+  .gate-line {
+    position: absolute;
+    left: 50%;
+    top: 18px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--white);
+    transform: translateX(-1px);
+    pointer-events: none;
+  }
+
+  /* ==================== SPLIT WORKBENCH ==================== */
+  .split-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "entry rail"
+      "stream rail";
+    max-width: 1260px;
+    margin-inline: auto;
+    min-height: calc(100vh - 300px);
+    align-items: stretch;
+  }
+
+  .entry-pane {
+    grid-area: entry;
+    padding: 30px 40px 0 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .stream-pane {
+    grid-area: stream;
+    padding: 30px 40px 64px 0;
+    width: 100%;
+    min-width: 0;
+  }
+  @media (max-width: 1324px) {
+    .entry-pane { padding-inline-start: 32px; }
+    .stream-pane { padding-inline-start: 32px; }
+  }
+
+  .pane-sec {
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .stream-pane .pane-sec { border-bottom: none; padding-bottom: 0; }
+
+  .sec-head-bar {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 18px;
+  }
+  .sec-head-bar h2 {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 21px; font-weight: 800; letter-spacing: -.025em;
+  }
+  .sec-meta { font-size: 13px; color: var(--muted); }
+
+  .req-legend { margin: 0 0 16px; font-size: 13px; color: var(--ink-2); font-weight: 500; }
+  .req-star { color: var(--vermilion); font-weight: 700; }
+
+  /* Entry Form Controls */
+  .form-row-2 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    margin-bottom: 16px;
+  }
+  .ctrl-block { margin-bottom: 16px; }
+  .ctrl-lbl {
+    display: block; font-size: 13px; font-weight: 700; color: var(--ink);
+    margin-bottom: 7px;
+  }
+  .tg-group {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .tg-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1px solid var(--rule-strong);
+    background: var(--white);
+    color: var(--ink-2);
+    padding: 8px 13px;
+    min-height: 40px;
+    border-radius: var(--r-sm);
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
+  }
+  .tg-btn:hover { background: var(--limestone); color: var(--ink); border-color: var(--spruce); }
+  .tg-btn[aria-pressed="true"] {
+    background: var(--spruce); color: var(--white); border-color: var(--spruce);
+  }
+  .tg-btn.cat-b11[aria-pressed="true"] { background: var(--clear); border-color: var(--clear); color: var(--white); }
+  .tg-btn.cat-b6[aria-pressed="true"]  { background: var(--plum); border-color: var(--plum); color: var(--white); }
+  .tg-btn.cat-b1[aria-pressed="true"]  { background: var(--ochre); border-color: var(--ochre); color: var(--white); }
+  .tg-sub { font-size: 11.5px; opacity: .82; font-weight: 500; }
+
+  .qchips-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 7px; }
+  .qchips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+  .qchip {
+    border: 1px solid var(--rule-strong); background: var(--limestone); color: var(--ink);
+    padding: 8px 12px; border-radius: var(--r-sm);
+    font-size: 12.5px; font-weight: 500; cursor: pointer; min-height: 40px;
+    text-align: start; line-height: 1.35;
+    transition: background .12s, border-color .12s;
+  }
+  .qchip:hover { background: var(--limestone-deep); border-color: var(--spruce); }
+
+  .field-help { margin: 0 0 7px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .note-in {
+    width: 100%; min-height: 74px; resize: vertical;
+    padding: 10px 13px; border-radius: var(--r-sm);
+    border: 1.5px solid var(--rule-strong);
+    font-size: 14px; color: var(--ink); background: var(--white);
+    line-height: 1.5;
+  }
+  .note-in:focus-visible { outline: 2.5px solid var(--spruce); outline-offset: 1px; border-color: var(--spruce); }
+  .note-in.has-err { border-color: var(--vermilion); background: var(--vermilion-bg-err); }
+
+  /* Inline PII Guard Alert (full 1px border + leading icon, zero side-tab) */
+  .pii-alert {
+    display: none;
+    gap: 10px; align-items: flex-start;
+    margin-top: 10px;
+    padding: 12px 14px; border-radius: var(--r-sm);
+    background: var(--vermilion-soft);
+    border: 1px solid var(--vermilion-rule);
+    color: var(--vermilion-ink);
+    font-size: 13px; line-height: 1.45;
+  }
+  .pii-alert.show { display: flex; }
+  .alert-ico { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; color: var(--vermilion); }
+  .pii-alert-body strong { display: block; color: var(--vermilion); margin-bottom: 2px; }
+  .pii-actions { margin-top: 8px; }
+
+  .form-foot {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .log-feedback { font-size: 13px; font-weight: 600; color: var(--clear); }
+
+  /* ==================== MESSAGE STREAM ==================== */
+  .stream-filters {
+    display: flex; flex-direction: column; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .sf-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .sf-lbl { font-size: 12px; font-weight: 700; color: var(--muted); min-width: 64px; }
+  .f-btn {
+    border: 1px solid var(--rule);
+    background: var(--limestone);
+    color: var(--ink-2);
+    padding: 7px 12px; min-height: 40px;
+    border-radius: var(--r-sm);
+    font-size: 12.5px; font-weight: 600;
+    cursor: pointer;
+  }
+  .f-btn:hover { background: var(--limestone-deep); color: var(--ink); }
+  .f-btn[aria-pressed="true"] { background: var(--spruce); color: var(--white); border-color: var(--spruce); }
+
+  .stream-list {
+    border-top: 1px solid var(--rule-strong);
+  }
+  /* Square architectural ledger rows (border-radius: 0 -> zero side-tab issue) */
+  .msg-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: start;
+    padding: 14px 0 14px;
+    padding-inline-start: 16px;
+    border-bottom: 1px solid var(--rule);
+    border-inline-start: 4px solid var(--clear);
+  }
+  .msg-row.cat-reroute { border-inline-start-color: var(--plum); }
+  .msg-row.cat-compliance { border-inline-start-color: var(--ochre-bar); }
+  .msg-row.cat-other { border-inline-start-color: var(--muted); }
+
+  .msg-meta {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 6px;
+    font-size: 12.5px; color: var(--muted);
+  }
+  .msg-time { font-weight: 600; color: var(--ink-2); }
+  .msg-min { font-weight: 700; color: var(--spruce); }
+  .msg-note { margin: 0; font-size: 14px; color: var(--ink); line-height: 1.5; max-width: 64ch; }
+
+  .btn-remove {
+    border: 1px solid var(--rule-strong);
+    background: var(--white);
+    color: var(--ink-2);
+    padding: 7px 12px; min-height: 40px;
+    border-radius: var(--r-sm);
+    font-size: 12.5px; font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-remove:hover { background: var(--vermilion-soft); color: var(--vermilion); border-color: var(--vermilion-rule); }
+
+  .stream-empty {
+    padding: 28px 18px;
+    background: var(--limestone);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+    font-size: 14px; color: var(--ink-2);
+  }
+  .stream-empty strong { display: block; color: var(--ink); margin-bottom: 4px; }
+
+  .stream-more-wrap {
+    margin-top: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .stream-more-meta { font-size: 12.5px; color: var(--muted); }
+
+  /* Floating Undo Toast (always visible in viewport on row removal) */
+  .undo-toast {
+    position: fixed;
+    bottom: 64px;
+    right: 24px;
+    z-index: 38;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 440px;
+    padding: 10px 14px;
+    background: var(--spruce);
+    color: var(--white);
+    border: 1px solid var(--hivis);
+    border-radius: var(--r-sm);
+    font-size: 13px;
+    line-height: 1.4;
+    transition: opacity .15s;
+  }
+  .undo-toast.show { display: flex; }
+  .undo-toast-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .undo-toast .btn-toast-undo {
+    background: var(--hivis);
+    color: var(--spruce);
+    border: 1px solid var(--hivis);
+    border-radius: var(--r-sm);
+    padding: 6px 12px;
+    min-height: 36px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .undo-toast .btn-toast-undo:hover { background: var(--hivis-hover); }
+  .undo-toast .btn-toast-close {
+    background: transparent;
+    color: var(--spruce-muted);
+    border: 1px solid var(--spruce-line);
+    border-radius: var(--r-sm);
+    padding: 6px 9px;
+    min-height: 36px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .undo-toast .btn-toast-close:hover { background: var(--spruce-mid); color: var(--white); }
+
+  /* ==================== RIGHT DEEP SPRUCE DECISION RAIL ==================== */
+  .spruce-rail {
+    grid-area: rail;
+    background: var(--spruce);
+    color: var(--white);
+    padding: 30px 26px 48px;
+    display: flex; flex-direction: column;
+  }
+  .rail-sticky { position: sticky; top: 76px; }
+
+  .rail-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    padding-bottom: 14px; margin-bottom: 18px;
+    border-bottom: 1px solid var(--spruce-line);
+  }
+  .rail-head h2 {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 21px; font-weight: 700; letter-spacing: -.025em; color: var(--white);
+  }
+  .rail-gate-lbl { font-size: 12.5px; font-weight: 700; color: var(--hivis); }
+
+  /* Verdict Box (full 1px semantic border, zero side-tab) */
+  .verdict-box {
+    border: 1px solid var(--hivis);
+    background: rgba(200,241,105,.09);
+    border-radius: var(--r-sm);
+    padding: 16px;
+    margin-bottom: 22px;
+  }
+  .verdict-box.pivot {
+    border-color: var(--ochre-track);
+    background: rgba(245,158,11,.13);
+  }
+  .verdict-box.collect {
+    border-color: var(--locked-led);
+    background: rgba(124,200,255,.1);
+  }
+  .verdict-kicker {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 12px; font-weight: 700;
+    color: var(--hivis);
+    margin-bottom: 5px;
+  }
+  .verdict-box.pivot .verdict-kicker { color: var(--spruce-warn-ink); }
+  .verdict-box.collect .verdict-kicker { color: var(--locked-led); }
+  .verdict-title {
+    margin: 0 0 6px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 19px; font-weight: 800; line-height: 1.2; color: var(--white);
+  }
+  .verdict-copy {
+    margin: 0; font-size: 13.5px; color: var(--spruce-ink); line-height: 1.5;
+  }
+
+  .runnerup-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,.18);
+    font-size: 13px; color: var(--white); line-height: 1.45;
+  }
+  .runnerup-box strong { color: var(--spruce-warn-ink); display: block; margin-bottom: 2px; }
+
+  .rail-sec {
+    padding-top: 18px;
+    margin-top: 18px;
+    border-top: 1px solid var(--spruce-line);
+  }
+  .rail-sec h3 {
+    margin: 0 0 12px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 15.5px; font-weight: 700; color: var(--white);
+  }
+
+  .cat-bars { display: flex; flex-direction: column; gap: 11px; }
+  .cbar-row { font-size: 13px; }
+  .cbar-top {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    margin-bottom: 4px;
+  }
+  .cbar-name { color: var(--spruce-ink); font-weight: 500; }
+  .cbar-val { color: var(--white); font-weight: 700; white-space: nowrap; }
+  .cbar-track {
+    width: 100%; height: 7px; background: var(--spruce-mid); border-radius: 3px; overflow: hidden;
+  }
+  .bar-fill { height: 100%; transition: width .22s ease; }
+  .bf-b11 { background: var(--hivis); }
+  .bf-b6  { background: var(--plum-bright); }
+  .bf-b1  { background: var(--ochre-bright); }
+  .bf-oth { background: var(--spruce-muted); }
+
+  .chan-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-bottom: 10px;
+  }
+  .chan-cell {
+    background: var(--spruce-mid);
+    border: 1px solid var(--spruce-line);
+    border-radius: var(--r-sm);
+    padding: 9px 10px;
+  }
+  .chan-cell span { display: block; font-size: 11.5px; color: var(--spruce-muted); }
+  .chan-cell b {
+    display: block; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 17px; color: var(--white); margin-top: 2px;
+  }
+  .shift-cov { font-size: 12.5px; color: var(--spruce-muted); margin: 0; }
+
+  .export-stack { display: flex; flex-direction: column; gap: 9px; }
+  .export-stack .btn { width: 100%; }
+  .copy-ok {
+    font-size: 12.5px; font-weight: 600; color: var(--hivis);
+    min-height: 18px;
+  }
+  .copy-ok.is-err { color: var(--spruce-warn-ink); }
+
+  /* ==================== QUARANTINED PROTOTYPE DOCK ==================== */
+  .proto-dock {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    min-height: 50px;
+    background: var(--spruce-dock); color: var(--spruce-muted);
+    border-top: 1px solid var(--spruce-line);
+    padding: 6px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 12.5px;
+  }
+  .proto-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .proto-label { font-size: 12px; font-weight: 600; color: var(--hivis); white-space: nowrap; }
+  .proto-sim { display: inline-flex; gap: 6px; flex-wrap: nowrap; }
+  .proto-sim button {
+    border: 1px solid var(--spruce-line); background: var(--spruce); color: var(--spruce-ink);
+    padding: 6px 11px; border-radius: var(--r-sm); font-size: 12px; font-weight: 600;
+    cursor: pointer; min-height: 36px; white-space: nowrap;
+    transition: background .12s, color .12s;
+  }
+  .proto-sim button[aria-pressed="true"] { background: var(--hivis); color: var(--spruce); border-color: var(--hivis); }
+
+  .proto-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .proto-reset {
+    border: 1px solid var(--spruce-line); background: transparent; color: var(--spruce-ink);
+    padding: 6px 11px; border-radius: var(--r-sm); font-size: 12px; font-weight: 600;
+    cursor: pointer; min-height: 36px; white-space: nowrap;
+  }
+  .proto-reset:hover { background: var(--spruce-mid); color: var(--white); }
+  .dock-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 6px 10px; min-height: 36px;
+    border-radius: var(--r-sm);
+    color: var(--spruce-muted); text-decoration: none;
+    font-size: 12px; font-weight: 600; white-space: nowrap;
+    border: 1px solid transparent;
+    transition: background .12s, color .12s;
+  }
+  .dock-link:hover { color: var(--white); background: var(--spruce-mid); border-color: var(--spruce-line); }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 1060px) {
+    .split-workbench {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      grid-template-areas:
+        "entry"
+        "rail"
+        "stream";
+    }
+    .entry-pane { max-width: none; margin: 0; padding: 24px 24px 28px; }
+    .entry-pane .pane-sec { border-bottom: none; padding-bottom: 0; }
+    .spruce-rail { padding: 26px 24px 32px; }
+    .stream-pane { max-width: none; margin: 0; padding: 26px 24px 48px; }
+    .rail-sticky { position: static; }
+    .kpi-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 960px) {
+    body { padding-bottom: 124px; }
+    .proto-dock {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 8px 14px;
+      gap: 8px;
+    }
+    .proto-left {
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .proto-label { display: none; }
+    .proto-sim {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+    .proto-sim button {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.25;
+      padding: 6px 8px;
+      min-height: 40px;
+    }
+    .proto-right {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--spruce-line);
+    }
+    .proto-reset, .dock-link { min-height: 36px; }
+    .undo-toast {
+      bottom: 122px;
+      left: 14px;
+      right: 14px;
+      max-width: none;
+    }
+  }
+  @media (max-width: 640px) {
+    html, body { overflow-x: clip; }
+    body { padding-bottom: 142px; }
+    .topbar { padding: 8px 14px; min-height: 48px; gap: 8px; }
+    .brand { font-size: 14px; gap: 7px; }
+    .brand-account, .op-user { display: none; }
+    .exp-pill { font-size: 11.5px; padding: 4px 8px; }
+    .stage-band { padding: 20px 14px 18px; }
+    .kpi-ledger { grid-template-columns: 1fr; gap: 14px; }
+    .entry-pane { padding: 20px 14px 24px; }
+    .spruce-rail { padding: 22px 14px 28px; }
+    .stream-pane { padding: 22px 14px 36px; }
+    .form-row-2 { grid-template-columns: 1fr; gap: 12px; }
+    .tg-btn, .qchip, .f-btn, .btn-remove { min-height: 44px; }
+    .qchip { width: 100%; }
+    .msg-row { grid-template-columns: 1fr; gap: 10px; }
+    .proto-dock { padding: 7px 10px; gap: 6px; }
+    .proto-sim { gap: 5px; }
+    .proto-sim button { font-size: 11px; padding: 6px 5px; min-height: 44px; }
+    .proto-right { justify-content: space-between; gap: 6px; padding-top: 6px; }
+    .proto-reset, .dock-link { flex: 1 1 0; text-align: center; padding: 6px 6px; font-size: 11.5px; min-height: 40px; }
+    .undo-toast { bottom: 138px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar spruce-zone">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true"><path d="M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z" fill="currentColor"/></svg></div>
+    <span>RouteLogic Velocity</span>
+    <span class="brand-account">Pilot Account #1 (NorthHub Logistics)</span>
+  </div>
+
+  <div class="top-right">
+    <span class="exp-pill tabnum"><span class="s-led" aria-hidden="true"></span><span id="chrome-exp-pill">T1 &middot; Day 9 of 14 &middot; 0 Eng Hrs</span></span>
+    <div class="op-user">
+      <div class="op-avatar">NK</div>
+      <span>CS Lead: Nora K.</span>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== FULL-BLEED SPRUCE EXPERIMENT STAGE BAND ==================== -->
+<section class="stage-band spruce-zone" id="stage-band" aria-labelledby="stage-h1">
+  <div class="stage-inner">
+    <div class="stage-top">
+      <div>
+        <div class="stage-kicker tabnum">Outcome R3: Drivers back on the system &middot; Now (Weeks 1&ndash;2) &middot; Gates B11 in Next</div>
+        <h1 id="stage-h1" tabindex="-1">Driver message log (T1)</h1>
+        <p class="stage-sub">Categorize every driver&harr;Coordinator WhatsApp, phone, and SMS interaction for 14 days (n &ge; 40) to test whether delivery confirmations make up &ge;50% of shadow traffic before committing 2 engineers to B11.</p>
+      </div>
+      <div class="stage-signal-pill" id="stage-signal-pill" role="status"></div>
+    </div>
+
+    <div class="kpi-ledger tabnum" aria-label="Live experiment metrics">
+      <div class="kpi-item primary" id="kpi-share-card">
+        <div class="kpi-lbl">Delivery + Stop share</div>
+        <div class="kpi-val" id="kpi-share">57.1%</div>
+        <div class="kpi-note" id="kpi-share-note">vs 50% B11 Gate (24 of 42 msgs)</div>
+      </div>
+      <div class="kpi-item" id="kpi-count-card">
+        <div class="kpi-lbl">Messages logged</div>
+        <div class="kpi-val" id="kpi-count">42 / 40</div>
+        <div class="kpi-note" id="kpi-count-note">Minimum sample met (Day 9 of 14)</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-lbl">Est. workaround time / day</div>
+        <div class="kpi-val" id="kpi-mins">29 min/day</div>
+        <div class="kpi-note" id="kpi-mins-note">Total workaround minutes &divide; elapsed experiment days (vs 31m baseline)</div>
+      </div>
+      <div class="kpi-item" id="kpi-signal-card">
+        <div class="kpi-lbl">Current signal</div>
+        <div class="kpi-val" id="kpi-signal">GO &middot; Keep B11</div>
+        <div class="kpi-note" id="kpi-signal-note">B11 stays committed for Next (Weeks 5&ndash;8)</div>
+      </div>
+    </div>
+
+    <div class="gauge-wrap">
+      <div class="gauge-head tabnum">
+        <div class="gauge-legend">
+          <span class="gl-item"><span class="gl-b11" aria-hidden="true"><svg class="st-ico" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span><strong id="gl-b11">57.1%</strong> B11 Signal (Delivery + Stop ETA)</span>
+          <span class="gl-item"><span class="gl-b6" aria-hidden="true"><svg class="st-ico" viewBox="0 0 10 10"><polygon points="5,1 9,5 5,9 1,5" fill="currentColor"/></svg></span><strong id="gl-b6">23.8%</strong> Reroute (B6)</span>
+          <span class="gl-item"><span class="gl-b1" aria-hidden="true"><svg class="st-ico" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg></span><strong id="gl-b1">11.9%</strong> Compliance (B1)</span>
+          <span class="gl-item"><span class="gl-oth" aria-hidden="true"><svg class="st-ico" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><strong id="gl-oth">7.1%</strong> Other</span>
+        </div>
+        <span id="gauge-summary">Threshold: &ge;50% at n &ge; 40</span>
+      </div>
+      <div class="gauge-track-shell">
+        <span class="gate-pin tabnum">50% B11 Gate</span>
+        <div class="gauge-track" aria-hidden="true">
+          <div class="gauge-seg gseg-b11" id="gseg-b11" style="width:57.1%"></div>
+          <div class="gauge-seg gseg-b6"  id="gseg-b6"  style="width:23.8%"></div>
+          <div class="gauge-seg gseg-b1"  id="gseg-b1"  style="width:11.9%"></div>
+          <div class="gauge-seg gseg-oth" id="gseg-oth" style="width:7.1%"></div>
+        </div>
+        <div class="gate-line" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SPLIT WORKBENCH ==================== -->
+<main class="split-workbench">
+
+  <!-- ENTRY PANE: RAPID 1-TAP LOGGER -->
+  <div class="entry-pane">
+    <section class="pane-sec" aria-labelledby="entry-heading">
+      <div class="sec-head-bar">
+        <h2 id="entry-heading">Log driver&ndash;coordinator message</h2>
+        <span class="sec-meta">Target logging speed: &lt;10 sec per interaction &middot; 0 PII</span>
+      </div>
+
+      <p class="req-legend"><span class="req-star" aria-hidden="true">*</span> Required selections (note is optional for 1-tap logging)</p>
+
+      <form id="log-form" novalidate>
+        <div class="form-row-2">
+          <div class="ctrl-block">
+            <span class="ctrl-lbl" id="lbl-channel">Channel <span class="req-star" aria-hidden="true">*</span></span>
+            <div class="tg-group" role="group" aria-labelledby="lbl-channel" id="grp-channel">
+              <button type="button" class="tg-btn" data-val="WhatsApp" aria-pressed="true">WhatsApp</button>
+              <button type="button" class="tg-btn" data-val="Phone call" aria-pressed="false">Phone call</button>
+              <button type="button" class="tg-btn" data-val="SMS" aria-pressed="false">SMS</button>
+            </div>
+          </div>
+
+          <div class="ctrl-block">
+            <span class="ctrl-lbl" id="lbl-direction">Direction <span class="req-star" aria-hidden="true">*</span></span>
+            <div class="tg-group" role="group" aria-labelledby="lbl-direction" id="grp-direction">
+              <button type="button" class="tg-btn" data-val="Driver → Coord" aria-pressed="true">Driver &rarr; Coord</button>
+              <button type="button" class="tg-btn" data-val="Coord → Driver" aria-pressed="false">Coord &rarr; Driver</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-block">
+          <span class="ctrl-lbl" id="lbl-category">Category <span class="req-star" aria-hidden="true">*</span></span>
+          <div class="tg-group" role="group" aria-labelledby="lbl-category" id="grp-category">
+            <button type="button" class="tg-btn cat-b11" data-val="delivery" aria-pressed="true">
+              <svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>
+              <span>Delivery confirmation</span>
+              <span class="tg-sub">(B11)</span>
+            </button>
+            <button type="button" class="tg-btn cat-b11" data-val="eta" aria-pressed="false">
+              <svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>
+              <span>Stop ETA update</span>
+              <span class="tg-sub">(B11)</span>
+            </button>
+            <button type="button" class="tg-btn cat-b6" data-val="reroute" aria-pressed="false">
+              <svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><polygon points="5,1 9,5 5,9 1,5" fill="currentColor"/></svg>
+              <span>Reroute confusion</span>
+              <span class="tg-sub">(B6)</span>
+            </button>
+            <button type="button" class="tg-btn cat-b1" data-val="compliance" aria-pressed="false">
+              <svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg>
+              <span>Compliance doc photo</span>
+              <span class="tg-sub">(B1)</span>
+            </button>
+            <button type="button" class="tg-btn" data-val="other" aria-pressed="false">
+              <svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              <span>Other</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="ctrl-block">
+            <span class="ctrl-lbl" id="lbl-minutes">Workaround minutes lost <span class="req-star" aria-hidden="true">*</span></span>
+            <div class="tg-group" role="group" aria-labelledby="lbl-minutes" id="grp-minutes">
+              <button type="button" class="tg-btn tabnum" data-val="2" aria-pressed="false">2 min</button>
+              <button type="button" class="tg-btn tabnum" data-val="4" aria-pressed="true">4 min</button>
+              <button type="button" class="tg-btn tabnum" data-val="6" aria-pressed="false">6 min</button>
+              <button type="button" class="tg-btn tabnum" data-val="10" aria-pressed="false">10 min</button>
+            </div>
+          </div>
+
+          <div class="ctrl-block">
+            <span class="ctrl-lbl" id="lbl-shift">Shift attribution <span class="req-star" aria-hidden="true">*</span></span>
+            <div class="tg-group" role="group" aria-labelledby="lbl-shift" id="grp-shift">
+              <button type="button" class="tg-btn" data-val="Shift A" aria-pressed="true">Shift A <span class="tg-sub">(AM)</span></button>
+              <button type="button" class="tg-btn" data-val="Shift B" aria-pressed="false">Shift B <span class="tg-sub">(PM)</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-block">
+          <span class="qchips-label">Quick observation chips (optional &middot; appends to note without overwriting)</span>
+          <div class="qchips" id="quick-chips">
+            <button type="button" class="qchip" data-cat="delivery" data-text="Driver confirmed stop via WhatsApp (app offline).">Delivery confirmed (app offline) &middot; B11</button>
+            <button type="button" class="qchip" data-cat="eta" data-text="Requested updated stop ETA.">Requested updated stop ETA &middot; B11</button>
+            <button type="button" class="qchip" data-cat="reroute" data-text="Confused by mid-shift reroute.">Confused by mid-shift reroute &middot; B6</button>
+            <button type="button" class="qchip" data-cat="compliance" data-text="Sent compliance doc photo.">Sent compliance doc photo &middot; B1</button>
+            <button type="button" class="qchip" data-cat="other" data-text="General depot / shift question.">General depot / shift question &middot; Other</button>
+          </div>
+        </div>
+
+        <div class="ctrl-block">
+          <label class="ctrl-lbl" for="msg-note">Brief anonymized note (optional)</label>
+          <p class="field-help" id="help-msg-note">Leave blank for 1-tap logging, or add route codes only (for example RT-112). Emails and phone numbers are auto-blocked; never enter customer names or street addresses.</p>
+          <textarea class="note-in" id="msg-note" aria-describedby="help-msg-note pii-alert-text"></textarea>
+
+          <div class="pii-alert" id="pii-alert" role="alert">
+            <svg class="alert-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.2" r=".85" fill="currentColor"/></svg>
+            <div class="pii-alert-body">
+              <strong id="pii-alert-title"><span class="sr-only">Error: </span>Privacy Guard blocked save</strong>
+              <div id="pii-alert-text"></div>
+              <div class="pii-actions" id="pii-scrub-wrap">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-scrub-pii">Scrub detected phone/email automatically</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-foot">
+          <button type="submit" class="btn btn-hivis" id="btn-log-msg">Log message</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-undo" disabled>Undo last action</button>
+          <span class="log-feedback" id="log-feedback" role="status"></span>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- STREAM PANE: FILTERABLE MESSAGE LOG -->
+  <div class="stream-pane">
+    <section class="pane-sec" aria-labelledby="stream-heading">
+      <div class="sec-head-bar">
+        <h2 id="stream-heading">Logged message stream</h2>
+        <span class="sec-meta tabnum" id="stream-count-lbl">Showing latest 8 of 42 messages</span>
+      </div>
+
+      <div class="stream-filters">
+        <div class="sf-row">
+          <span class="sf-lbl">Category</span>
+          <div class="tg-group" role="group" aria-label="Filter stream by category" id="filter-cat">
+            <button type="button" class="f-btn" data-val="all" aria-pressed="true">All</button>
+            <button type="button" class="f-btn" data-val="b11" aria-pressed="false">B11 Signal (Delivery/Stop)</button>
+            <button type="button" class="f-btn" data-val="reroute" aria-pressed="false">Reroute</button>
+            <button type="button" class="f-btn" data-val="compliance" aria-pressed="false">Compliance</button>
+            <button type="button" class="f-btn" data-val="other" aria-pressed="false">Other</button>
+          </div>
+        </div>
+        <div class="sf-row">
+          <span class="sf-lbl">Channel</span>
+          <div class="tg-group" role="group" aria-label="Filter stream by channel" id="filter-chan">
+            <button type="button" class="f-btn" data-val="all" aria-pressed="true">All channels</button>
+            <button type="button" class="f-btn" data-val="WhatsApp" aria-pressed="false">WhatsApp</button>
+            <button type="button" class="f-btn" data-val="Phone call" aria-pressed="false">Phone call</button>
+            <button type="button" class="f-btn" data-val="SMS" aria-pressed="false">SMS</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stream-list" id="stream-list"></div>
+      <div class="stream-more-wrap" id="stream-more-wrap" style="display:none">
+        <span class="stream-more-meta tabnum" id="stream-more-meta"></span>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-stream-toggle">Show all messages</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- RIGHT DEEP SPRUCE DECISION RAIL -->
+  <aside class="spruce-rail spruce-zone" aria-label="Live B11 Go/No-Go decision rail">
+    <div class="rail-sticky">
+      <div class="rail-head">
+        <h2>B11 decision gate</h2>
+        <span class="rail-gate-lbl tabnum">&ge;50% &middot; n &ge; 40</span>
+      </div>
+
+      <div class="verdict-box" id="verdict-box">
+        <div class="verdict-kicker" id="verdict-kicker"></div>
+        <h3 class="verdict-title" id="verdict-title">GO &middot; Keep B11 in Next</h3>
+        <p class="verdict-copy" id="verdict-copy"></p>
+        <div class="runnerup-box" id="runnerup-box" style="display:none"></div>
+      </div>
+
+      <div class="rail-sec">
+        <h3>Category share breakdown</h3>
+        <div class="cat-bars tabnum" id="cat-bars"></div>
+      </div>
+
+      <div class="rail-sec">
+        <h3>Channel &amp; shift coverage</h3>
+        <div class="chan-grid tabnum" id="chan-grid"></div>
+        <p class="shift-cov tabnum" id="shift-cov"></p>
+      </div>
+
+      <div class="rail-sec">
+        <h3>Week-2 readout exports</h3>
+        <div class="export-stack">
+          <button type="button" class="btn btn-hivis" id="btn-copy-readout">Copy Week-2 Readout Summary</button>
+          <button type="button" class="btn btn-spruce-ghost" id="btn-download-csv">Download CSV Log</button>
+          <div class="copy-ok" id="export-status" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<!-- FLOATING UNDO TOAST FOR ROW REMOVALS -->
+<div class="undo-toast spruce-zone" id="undo-toast" role="status" aria-live="polite">
+  <span id="undo-toast-msg">Removed message and recalculated B11 gate.</span>
+  <span class="undo-toast-actions">
+    <button type="button" class="btn-toast-undo" id="btn-toast-undo">Undo</button>
+    <button type="button" class="btn-toast-close" id="btn-toast-close" aria-label="Dismiss notice">Dismiss</button>
+  </span>
+</div>
+
+<!-- QUARANTINED PROTOTYPE DOCK -->
+<footer class="proto-dock spruce-zone" aria-label="Prototype test controls">
+  <div class="proto-left">
+    <span class="proto-label">T1 scenarios</span>
+    <div class="proto-sim" role="group" aria-label="Experiment scenarios">
+      <button type="button" data-sc="go" aria-pressed="true">Day 9 &middot; 57% GO (42 msgs)</button>
+      <button type="button" data-sc="pivot" aria-pressed="false">Borderline &middot; 48% Pivot (44 msgs)</button>
+      <button type="button" data-sc="fresh" aria-pressed="false">Day 1 &middot; Fresh (0 msgs)</button>
+    </div>
+  </div>
+  <div class="proto-right">
+    <button type="button" class="proto-reset" id="btn-reset">Reset demo</button>
+    <a class="dock-link" href="./t1-prd.html">T1 Spec</a>
+    <a class="dock-link" href="./roadmap.html">Roadmap</a>
+  </div>
+</footer>
+
+<script>
+const CATEGORIES = {
+  delivery:   { label: 'Delivery confirmation', short: 'Delivery confirmation', tagCls: 'b11', barCls: 'bf-b11', isB11: true,  bet: 'B11 Offline 1-Tap' },
+  eta:        { label: 'Stop ETA update',       short: 'Stop ETA update',       tagCls: 'b11', barCls: 'bf-b11', isB11: true,  bet: 'B11 Offline 1-Tap' },
+  reroute:    { label: 'Reroute confusion',     short: 'Reroute confusion',     tagCls: 'b6',  barCls: 'bf-b6',  isB11: false, bet: 'B6 Driver Alerts' },
+  compliance: { label: 'Compliance doc photo',  short: 'Compliance doc photo',  tagCls: 'b1',  barCls: 'bf-b1',  isB11: false, bet: 'B1 Mobile Upload' },
+  other:      { label: 'Other',                 short: 'Other',                 tagCls: 'oth', barCls: 'bf-oth', isB11: false, bet: 'Ops interview' }
+};
+
+const CAT_ICONS = {
+  b11: '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>',
+  b6:  '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><polygon points="5,1 9,5 5,9 1,5" fill="currentColor"/></svg>',
+  b1:  '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg>',
+  oth: '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'
+};
+
+const SAMPLE_TEMPLATES = {
+  delivery: [
+    'RT-112 confirmed stop #34 delivered on WhatsApp; offline mode blanked screen.',
+    'RT-119 sent quick text that pallet drop #28 finished; paper manifest ticked.',
+    'RT-104 confirmed stop #41 delivered by phone; 3-tap flow timed out in dock.',
+    'RT-108 messaged stops #19-21 delivered after losing signal in loading bay.',
+    'RT-116 confirmed last 3 stops complete; asked dispatch to close route.',
+    'RT-103 WhatsApp check-in confirming cold-chain stop #12 dropped on time.'
+  ],
+  eta: [
+    'RT-105 called with +12m ETA update on stop #30 due to ring-road congestion.',
+    'RT-125 texted ETA 13:40 for dock B4; driver carrying paper run sheet.',
+    'RT-111 messaged coordinator asking if stop #22 window holds until 15:15.',
+    'RT-118 called dispatch to share revised ETA after delayed warehouse gate.',
+    'RT-102 WhatsApp update: 2 stops ahead of schedule, arriving at hub early.'
+  ],
+  reroute: [
+    'RT-114 called confused after stop #18 and #19 flipped order mid-shift.',
+    'RT-106 texted dispatch asking why stop #27 disappeared from route list.',
+    'RT-121 WhatsApp message: driver missed silent detour update, arrived at old dock.',
+    'RT-109 called twice to verify afternoon swap onto East Zone loop.',
+    'RT-110 messaged asking which depot bay takes the re-assigned return pallet.'
+  ],
+  compliance: [
+    'RT-107 texted temperature strip photo on WhatsApp instead of B1 upload.',
+    'RT-112 sent blurry POD scan via chat; asked coordinator to attach manually.',
+    'RT-116 messaged signed customs sheet photo because upload button stalled.',
+    'RT-101 sent cold-box sensor photo by SMS from underground bay.'
+  ],
+  other: [
+    'RT-103 called about fuel card PIN reset at north highway station.',
+    'RT-125 texted shift parking bay assignment for van handover.',
+    'RT-104 messaged asking about replacement scanner battery at Depot North.'
+  ]
+};
+
+const DEFAULT_NOTES = {
+  delivery:   'Delivery confirmation logged (no extra note).',
+  eta:        'Stop ETA update logged (no extra note).',
+  reroute:    'Reroute confusion logged (no extra note).',
+  compliance: 'Compliance doc photo logged (no extra note).',
+  other:      'Other driver–Coordinator interaction logged (no extra note).'
+};
+
+const STREAM_PREVIEW_LIMIT = 8;
+
+function defaultShiftForNow() {
+  return new Date().getHours() < 14 ? 'Shift A' : 'Shift B';
+}
+
+function buildSeed(counts, totalDays) {
+  const order = [];
+  const types = ['delivery', 'eta', 'reroute', 'compliance', 'other'];
+  const maxLen = Math.max(...types.map(t => counts[t] || 0));
+  for (let i = 0; i < maxLen; i++) {
+    types.forEach(t => {
+      if (i < (counts[t] || 0)) order.push(t);
+    });
+  }
+  const channels = ['WhatsApp', 'WhatsApp', 'Phone call', 'WhatsApp', 'SMS'];
+  const dirs = ['Driver → Coord', 'Driver → Coord', 'Coord → Driver'];
+  const minsPool = [4, 6, 4, 10, 6, 4, 10, 6];
+  const shifts = ['Shift A', 'Shift B'];
+
+  const rows = order.map((cat, idx) => {
+    const day = Math.max(1, totalDays - Math.floor((idx * totalDays) / Math.max(1, order.length)));
+    const shift = shifts[idx % 2];
+    const hour = shift === 'Shift A' ? 8 + (idx % 6) : 14 + (idx % 6);
+    const minute = (idx * 13) % 60;
+    const tpl = SAMPLE_TEMPLATES[cat];
+    return {
+      id: `seed-${idx + 1}`,
+      day,
+      hour,
+      minute,
+      shift,
+      time: `Day ${day} · ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
+      channel: channels[idx % channels.length],
+      direction: dirs[idx % dirs.length],
+      category: cat,
+      minutes: minsPool[idx % minsPool.length],
+      note: tpl[idx % tpl.length]
+    };
+  });
+
+  rows.sort((a, b) => (b.day - a.day) || (b.hour - a.hour) || (b.minute - a.minute));
+  return rows;
+}
+
+const SCENARIO_CONFIG = {
+  go: {
+    day: 9,
+    counts: { delivery: 15, eta: 9, reroute: 10, compliance: 5, other: 3 }
+  },
+  pivot: {
+    day: 11,
+    counts: { delivery: 12, eta: 9, reroute: 15, compliance: 5, other: 3 }
+  },
+  fresh: {
+    day: 1,
+    counts: { delivery: 0, eta: 0, reroute: 0, compliance: 0, other: 0 }
+  }
+};
+
+const state = {
+  scenario: 'go',
+  day: 9,
+  messages: [],
+  undoStack: [],
+  form: {
+    channel: 'WhatsApp',
+    direction: 'Driver → Coord',
+    category: 'delivery',
+    minutes: 4,
+    shift: defaultShiftForNow(),
+    categoryManuallySet: false,
+    chipApplied: false
+  },
+  filterCat: 'all',
+  filterChan: 'all',
+  streamExpanded: false
+};
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const EMAIL_RE = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i;
+const EMAIL_RE_G = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi;
+
+const SAFE_TOKEN_PAT = [
+  '\\b(?:RT|PO)-\\d+\\b',
+  '\\bOrder\\s+#?\\d+\\b',
+  '\\b\\d{4}-\\d{2}-\\d{2}\\b',
+  '\\b\\d{2}[-./]\\d{2}[-./]\\d{4}\\b',
+  '\\b\\d{1,2}\\.\\d{2}\\s*[-–]\\s*\\d{1,2}\\.\\d{2}\\b'
+].join('|');
+
+const PHONE_SCAN_RE = new RegExp(
+  `(${SAFE_TOKEN_PAT})|((?:\\+|00)?(?:\\(\\d{1,4}\\)|\\d{1,4})(?:[ ./-]?\\(?\\d{1,4}\\)?){1,12})`,
+  'gi'
+);
+
+const DOCK_PAIR_RE = /^\d{4}\s+\d{4}$/;
+const TIME_24H_RANGE_RE = /^(?:[01]\d|2[0-3])[0-5]\d\s*[-–]\s*(?:[01]\d|2[0-3])[0-5]\d$/;
+
+function isPhoneMatch(m, fullText, offset) {
+  const trimmed = m.trim();
+  if (DOCK_PAIR_RE.test(trimmed) || TIME_24H_RANGE_RE.test(trimmed)) return false;
+  if (fullText !== undefined && offset !== undefined) {
+    const before = fullText.slice(0, offset);
+    const after = fullText.slice(offset + m.length);
+    if (/[A-Za-z0-9]$/.test(before) || /^[A-Za-z0-9]/.test(after)) return false;
+  }
+  return trimmed.replace(/\D/g, '').length >= 7;
+}
+
+function detectPII(text) {
+  const str = String(text ?? '');
+  const hits = [];
+  if (EMAIL_RE.test(str)) hits.push('email address');
+  const withoutEmails = str.replace(EMAIL_RE_G, ' ');
+  let hasPhone = false;
+  PHONE_SCAN_RE.lastIndex = 0;
+  let match;
+  while ((match = PHONE_SCAN_RE.exec(withoutEmails)) !== null) {
+    if (match[1]) continue;
+    if (match[2] && isPhoneMatch(match[2], withoutEmails, match.index)) {
+      hasPhone = true;
+      break;
+    }
+  }
+  if (hasPhone) hits.push('phone number');
+  return hits;
+}
+
+function scrubPII(text) {
+  let out = String(text ?? '').replace(EMAIL_RE_G, '[REDACTED-EMAIL]');
+  PHONE_SCAN_RE.lastIndex = 0;
+  out = out.replace(PHONE_SCAN_RE, (full, safeTok, phoneCand, offset, src) => {
+    if (safeTok) return safeTok;
+    if (phoneCand && isPhoneMatch(phoneCand, src, offset)) return '[REDACTED-PHONE]';
+    return full;
+  });
+  return out;
+}
+
+function syncToggleGroup(selector, val) {
+  const target = String(val);
+  $$(selector + ' button').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.val === target ? 'true' : 'false');
+  });
+}
+
+let undoToastTimer = null;
+function showUndoToast(msg) {
+  const toast = $('#undo-toast');
+  $('#undo-toast-msg').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(undoToastTimer);
+  undoToastTimer = setTimeout(() => { toast.classList.remove('show'); }, 8000);
+}
+function hideUndoToast() {
+  clearTimeout(undoToastTimer);
+  $('#undo-toast').classList.remove('show');
+}
+
+function loadScenario(key) {
+  const cfg = SCENARIO_CONFIG[key];
+  state.scenario = key;
+  state.day = cfg.day;
+  state.messages = buildSeed(cfg.counts, cfg.day);
+  state.undoStack = [];
+  state.filterCat = 'all';
+  state.filterChan = 'all';
+  state.streamExpanded = false;
+  state.form = {
+    channel: 'WhatsApp',
+    direction: 'Driver → Coord',
+    category: 'delivery',
+    minutes: 4,
+    shift: defaultShiftForNow(),
+    categoryManuallySet: false,
+    chipApplied: false
+  };
+
+  $('#msg-note').value = '';
+  clearPiiError();
+  hideUndoToast();
+  $('#log-feedback').textContent = '';
+  $('#export-status').textContent = '';
+  $('#export-status').classList.remove('is-err');
+
+  $$('.proto-sim button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sc === key ? 'true' : 'false'));
+  syncToggleGroup('#grp-channel', state.form.channel);
+  syncToggleGroup('#grp-direction', state.form.direction);
+  syncToggleGroup('#grp-category', state.form.category);
+  syncToggleGroup('#grp-minutes', state.form.minutes);
+  syncToggleGroup('#grp-shift', state.form.shift);
+  syncToggleGroup('#filter-cat', 'all');
+  syncToggleGroup('#filter-chan', 'all');
+
+  renderAll();
+}
+
+function computeStats() {
+  const total = state.messages.length;
+  const counts = { delivery: 0, eta: 0, reroute: 0, compliance: 0, other: 0 };
+  const chans = { WhatsApp: 0, 'Phone call': 0, SMS: 0 };
+  const shifts = { 'Shift A': 0, 'Shift B': 0 };
+  let totalMins = 0;
+
+  state.messages.forEach(m => {
+    if (counts[m.category] !== undefined) counts[m.category]++;
+    if (chans[m.channel] !== undefined) chans[m.channel]++;
+    if (shifts[m.shift] !== undefined) shifts[m.shift]++;
+    totalMins += Number(m.minutes) || 0;
+  });
+
+  const b11Count = counts.delivery + counts.eta;
+  const pct = (n) => (total > 0 ? (n / total) * 100 : 0);
+  const b11Pct = pct(b11Count);
+  const minPerDay = total > 0 ? Math.round(totalMins / Math.max(1, state.day)) : 0;
+
+  let verdict = 'collect';
+  if (total >= 40) {
+    verdict = b11Pct >= 50 ? 'go' : 'pivot';
+  }
+
+  const nonB11 = [
+    { key: 'reroute', count: counts.reroute, pct: pct(counts.reroute), label: 'Reroute confusion', shortBet: 'Reroute (B6)', action: 'Elevate B6 · Driver Alert Notifications into Next ahead of B11.' },
+    { key: 'compliance', count: counts.compliance, pct: pct(counts.compliance), label: 'Compliance doc photos', shortBet: 'Compliance (B1)', action: 'Expand B1 · Mobile Compliance Upload before building B11.' },
+    { key: 'other', count: counts.other, pct: pct(counts.other), label: 'Other operational friction', shortBet: 'Other', action: 'Run a 30-min NorthHub ops review before committing Next capacity.' }
+  ].sort((a, b) => b.count - a.count);
+
+  const maxNonB11 = nonB11[0].count;
+  const topRunnerUps = nonB11.filter(item => item.count === maxNonB11);
+  const isRunnerUpTie = topRunnerUps.length > 1 && maxNonB11 > 0;
+  const runnerUpSummary = isRunnerUpTie
+    ? `Tied between ${topRunnerUps.map(x => x.shortBet).join(' and ')}`
+    : `Top runner-up: ${nonB11[0].label}`;
+
+  return {
+    total, counts, chans, shifts, b11Count, b11Pct, pct, totalMins, minPerDay, verdict,
+    topRunnerUp: nonB11[0],
+    topRunnerUps,
+    isRunnerUpTie,
+    runnerUpSummary
+  };
+}
+
+function renderAll() {
+  const s = computeStats();
+
+  $('#chrome-exp-pill').textContent = `T1 · Day ${state.day} of 14 · 0 Eng Hrs`;
+
+  const stage = $('#stage-band');
+  stage.classList.remove('state-pivot', 'state-collect');
+  if (s.verdict === 'pivot') stage.classList.add('state-pivot');
+  if (s.verdict === 'collect') stage.classList.add('state-collect');
+
+  const pill = $('#stage-signal-pill');
+  pill.className = `stage-signal-pill ${s.verdict === 'pivot' ? 'pivot' : (s.verdict === 'collect' ? 'collect' : '')}`;
+  if (s.verdict === 'go') {
+    pill.innerHTML = `${CAT_ICONS.b11}GO &middot; Keep B11 in Next`;
+  } else if (s.verdict === 'pivot') {
+    pill.innerHTML = `${CAT_ICONS.b1}RETHINK &middot; Pivot`;
+  } else {
+    pill.innerHTML = `${CAT_ICONS.oth}Collecting sample (${s.total}/40)`;
+  }
+
+  const shareText = s.total > 0 ? `${s.b11Pct.toFixed(1)}%` : '0.0%';
+  $('#kpi-share').textContent = shareText;
+  $('#kpi-share-note').textContent = s.total > 0
+    ? `vs 50% B11 Gate (${s.b11Count} of ${s.total} msgs)`
+    : 'vs 50% B11 Gate (no messages yet)';
+  $('#kpi-share-card').className = `kpi-item ${s.verdict === 'go' ? 'primary' : (s.verdict === 'pivot' ? 'warn' : '')}`;
+
+  $('#kpi-count').textContent = `${s.total} / 40`;
+  $('#kpi-count-note').textContent = s.total >= 40
+    ? `Minimum sample met (Day ${state.day} of 14)`
+    : `${40 - s.total} more needed before calling gate (Day ${state.day} of 14)`;
+
+  $('#kpi-mins').textContent = `${s.minPerDay} min/day`;
+  $('#kpi-mins-note').textContent = s.total > 0
+    ? `${s.totalMins}m ÷ ${state.day} elapsed days (vs 31m baseline)`
+    : 'Total workaround minutes ÷ elapsed experiment days (vs 31m baseline)';
+
+  const sigCard = $('#kpi-signal-card');
+  sigCard.className = `kpi-item ${s.verdict === 'go' ? 'primary' : (s.verdict === 'pivot' ? 'warn' : '')}`;
+  if (s.verdict === 'go') {
+    $('#kpi-signal').textContent = 'GO · Keep B11';
+    $('#kpi-signal-note').textContent = 'B11 stays committed in Next (Weeks 5–8)';
+  } else if (s.verdict === 'pivot') {
+    $('#kpi-signal').textContent = 'RETHINK · Pivot';
+    $('#kpi-signal-note').textContent = s.runnerUpSummary;
+  } else {
+    $('#kpi-signal').textContent = 'Collecting sample';
+    $('#kpi-signal-note').textContent = `Need ${40 - s.total} more messages (n ≥ 40)`;
+  }
+
+  const pB11 = s.b11Pct;
+  const pB6 = s.pct(s.counts.reroute);
+  const pB1 = s.pct(s.counts.compliance);
+  const pOth = s.pct(s.counts.other);
+
+  $('#gl-b11').textContent = `${pB11.toFixed(1)}%`;
+  $('#gl-b6').textContent = `${pB6.toFixed(1)}%`;
+  $('#gl-b1').textContent = `${pB1.toFixed(1)}%`;
+  $('#gl-oth').textContent = `${pOth.toFixed(1)}%`;
+  $('#gseg-b11').style.width = `${pB11}%`;
+  $('#gseg-b6').style.width = `${pB6}%`;
+  $('#gseg-b1').style.width = `${pB1}%`;
+  $('#gseg-oth').style.width = `${pOth}%`;
+
+  renderDecisionRail(s);
+  renderStream();
+
+  const undoBtn = $('#btn-undo');
+  undoBtn.disabled = state.undoStack.length === 0;
+  if (state.undoStack.length === 0) {
+    undoBtn.textContent = 'Undo last action';
+  } else {
+    const top = state.undoStack[state.undoStack.length - 1];
+    undoBtn.textContent = top.type === 'remove' ? 'Undo remove' : 'Undo last logged';
+  }
+}
+
+function renderDecisionRail(s) {
+  const box = $('#verdict-box');
+  box.className = `verdict-box ${s.verdict === 'pivot' ? 'pivot' : (s.verdict === 'collect' ? 'collect' : '')}`;
+
+  const runner = $('#runnerup-box');
+
+  if (s.verdict === 'collect') {
+    const remaining = Math.max(0, 40 - s.total);
+    $('#verdict-kicker').innerHTML = `${CAT_ICONS.oth}Minimum sample gate active (n &lt; 40)`;
+    $('#verdict-title').textContent = `Collecting sample (${s.total} of 40)`;
+    $('#verdict-copy').textContent = s.total === 0
+      ? 'Log driver–Coordinator interactions across Shift A and Shift B. The B11 Go/No-Go gate stays paused until 40 messages are captured.'
+      : `Current Delivery + Stop ETA share is ${s.b11Pct.toFixed(1)}% (${s.b11Count}/${s.total}). Log ${remaining} more message${remaining === 1 ? '' : 's'} before locking the B11 decision so Day-1 noise cannot trigger a false GO.`;
+    runner.style.display = 'none';
+  } else if (s.verdict === 'go') {
+    $('#verdict-kicker').innerHTML = `${CAT_ICONS.b11}Threshold cleared (&ge;50% at n = ${s.total})`;
+    $('#verdict-title').textContent = 'GO · Keep B11 in Next';
+    $('#verdict-copy').textContent = `Delivery confirmations (${s.counts.delivery}) and Stop ETA updates (${s.counts.eta}) account for ${s.b11Pct.toFixed(1)}% of logged traffic (${s.b11Count} of ${s.total}). Commit 2 engineers to B11 Offline 1-Tap Delivery Confirmation in Weeks 5–8.`;
+    runner.style.display = 'none';
+  } else {
+    $('#verdict-kicker').innerHTML = `${CAT_ICONS.b1}Below 50% threshold (n = ${s.total})`;
+    $('#verdict-title').textContent = 'RETHINK · Pivot';
+    $('#verdict-copy').textContent = `Delivery + Stop ETA traffic is only ${s.b11Pct.toFixed(1)}% (${s.b11Count} of ${s.total}), below the 50% bar. Pause B11 before writing code and reshape Next around the actual dominant shadow traffic.`;
+    runner.style.display = 'block';
+    if (s.isRunnerUpTie) {
+      const tiedNames = s.topRunnerUps.map(x => x.shortBet).join(' and ');
+      const tiedActions = s.topRunnerUps.map(x => x.action).join(' Or ');
+      runner.innerHTML = `<strong>If not B11, what wins?</strong>Tied between ${escapeHtml(tiedNames)} at ${s.topRunnerUps[0].pct.toFixed(1)}% (${s.topRunnerUps[0].count} msgs each). Recommendation: ${escapeHtml(tiedActions)}`;
+    } else {
+      runner.innerHTML = `<strong>If not B11, what wins?</strong>${escapeHtml(s.topRunnerUp.label)} leads non-B11 traffic at ${s.topRunnerUp.pct.toFixed(1)}% (${s.topRunnerUp.count} msgs). Recommendation: ${escapeHtml(s.topRunnerUp.action)}`;
+    }
+  }
+
+  const order = ['delivery', 'eta', 'reroute', 'compliance', 'other'];
+  $('#cat-bars').innerHTML = order.map(k => {
+    const meta = CATEGORIES[k];
+    const cnt = s.counts[k];
+    const p = s.pct(cnt);
+    return `
+      <div class="cbar-row">
+        <div class="cbar-top">
+          <span class="cbar-name">${escapeHtml(meta.label)}</span>
+          <span class="cbar-val">${cnt} (${p.toFixed(1)}%)</span>
+        </div>
+        <div class="cbar-track"><div class="bar-fill ${meta.barCls}" style="width:${p}%"></div></div>
+      </div>
+    `;
+  }).join('');
+
+  $('#chan-grid').innerHTML = ['WhatsApp', 'Phone call', 'SMS'].map(ch => `
+    <div class="chan-cell">
+      <span>${escapeHtml(ch)}</span>
+      <b>${s.chans[ch]}</b>
+    </div>
+  `).join('');
+
+  $('#shift-cov').textContent = `Day ${state.day} of 14 · Shift A: ${s.shifts['Shift A']} msgs · Shift B: ${s.shifts['Shift B']} msgs`;
+}
+
+function renderStream() {
+  const filtered = state.messages.filter(m => {
+    const catOk = state.filterCat === 'all'
+      || (state.filterCat === 'b11' && (m.category === 'delivery' || m.category === 'eta'))
+      || m.category === state.filterCat;
+    const chanOk = state.filterChan === 'all' || m.channel === state.filterChan;
+    return catOk && chanOk;
+  });
+
+  const list = $('#stream-list');
+  const moreWrap = $('#stream-more-wrap');
+  const moreMeta = $('#stream-more-meta');
+  const toggleBtn = $('#btn-stream-toggle');
+
+  if (filtered.length === 0) {
+    $('#stream-count-lbl').textContent = `Showing 0 of ${state.messages.length} messages`;
+    moreWrap.style.display = 'none';
+    list.innerHTML = `
+      <div class="stream-empty">
+        <strong>${state.messages.length === 0 ? `No messages logged yet (Day ${state.day} of 14)` : 'No messages match the current filters'}</strong>
+        <span>${state.messages.length === 0 ? 'Use the 1-tap entry form above to log your first driver–Coordinator interaction and watch the minimum sample gate (n ≥ 40) track live.' : 'Clear category or channel filters to view all logged messages.'}</span>
+      </div>
+    `;
+    return;
+  }
+
+  const canCollapse = filtered.length > STREAM_PREVIEW_LIMIT;
+  const visible = (!state.streamExpanded && canCollapse)
+    ? filtered.slice(0, STREAM_PREVIEW_LIMIT)
+    : filtered;
+
+  if (!state.streamExpanded && canCollapse) {
+    $('#stream-count-lbl').textContent = filtered.length === state.messages.length
+      ? `Showing latest ${visible.length} of ${state.messages.length} messages`
+      : `Showing latest ${visible.length} of ${filtered.length} matching (${state.messages.length} total)`;
+  } else {
+    $('#stream-count-lbl').textContent = `Showing ${filtered.length} of ${state.messages.length} messages`;
+  }
+
+  list.innerHTML = visible.map(m => {
+    const meta = CATEGORIES[m.category] || CATEGORIES.other;
+    return `
+      <article class="msg-row cat-${escapeHtml(m.category)}" data-id="${escapeHtml(m.id)}">
+        <div>
+          <div class="msg-meta tabnum">
+            <span class="msg-time">${escapeHtml(m.time)}</span>
+            <span>${escapeHtml(m.shift)}</span>
+            <span class="tag t-chan">${escapeHtml(m.channel)}</span>
+            <span>${escapeHtml(m.direction)}</span>
+            <span class="tag t-${meta.tagCls}">${CAT_ICONS[meta.tagCls]}${escapeHtml(meta.short)}</span>
+            <span class="msg-min">${m.minutes} min lost</span>
+          </div>
+          <p class="msg-note">${escapeHtml(m.note)}</p>
+        </div>
+        <button type="button" class="btn-remove" data-remove="${escapeHtml(m.id)}" aria-label="Remove message logged at ${escapeHtml(m.time)}">Remove</button>
+      </article>
+    `;
+  }).join('');
+
+  if (canCollapse) {
+    moreWrap.style.display = 'flex';
+    if (state.streamExpanded) {
+      moreMeta.textContent = `Showing all ${filtered.length} messages`;
+      toggleBtn.textContent = `Show latest ${STREAM_PREVIEW_LIMIT}`;
+    } else {
+      moreMeta.textContent = `${filtered.length - visible.length} older messages collapsed`;
+      toggleBtn.textContent = `Show all ${filtered.length} messages`;
+    }
+  } else {
+    moreWrap.style.display = 'none';
+  }
+}
+
+function showPiiError(title, detail, showScrub) {
+  const box = $('#pii-alert');
+  $('#msg-note').classList.add('has-err');
+  $('#msg-note').setAttribute('aria-invalid', 'true');
+  $('#pii-alert-title').innerHTML = `<span class="sr-only">Error: </span>${escapeHtml(title)}`;
+  $('#pii-alert-text').textContent = detail;
+  $('#pii-scrub-wrap').style.display = showScrub ? 'block' : 'none';
+  box.classList.add('show');
+}
+
+function clearPiiError() {
+  $('#msg-note').classList.remove('has-err');
+  $('#msg-note').removeAttribute('aria-invalid');
+  $('#pii-alert').classList.remove('show');
+}
+
+function bindToggleGroup(selector, onChange) {
+  const grp = $(selector);
+  grp.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('button');
+    if (!btn) return;
+    grp.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    onChange(btn.dataset.val);
+  });
+}
+
+bindToggleGroup('#grp-channel', (val) => { state.form.channel = val; });
+bindToggleGroup('#grp-direction', (val) => { state.form.direction = val; });
+bindToggleGroup('#grp-category', (val) => {
+  state.form.category = val;
+  state.form.categoryManuallySet = true;
+});
+bindToggleGroup('#grp-minutes', (val) => { state.form.minutes = Number(val); });
+bindToggleGroup('#grp-shift', (val) => { state.form.shift = val; });
+
+bindToggleGroup('#filter-cat', (val) => { state.filterCat = val; renderStream(); });
+bindToggleGroup('#filter-chan', (val) => { state.filterChan = val; renderStream(); });
+
+$('#btn-stream-toggle').addEventListener('click', () => {
+  state.streamExpanded = !state.streamExpanded;
+  renderStream();
+});
+
+$('#quick-chips').addEventListener('click', (ev) => {
+  const chip = ev.target.closest('.qchip');
+  if (!chip) return;
+  const noteEl = $('#msg-note');
+  const cur = noteEl.value.trim();
+  const text = chip.dataset.text;
+  if (!cur) {
+    noteEl.value = text;
+  } else if (!cur.includes(text)) {
+    noteEl.value = `${cur} ${text}`;
+  }
+  const cat = chip.dataset.cat;
+  if (cat && !state.form.categoryManuallySet && !state.form.chipApplied) {
+    state.form.category = cat;
+    syncToggleGroup('#grp-category', cat);
+  }
+  state.form.chipApplied = true;
+  const hits = detectPII(noteEl.value);
+  if (hits.length === 0) clearPiiError();
+  noteEl.focus();
+});
+
+$('#msg-note').addEventListener('input', () => {
+  const val = $('#msg-note').value;
+  if (!val.trim()) state.form.chipApplied = false;
+  const hits = detectPII(val);
+  if (hits.length > 0) {
+    showPiiError(
+      'Privacy Guard detected personal data',
+      `Detected ${hits.join(' and ')} in note. Remove personal contact details and use route codes only (e.g. RT-112) before logging.`,
+      true
+    );
+  } else {
+    clearPiiError();
+  }
+});
+
+$('#btn-scrub-pii').addEventListener('click', () => {
+  const noteEl = $('#msg-note');
+  noteEl.value = scrubPII(noteEl.value);
+  const remaining = detectPII(noteEl.value);
+  if (remaining.length > 0) {
+    showPiiError(
+      'Privacy Guard still detected personal data',
+      `Detected remaining ${remaining.join(' and ')} after scrub. Please remove personal contact details manually before logging.`,
+      true
+    );
+  } else {
+    clearPiiError();
+  }
+  noteEl.focus();
+});
+
+$('#log-form').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const noteEl = $('#msg-note');
+  const raw = noteEl.value.trim();
+
+  if (raw) {
+    const hits = detectPII(raw);
+    if (hits.length > 0) {
+      showPiiError(
+        'Privacy Guard blocked save',
+        `Detected ${hits.join(' and ')} in note. Remove personal contact details and log route codes only (for example RT-112).`,
+        true
+      );
+      noteEl.focus();
+      return;
+    }
+  }
+
+  clearPiiError();
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  const id = `live-${Date.now()}-${Math.random().toString(16).slice(2, 6)}`;
+  const finalNote = raw || DEFAULT_NOTES[state.form.category] || 'Interaction logged (no extra note).';
+  const entry = {
+    id,
+    day: state.day,
+    hour: now.getHours(),
+    minute: now.getMinutes(),
+    shift: state.form.shift,
+    time: `Day ${state.day} · ${hh}:${mm}`,
+    channel: state.form.channel,
+    direction: state.form.direction,
+    category: state.form.category,
+    minutes: state.form.minutes,
+    note: finalNote
+  };
+
+  state.messages.unshift(entry);
+  state.undoStack.push({ type: 'add', id });
+  state.form.categoryManuallySet = false;
+  state.form.chipApplied = false;
+  noteEl.value = '';
+  hideUndoToast();
+  $('#log-feedback').textContent = `Logged ${CATEGORIES[entry.category].short} (${entry.minutes}m, ${entry.shift}).`;
+  renderAll();
+});
+
+function performUndo() {
+  const last = state.undoStack.pop();
+  if (!last) return;
+  if (last.type === 'add') {
+    state.messages = state.messages.filter(m => m.id !== last.id);
+    $('#log-feedback').textContent = 'Undid last logged entry.';
+  } else if (last.type === 'remove') {
+    const idx = Math.max(0, Math.min(last.index, state.messages.length));
+    state.messages.splice(idx, 0, last.entry);
+    $('#log-feedback').textContent = 'Restored removed message and recalculated B11 gate.';
+  }
+  hideUndoToast();
+  renderAll();
+}
+
+$('#btn-undo').addEventListener('click', performUndo);
+$('#btn-toast-undo').addEventListener('click', performUndo);
+$('#btn-toast-close').addEventListener('click', hideUndoToast);
+
+$('#stream-list').addEventListener('click', (ev) => {
+  const btn = ev.target.closest('[data-remove]');
+  if (!btn) return;
+  const id = btn.dataset.remove;
+  const index = state.messages.findIndex(m => m.id === id);
+  if (index === -1) return;
+  const [removed] = state.messages.splice(index, 1);
+  state.undoStack.push({ type: 'remove', entry: removed, index });
+  $('#log-feedback').textContent = 'Removed message and recalculated B11 gate.';
+  showUndoToast(`Removed ${removed.time} · B11 gate recalculated.`);
+  renderAll();
+});
+
+function buildReadoutSummary() {
+  const s = computeStats();
+  const pivotRunnerLine = s.isRunnerUpTie
+    ? `${s.runnerUpSummary} (${s.topRunnerUps[0].pct.toFixed(1)}% each)`
+    : `top runner-up is ${s.topRunnerUp.label} (${s.topRunnerUp.pct.toFixed(1)}%) -> ${s.topRunnerUp.action}`;
+  const verdictLine = s.verdict === 'go'
+    ? 'GO — Keep B11 (Offline 1-Tap Delivery Confirmation) committed in Next (Weeks 5–8)'
+    : (s.verdict === 'pivot'
+      ? `RETHINK · Pivot — Hold B11; ${pivotRunnerLine}`
+      : `COLLECTING SAMPLE — ${s.total}/40 minimum interactions logged (${40 - s.total} remaining)`);
+
+  return [
+    'RouteLogic Velocity — T1 Driver Message Log (Week-2 Readout)',
+    'Pilot Account #1 (NorthHub Logistics) | CS Lead: Nora K. | Outcome R3',
+    `Progress: Day ${state.day} of 14 | Sample: ${s.total} messages (min gate: 40)`,
+    `B11 Qualifying Share (Delivery + Stop ETA): ${s.b11Pct.toFixed(1)}% (${s.b11Count}/${s.total}) vs 50% Gate`,
+    `Verdict: ${verdictLine}`,
+    `Estimated Workaround Time: ${s.minPerDay} min/day (${s.totalMins}m ÷ ${state.day} elapsed days vs 31m baseline; target <=15m post-B11)`,
+    '',
+    'Category Breakdown:',
+    `- Delivery confirmation (B11): ${s.counts.delivery} (${s.pct(s.counts.delivery).toFixed(1)}%)`,
+    `- Stop ETA update (B11): ${s.counts.eta} (${s.pct(s.counts.eta).toFixed(1)}%)`,
+    `- Reroute confusion (B6): ${s.counts.reroute} (${s.pct(s.counts.reroute).toFixed(1)}%)`,
+    `- Compliance doc photo (B1): ${s.counts.compliance} (${s.pct(s.counts.compliance).toFixed(1)}%)`,
+    `- Other: ${s.counts.other} (${s.pct(s.counts.other).toFixed(1)}%)`,
+    '',
+    `Channels: WhatsApp ${s.chans.WhatsApp} | Phone call ${s.chans['Phone call']} | SMS ${s.chans.SMS}`,
+    `Shifts: Shift A ${s.shifts['Shift A']} | Shift B ${s.shifts['Shift B']}`,
+    'Guardrails: Engineering hours = 0 hrs | PII compliance = 100% clean | CS Lead overhead <=15 min/day'
+  ].join('\n');
+}
+
+async function copyTextReliable(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      // fallback to hidden textarea + execCommand
+    }
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-9999px';
+  ta.style.left = '-9999px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (_) {
+    ok = false;
+  }
+  document.body.removeChild(ta);
+  return Boolean(ok);
+}
+
+let exportStatusTimer = null;
+$('#btn-copy-readout').addEventListener('click', async () => {
+  const text = buildReadoutSummary();
+  window.__lastReadoutSummary = text;
+  const ok = await copyTextReliable(text);
+  const statusEl = $('#export-status');
+  clearTimeout(exportStatusTimer);
+  if (ok) {
+    statusEl.classList.remove('is-err');
+    statusEl.textContent = 'Week-2 readout copied to clipboard.';
+  } else {
+    statusEl.classList.add('is-err');
+    statusEl.textContent = 'Clipboard unavailable — use Download CSV Log or copy manually.';
+  }
+  exportStatusTimer = setTimeout(() => {
+    statusEl.textContent = '';
+    statusEl.classList.remove('is-err');
+  }, 4000);
+});
+
+function csvCell(val) {
+  let s = String(val ?? '');
+  if (/^[\s]*[=+\-@\t\r]/.test(s)) {
+    s = "'" + s;
+  }
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+$('#btn-download-csv').addEventListener('click', () => {
+  const header = ['timestamp', 'day', 'shift', 'channel', 'direction', 'category', 'b11_signal', 'minutes_lost', 'note'];
+  const rows = state.messages.map(m => [
+    m.time,
+    m.day,
+    m.shift,
+    m.channel,
+    m.direction,
+    CATEGORIES[m.category] ? CATEGORIES[m.category].label : m.category,
+    (m.category === 'delivery' || m.category === 'eta') ? 'yes' : 'no',
+    m.minutes,
+    m.note
+  ]);
+  const csv = [header, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `routelogic-t1-message-log-day${state.day}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $('#export-status').textContent = `Downloaded CSV (${state.messages.length} rows).`;
+  setTimeout(() => { $('#export-status').textContent = ''; }, 3000);
+});
+
+$$('.proto-sim button').forEach(btn => btn.addEventListener('click', () => {
+  loadScenario(btn.dataset.sc);
+}));
+$('#btn-reset').addEventListener('click', () => loadScenario(state.scenario));
+
+loadScenario('go');
+</script>
+</body>
+</html>
