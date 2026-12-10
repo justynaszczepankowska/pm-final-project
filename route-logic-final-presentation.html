@@ -3,1027 +3,411 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Route Logic, Product Management Foundations Final Project</title>
+<title>Final Route Logic Presentation Justyna</title>
 <style>
-:root{
-  --bg:#07162C;--bg2:#0b1f3d;--fg:#ffffff;--muted:rgba(255,255,255,0.72);--faint:rgba(255,255,255,0.5);
-  --line:rgba(255,255,255,0.10);--card:rgba(255,255,255,0.045);--acc:#fb7185;--col:#fb7185;
-  --ok:#34d399;--warn:#fbbf24;--bad:#fb7185;
-}
+:root{--bg:#07162C;--fg:#fff;--muted:rgba(255,255,255,.72);--faint:rgba(255,255,255,.5);--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.05);
+--acc:#fb7185;--g:#34d399;--c:#22d3ee;--b:#60a5fa;--i:#818cf8;--y:#fbbf24;--r:#fb7185;--col:var(--acc)}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;line-height:1.55;overflow:hidden;-webkit-font-smoothing:antialiased}
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,color-mix(in srgb,var(--col) 16%,transparent) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 90% 90%,rgba(168,139,250,0.08) 0%,transparent 60%);pointer-events:none;transition:background .5s}
-a{color:var(--acc)}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:rgba(255,255,255,0.08);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap;color:#e2e8f0}
-strong{font-weight:750}
-
-/* ---------- deck ---------- */
-.deck{position:fixed;inset:0}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:56px 72px 96px;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease,visibility .35s}
-.slide.active{opacity:1;visibility:visible;transform:none}
-.inner{width:100%;max-width:1180px;margin:auto}
-.head{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.chip{font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--col);background:color-mix(in srgb,var(--col) 12%,transparent);border:1px solid color-mix(in srgb,var(--col) 40%,transparent);border-radius:999px;padding:5px 12px}
-.modname{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-h1,h2,h3{margin:0;letter-spacing:-0.015em}
-h2.t{font-size:clamp(28px,3.4vw,44px);font-weight:850;line-height:1.1;margin-bottom:24px}
-h3{font-size:15px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:var(--col);margin-bottom:10px}
-p{margin:0 0 12px}
-.lede{color:var(--muted);font-size:18px;max-width:760px}
-.big{font-size:clamp(18px,1.6vw,22px);line-height:1.5}
+html,body{margin:0;height:100%;background:#040d1b;color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow:hidden}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85em;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap}
+b,strong{font-weight:750}
+/* stage: every slide is designed at 1280x720 and scaled to fit */
+.viewport{position:fixed;inset:0;display:grid;place-items:center}
+.stage{width:1280px;height:720px;position:relative;transform-origin:center center}
+.slide{position:absolute;inset:0;width:1280px;height:720px;overflow:hidden;background:var(--bg);padding:48px 64px 56px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.slide.active{opacity:1;visibility:visible}
+.slide::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% -5%,color-mix(in srgb,var(--col) 17%,transparent) 0%,transparent 62%),radial-gradient(ellipse 50% 40% at 95% 100%,rgba(168,139,250,.08) 0%,transparent 60%);pointer-events:none}
+.slide>*{position:relative}
+.kick{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.chip{font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--col);background:color-mix(in srgb,var(--col) 13%,transparent);border:1px solid color-mix(in srgb,var(--col) 42%,transparent);border-radius:999px;padding:5px 12px}
+.kick .sub{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+h1,h2,h3{margin:0;letter-spacing:-.015em}
+h2{font-size:42px;font-weight:850;line-height:1.1;margin-bottom:22px}
+h2 em{font-style:normal;color:var(--col)}
+h3{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--col);margin-bottom:8px}
+p{margin:0 0 10px;line-height:1.5}
+.lede{font-size:20px;color:var(--muted);line-height:1.5;max-width:900px}
 .muted{color:var(--muted)}
-.note{color:var(--muted);font-style:italic;font-size:14px;border-left:3px solid color-mix(in srgb,var(--col) 60%,transparent);padding:6px 0 6px 14px;margin-top:8px}
-ul{margin:0 0 12px;padding-left:20px}
-li{margin-bottom:7px}
-li::marker{color:var(--col)}
-ul ul{margin:6px 0 0}
-.g2,.g3,.g4{display:grid;gap:18px}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.card{background:var(--card);border:1px solid color-mix(in srgb,var(--col) 32%,transparent);border-radius:16px;padding:22px 24px}
-.card.top{border-top:3px solid var(--col)}
-.card p:last-child,.card ul:last-child{margin-bottom:0}
-.card .n{text-transform:uppercase;font-size:13px;font-weight:900;color:var(--col);letter-spacing:.1em;margin-bottom:6px}
-.field{margin-bottom:16px}
-.field:last-child{margin-bottom:0}
-.lbl{display:block;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--col);margin-bottom:4px}
-.stack>*+*{margin-top:18px}
-.quote{font-size:clamp(20px,2vw,26px);font-weight:650;line-height:1.45;border-left:4px solid var(--col);padding:4px 0 4px 22px;margin:0 0 18px}
-
-/* tables */
-.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.tbl th{text-align:left;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--col);background:color-mix(in srgb,var(--col) 10%,transparent);padding:12px 16px;border-bottom:1px solid var(--line)}
-.tbl td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl tr:last-child td{border-bottom:none}
-.tbl td:first-child{font-weight:650}
-.tbl.compact td{padding:9px 16px}
-
-/* decision rules */
-.rules{display:grid;gap:14px}
-.rule{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--rc);border-radius:12px;padding:16px 20px}
-.rule .ic{font-size:24px;line-height:1}
-.rule.ok{--rc:var(--ok)}.rule.it{--rc:var(--warn)}.rule.no{--rc:var(--bad)}
-.callout{margin-top:18px;background:color-mix(in srgb,var(--col) 9%,transparent);border:1px dashed color-mix(in srgb,var(--col) 50%,transparent);border-radius:12px;padding:14px 18px}
-
-/* steps / funnel */
-.steps{counter-reset:s;list-style:none;padding:0}
-.steps li{counter-increment:s;position:relative;padding:14px 18px 14px 62px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
-.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;color:var(--bg);background:var(--col)}
-
-/* covers */
-.cover .num{font-size:clamp(70px,10vw,140px);font-weight:900;line-height:.9;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--col) 70%,transparent);margin-bottom:10px}
-.cover h1{font-size:clamp(40px,5.5vw,68px);font-weight:900;line-height:1.05;margin-bottom:34px;background:linear-gradient(135deg,#fff 0%,var(--col) 110%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.agenda{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;max-width:900px}
-.agenda li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-weight:650;margin:0}
-
+.small{font-size:14.5px}
+ul{margin:0;padding-left:18px}li{margin-bottom:7px;line-height:1.45}li::marker{color:var(--col)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid color-mix(in srgb,var(--col) 30%,transparent);border-radius:14px;padding:20px 22px;font-size:16px;line-height:1.45}
+.card.t{border-top:3px solid var(--col)}
+.fill{flex:1;min-height:0}
+.foot{position:absolute;left:64px;right:64px;bottom:22px;margin:0;font-size:12.5px;color:var(--faint);display:flex;justify-content:space-between}
+/* stats */
+.stat .n{font-size:52px;font-weight:900;line-height:1;color:var(--col);letter-spacing:-.03em}
+.stat .n small{font-size:24px;font-weight:800}
+.stat .l{font-size:16px;color:var(--muted);margin-top:8px;line-height:1.4}
+.quote{font-size:22px;font-weight:650;line-height:1.45;border-left:4px solid var(--col);padding:4px 0 4px 20px}
+.quote .who{display:block;font-size:13px;font-weight:600;color:var(--faint);margin-top:8px}
+/* table */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{text-align:left;font-size:10.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--col);background:color-mix(in srgb,var(--col) 10%,transparent);padding:10px 14px;border-bottom:1px solid var(--line)}
+td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+tr:last-child td{border-bottom:0}
+td.k{font-weight:700}
+.tag{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--tc) 18%,transparent);color:var(--tc);border:1px solid color-mix(in srgb,var(--tc) 45%,transparent)}
+/* funnel */
+.funnel{display:flex;flex-direction:column;gap:12px}
+.fr{display:grid;grid-template-columns:160px 1fr 60px;align-items:center;gap:12px;font-size:15.5px}
+.fb{height:30px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.fb i{display:block;height:100%;background:linear-gradient(90deg,var(--col),color-mix(in srgb,var(--col) 60%,#fff));border-radius:6px}
+.fr.hot .fb i{background:linear-gradient(90deg,#fb7185,#fda4af)}
+.fr .v{font-weight:900;font-size:18px;text-align:right}
+/* rules */
+.rule{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--rc);border-radius:12px;padding:15px 18px;font-size:15.5px;line-height:1.45;margin-bottom:12px}
+.rule .ic{font-size:22px}
+.ok{--rc:#34d399}.it{--rc:#fbbf24}.no{--rc:#fb7185}
+/* images */
 /* title */
-.hero{text-align:center}
-.badge{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:999px;padding:6px 14px;margin-bottom:28px}
-.hero h1{font-size:clamp(56px,9vw,120px);font-weight:900;line-height:1;margin-bottom:22px;background:linear-gradient(135deg,#fff 0%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .who{font-size:20px;color:var(--muted);margin-bottom:32px}
-.cta{display:inline-block;background:var(--acc);color:#07162C;text-decoration:none;padding:13px 28px;border-radius:999px;font-weight:800;font-size:15px}
-.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
-.toc .card{padding:18px 20px}
-.toc .m{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
-.toc .card{border-color:color-mix(in srgb,var(--c) 40%,transparent);border-top:3px solid var(--c)}
-.toc .nm{font-size:18px;font-weight:800;line-height:1.3}
-
-figure{margin:0}
-figure img{display:block;max-width:100%;max-height:62vh;margin:0 auto;border-radius:12px;border:1px solid var(--line);background:#fff}
-figcaption{text-align:center;color:var(--faint);font-size:13px;margin-top:10px}
-
+.title{justify-content:center;align-items:flex-start}
+.title h1{font-size:92px;font-weight:900;line-height:.98;color:#fff;margin:18px 0 18px}
+.title h1 span{color:var(--acc)}
+.badge{font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:999px;padding:6px 14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:12px 16px 12px 56px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;font-size:16px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:11px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:var(--bg);background:var(--col)}
+.phase{border-left:3px solid var(--col);padding:2px 0 2px 16px;margin-bottom:16px;font-size:15.5px;line-height:1.45}
+.phase b{display:block;font-size:15.5px;margin-bottom:3px}
 /* nav */
-.nav{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 28px;background:linear-gradient(to top,var(--bg) 55%,transparent);z-index:5}
-.foot{font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ctrl{display:flex;align-items:center;gap:10px}
-.ctrl button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:16px;cursor:pointer}
-.ctrl button:hover{border-color:var(--col)}
-#count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:62px;text-align:center}
-.bar{position:fixed;left:0;top:0;height:3px;background:var(--col);width:0;transition:width .3s,background .3s;z-index:6}
-
-@media (max-width:900px){
-  .slide{padding:40px 22px 90px}
-  .g2,.g3,.g4,.toc{grid-template-columns:1fr}
-  .foot{display:none}
-}
+.nav{position:fixed;right:18px;bottom:14px;display:flex;align-items:center;gap:10px;z-index:9}
+.nav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:15px;cursor:pointer}
+#count{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
+.bar{position:fixed;left:0;top:0;height:3px;background:var(--acc);z-index:9;transition:width .3s}
+@page{size:1280px 720px;margin:0}
 @media print{
-  body{overflow:visible}
-  .deck{position:static}
-  .slide{position:relative;opacity:1;visibility:visible;transform:none;min-height:100vh;page-break-after:always;overflow:visible}
+  html,body{background:var(--bg);overflow:visible;height:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .viewport{position:static;display:block}
+  .stage{transform:none!important;width:1280px;height:auto}
+  .slide{position:relative;opacity:1;visibility:visible;transition:none;break-after:page;page-break-after:always}
   .nav,.bar{display:none}
 }
 </style>
 </head>
 <body>
 <div class="bar" id="bar"></div>
-<div class="deck">
+<div class="viewport"><div class="stage" id="stage">
 
-<!-- ============ TITLE ============ -->
+<!-- 1 TITLE -->
+<section class="slide title" style="--col:#fb7185">
+  <span class="badge">Product Management Foundations · Final Project</span>
+  <h1>RouteLogic<br><span>Velocity</span></h1>
+  <p class="lede" style="max-width:760px">Getting Fleet Coordinators and drivers off WhatsApp and paper by fixing post-assignment compliance and shift handoff, without breaking the enterprise reporting buyers renew for.</p>
+  <p style="margin-top:26px;font-size:18px;font-weight:700">Justyna Szczepankowska</p>
+  <p class="muted small">Scenario 2 · B2B · Risk: Usability</p>
+</section>
+
+<!-- 2 ONE SENTENCE -->
 <section class="slide" style="--col:#fb7185">
-  <div class="inner hero">
-    <span class="badge">Product Management Foundations &middot; Final Project</span>
-    <h1>Route Logic</h1>
-    <p class="who">Justyna Szczepankowska</p>
-    <a class="cta" href="https://github.com/justynaszczepankowska/pm-final-project" target="_blank" rel="noopener">View the repo &rarr;</a>
+  <div class="kick"><span class="chip">The bet</span></div>
+  <h2>The project in <em>one sentence</em></h2>
+  <p class="quote" style="font-size:21px;margin-bottom:34px">For Fleet Coordinators and delivery drivers at regional enterprise logistics fleets (40+ stops/day), RouteLogic Velocity eliminates post-assignment compliance and shift-handoff friction, starting with <b>B3 · Shift Handoff Wizard</b>, while protecting enterprise audit integrity and Manager Reporting CSAT.</p>
+  <div class="grid g3">
+    <div class="card t stat"><div class="n" style="font-size:44px">31% → ≥65%</div><div class="l">In-app Shift Handoff completion (primary metric)</div></div>
+    <div class="card t stat" style="--col:#fbbf24"><div class="n" style="font-size:44px">31 → ≤15<small> min</small></div><div class="l">Daily time lost to WhatsApp & phone workarounds</div></div>
+    <div class="card t stat" style="--col:#34d399"><div class="n" style="font-size:44px">≥99.5%</div><div class="l">Audit completeness held, plus Manager Reporting CSAT ≥4.3 / 5.0</div></div>
   </div>
 </section>
 
-<!-- ============ THE PRODUCT ============ -->
-<section class="slide" style="--col:#fb7185">
-  <div class="inner">
-    <div class="head"><span class="chip">The product</span></div>
-    <h2 class="t">From problem to launch</h2>
-    <p class="lede" style="margin-bottom:28px">One product carried through every stage of the product development life cycle, one deliverable per module.</p>
-    <div class="toc">
-      <div class="card" style="--c:#34d399"><div class="m">1 &middot; Module 1</div><div class="nm">Problem Hook &amp; Value Proposition</div></div>
-      <div class="card" style="--c:#34d399"><div class="m">1 &middot; Module 3</div><div class="nm">Data-Backed Hypothesis</div></div>
-      <div class="card" style="--c:#22d3ee"><div class="m">2 &middot; Module 2</div><div class="nm">Competitive Analysis &amp; Journey Map</div></div>
-      <div class="card" style="--c:#60a5fa"><div class="m">3 &middot; Module 4</div><div class="nm">Roadmap, PRD &amp; Prototype</div></div>
-      <div class="card" style="--c:#3b82f6"><div class="m">4 &middot; Module 5</div><div class="nm">Experimentation Plan</div></div>
-      <div class="card" style="--c:#818cf8"><div class="m">5 &middot; Module 6</div><div class="nm">GTM Launch Plan &amp; Success Dashboard</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MODULE 1 ============ -->
-<section class="slide cover" style="--col:#34d399">
-  <div class="inner">
-    <div class="head"><span class="chip">1 &middot; Module 1</span></div>
-    <div class="num">01</div>
-    <h1>Problem Hook &amp; Value Proposition</h1>
-    <ul class="agenda">
-      <li>Chosen scenario</li>
-      <li>The strategic crisis</li>
-      <li>Cold-read self-review</li>
-      <li>Finalized hypothesis <em>(complete in Module 3)</em></li>
-    </ul>
-  </div>
-</section>
-
+<!-- 3 CRISIS -->
 <section class="slide" style="--col:#34d399">
-  <div class="inner">
-    <div class="head"><span class="chip">1 &middot; Module 1</span><span class="modname">Problem Hook &amp; Value Proposition</span></div>
-    <div class="g2">
-      <div class="card top">
-        <h3>Chosen scenario</h3>
-        <p class="big"><strong>Route Logic Velocity.</strong></p>
-      </div>
-      <div class="card top">
-        <h3>The strategic crisis</h3>
-        <p class="big">If we do nothing for 12 months, the company will risk losing enterprise customers and market share as frustrated coordinators and their organizations move to leaner competitors.</p>
-      </div>
-    </div>
+  <div class="kick"><span class="chip">Module 1</span><span class="sub">Problem hook</span></div>
+  <h2>If we do nothing for 12 months, <em>we lose the enterprise base</em></h2>
+  <div class="grid g3" style="margin-bottom:26px">
+    <div class="card t stat"><div class="n">~5%</div><div class="l">of the suite is what frontline drivers and dispatchers actually use</div></div>
+    <div class="card t stat"><div class="n">4 of 5</div><div class="l">churning accounts cite complexity (up from 1 of 8)</div></div>
+    <div class="card t stat"><div class="n">1</div><div class="l">flagship enterprise account already trialing a leaner competitor</div></div>
   </div>
+  <p class="quote">We must stop losing enterprise renewals to leaner rivals by eliminating the legacy UI bloat and critical reliability failures that force delivery drivers and dispatchers to run daily operations on WhatsApp, phone calls, screenshots, and paper manifests instead of RouteLogic.</p>
+  <p class="foot"><span>Grounded in 12 user interviews (<code>UXR-01</code>–<code>UXR-12</code>) and 10 bug reports (<code>BUG-2031</code>–<code>BUG-2090</code>)</span></p>
 </section>
 
+<!-- 4 USERS -->
 <section class="slide" style="--col:#34d399">
-  <div class="inner">
-    <div class="head"><span class="chip">1 &middot; Module 1</span><span class="modname">Problem Hook &amp; Value Proposition</span></div>
-    <h2 class="t">Cold-read self-review</h2>
-    <table class="tbl">
-      <thead><tr><th style="width:36%">Question</th><th>Skeptical stakeholder’s answer</th></tr></thead>
-      <tbody>
-        <tr><td>Is the business risk high-stakes enough to justify a new initiative?</td><td><strong>Potentially.</strong> Enterprise churn and lost market position are serious risks, but the brief needs evidence—such as renewal risk, churn, or competitive losses—to show the scale.</td></tr>
-        <tr><td>Is the moment of misery systemic, or just an edge case?</td><td>It sounds recurring among frontline coordinators, but its reach is unproven. Confirm how many users face it and how often they rely on workarounds.</td></tr>
-        <tr><td>Does the value proposition actually remove the obstacle?</td><td><strong>Not yet specific enough.</strong> “Make logistics work faster and easier” is an outcome; name the administrative steps the initiative will eliminate or simplify, and how success will be measured.</td></tr>
-      </tbody>
-    </table>
+  <div class="kick"><span class="chip">Module 1</span><span class="sub">Strategic discovery map</span></div>
+  <h2>Who hurts vs. <em>who buys</em></h2>
+  <div class="grid g3">
+    <div class="card t"><h3>Delivery drivers</h3><p style="font-size:17px;font-weight:700">Primary user · 40+ stops</p><p class="muted">Finish routes and prove delivery one-handed, at the doorstep, often in the rain.</p><p class="small muted"><code>UXR-01</code> <code>UXR-03</code> <code>UXR-11</code> <code>UXR-12</code></p></div>
+    <div class="card t" style="--col:#22d3ee"><h3>Fleet coordinators</h3><p style="font-size:17px;font-weight:700">Dispatch leads · Shift A & B</p><p class="muted">Reroute drivers live, clear compliance checks, and hand the shift over cleanly on one shared board.</p><p class="small muted"><code>UXR-02</code> <code>UXR-09</code></p></div>
+    <div class="card t" style="--col:#fbbf24"><h3>Ops & regional managers</h3><p style="font-size:17px;font-weight:700">The buyers</p><p class="muted">Renew for enterprise admin reporting (CSAT 4.5 / 5.0), but <b style="color:#fff">only if frontline adoption holds.</b></p><p class="small muted"><code>UXR-04</code> <code>UXR-10</code></p></div>
+  </div>
+  <p class="foot"><span>The tension that shapes every decision: speed for the people who use it daily, depth for the people who pay.</span></p>
+</section>
+
+<!-- 5 SHADOW SYSTEM -->
+<section class="slide" style="--col:#22d3ee">
+  <div class="kick"><span class="chip">Module 2</span><span class="sub">Moment of misery</span></div>
+  <h2>WhatsApp has become <em>“the real system”</em></h2>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:28px">
+    <div>
+      <p class="quote" style="margin-bottom:24px">“I’m standing in the rain holding a package and it takes 3 screens to mark it delivered. Half the time I just text my dispatcher.”<span class="who">Delivery driver · <code>UXR-01</code></span></p>
+      <h3>The manual workaround loop</h3>
+      <ol class="steps">
+        <li>Screenshot the stop list and grab a paper manifest before leaving</li>
+        <li>Watch the WhatsApp group for reroutes instead of the app</li>
+        <li>Text dispatch or cross off stops on paper at the door</li>
+        <li>Spend 20 min on the phone rebuilding lost stops at shift end</li>
+      </ol>
+    </div>
+    <div class="grid g2" style="align-content:start">
+      <div class="card t stat"><div class="n">5 of 7</div><div class="l">drivers carry paper manifests <code>UXR-12</code></div></div>
+      <div class="card t stat" style="--col:#fb7185"><div class="n">~35%</div><div class="l">of POD photos fail silently <code>BUG-2061</code></div></div>
+      <div class="card t stat"><div class="n">8–15<small> min</small></div><div class="l">for a reroute to reach the driver <code>BUG-2044</code></div></div>
+      <div class="card t stat" style="--col:#fb7185"><div class="n">40+</div><div class="l">stops and the Android app crashes <code>BUG-2031</code></div></div>
+    </div>
   </div>
 </section>
 
+<!-- 6 DATA PIVOT -->
 <section class="slide" style="--col:#34d399">
-  <div class="inner">
-    <div class="head"><span class="chip">1 &middot; Module 1</span><span class="modname">Problem Hook &amp; Value Proposition</span></div>
-    <h2 class="t">Finalized hypothesis <em class="muted" style="font-weight:500;font-size:.55em">(complete in Module 3)</em></h2>
-    <p class="quote">Based on coordinator interviews and workflow data confirming that administrative steps drive spreadsheet workarounds, I believe that simplifying those steps for frontline coordinators at enterprise accounts will reduce median time spent completing key logistics workflows by 20%, as measured by a 20% decrease in median workflow completion time. I will protect on-time dispatch and error rates and make a go/no-go decision after an 8-week pilot.</p>
-    <p class="note">The 20% target and 8-week window are starting assumptions—not evidence from the brief. Check that the pilot can measure them reliably before committing.</p>
-  </div>
-</section>
-
-<!-- ============ MODULE 3 ============ -->
-<section class="slide cover" style="--col:#34d399">
-  <div class="inner">
-    <div class="head"><span class="chip">1 &middot; Module 3</span></div>
-    <div class="num">03</div>
-    <h1>Data-Backed Hypothesis</h1>
-    <ul class="agenda">
-      <li>🧪 Finalized Product Hypothesis</li>
-      <li>📊 Success Metrics</li>
-      <li>⏱️ Decision Window (Go / No-Go)</li>
-      <li>🔁 Pre-work · Hypothesis Check (from Modules 1 &amp; 2)</li>
-    </ul>
-  </div>
-</section>
-
-<section class="slide" style="--col:#34d399">
-  <div class="inner">
-    <div class="head"><span class="chip">1 &middot; Module 3</span><span class="modname">Data-Backed Hypothesis</span></div>
-    <h2 class="t">📊 Success Metrics</h2>
-    <table class="tbl">
-      <thead><tr><th style="width:22%">Metric</th><th style="width:15%">Type</th><th style="width:33%">Baseline → Target</th><th>Why it matters</th></tr></thead>
-      <tbody>
-        <tr>
-          <td><strong>Coordinator NPS &amp; complexity-driven churn</strong> (plus avg daily workaround time)</td>
-          <td><strong>North-star</strong> (Lagging output)</td>
-          <td><strong>Coordinator NPS:</strong> −12 → ≥+10 (recovering from +18)<br><strong>Daily workaround time:</strong> 31 min → ≤15 min<br><strong>Complexity churn:</strong> 4 of 5 → &lt;1 of 5</td>
-          <td>Proves frontline simplification actually restores account health and stops enterprise renewals from slipping to leaner rivals.</td>
-        </tr>
-        <tr>
-          <td><strong>Coordinator workflow completion through Shift Handoff &amp; Compliance Check duration</strong></td>
-          <td><strong>Primary success metric</strong> (Leading input)</td>
-          <td><strong>Shift Handoff completion:</strong> 31% → ≥65% (+34 pts)<br><strong>Compliance Check time:</strong> 14.6 min → ≤7.0 min (≥50% faster, vs. 3.0 min benchmark)</td>
-          <td>Directly controlled by what we build and readable weekly — targets the exact post-assignment cliff where 69% of coordinators currently abandon the app.</td>
-        </tr>
-        <tr>
-          <td><strong>Manager Financial Reporting CSAT &amp; Compliance audit record completeness</strong></td>
-          <td><strong>Guardrail</strong> (Product signal)</td>
-          <td><strong>Manager Reporting CSAT:</strong> stay ≥4.3 / 5.0 (baseline 4.5)<br><strong>Audit completeness:</strong> stay ≥99.5%</td>
-          <td>Protects the enterprise reporting and audit integrity that buyers renew for, ensuring frontline simplification never strips administrative depth.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="slide" style="--col:#34d399">
-  <div class="inner">
-    <div class="head"><span class="chip">1 &middot; Module 3</span><span class="modname">Data-Backed Hypothesis</span></div>
-    <h2 class="t">⏱️ Decision Window (Go / No-Go)</h2>
-    <p class="big" style="margin-bottom:22px"><strong>6-week Velocity pilot</strong> across <strong>6 regional fleets / 8 depots</strong> (5–10 fleet range; ≥328 shifts, cluster-adjusted).</p>
-    <div class="rules">
-      <div class="rule ok"><div class="ic">✅</div><div><strong>Scale if</strong> Shift Handoff completion reaches <strong>≥65%</strong> AND Compliance Check time drops <strong>≥50% (≤7.0 min)</strong> while Manager Reporting CSAT stays <strong>≥4.3</strong> and audit completeness stays <strong>≥99.5%</strong>.</div></div>
-      <div class="rule no"><div class="ic">❌</div><div><strong>Pivot or kill if</strong> completion stays <strong>&lt;50%</strong> or Compliance Check time stays <strong>&gt;10 min</strong> after 6 weeks, or if either guardrail breaches its floor.</div></div>
+  <div class="kick"><span class="chip">Module 3</span><span class="sub">Data snapshot reconciliation</span></div>
+  <h2>The data moved the problem: <em>the leak is after route assignment</em></h2>
+  <div class="grid" style="grid-template-columns:1.15fr 1fr;gap:30px">
+    <div>
+      <h3>Coordinator daily workflow completion</h3>
+      <div class="funnel" style="margin-bottom:18px">
+        <div class="fr"><span>Assign routes</span><div class="fb"><i style="width:71%"></i></div><span class="v">71%</span></div>
+        <div class="fr"><span>Compliance checks</span><div class="fb"><i style="width:48%"></i></div><span class="v">48%</span></div>
+        <div class="fr hot"><span><b>Shift handoff</b></span><div class="fb"><i style="width:31%"></i></div><span class="v" style="color:#fb7185">31%</span></div>
+        <div class="fr"><span>Daily report</span><div class="fb"><i style="width:18%"></i></div><span class="v">18%</span></div>
+      </div>
+      <p class="muted">69% abandon after route assignment. Compliance checks take <b style="color:#fff">14.6 min vs. a 3.0 min benchmark</b> (~5× slower); handoff adds +6.8 min and the daily report +6.7 min.</p>
     </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#34d399">
-  <div class="inner">
-    <div class="head"><span class="chip">1 &middot; Module 3</span><span class="modname">Data-Backed Hypothesis</span></div>
-    <h2 class="t">🔁 Pre-work · Hypothesis Check (from Modules 1 &amp; 2)</h2>
-    <div class="g2">
-      <div class="stack">
-        <div class="card"><span class="lbl">Role</span>Frontline delivery drivers (40+ stops/day on Android, M2 primary) bridged in M3 with Fleet Coordinators (dispatchers) who run the same daily shift loop.</div>
-        <div class="card"><span class="lbl">Goal</span>Complete all assigned stops and close out daily compliance checks and shift handoff on time inside one reliable system, with zero off-platform workarounds or end-of-shift phone calls.</div>
-      </div>
-      <div class="stack">
-        <div class="card"><span class="lbl">Friction / moment of misery</span>
-          <ul>
-            <li><strong>Drivers:</strong> 3-screen doorstep taps in the rain, ~35% silent POD photo failures, mid-route crashes past 40 stops, and blank offline screens (<code>BUG-2031</code>, <code>BUG-2050</code>, <code>BUG-2055</code>, <code>BUG-2061</code>).</li>
-            <li><strong>Coordinators:</strong> 8–15 min reassignment lag, 20–60 min board lag (<code>BUG-2044</code>, <code>BUG-2072</code>), and heavy post-assignment compliance/handoff workflows.</li>
-          </ul>
-        </div>
-        <div class="card"><span class="lbl">Current workaround</span>
-          <ul>
-            <li>Paper manifests — 5 of 7 drivers (<code>UXR-12</code>)</li>
-            <li>Morning route screenshots (<code>UXR-06</code>)</li>
-            <li>3× photo retakes (<code>UXR-07</code>)</li>
-            <li>A WhatsApp group treated as "the real system" (<code>UXR-02</code>)</li>
-            <li>20-minute end-of-shift reconciliation calls (<code>UXR-03</code>)</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MODULE 2 ============ -->
-<section class="slide cover" style="--col:#22d3ee">
-  <div class="inner">
-    <div class="head"><span class="chip">2 &middot; Module 2</span></div>
-    <div class="num">02</div>
-    <h1>Competitive Analysis &amp; Journey Map</h1>
-    <ul class="agenda">
-      <li>👤 User Problem Framing</li>
-      <li>🛣️ Future-State Journey Summary (Strip &amp; Accelerate)</li>
-      <li>🏆 3 Competitive Advantages Over Manual Workarounds</li>
-    </ul>
-  </div>
-</section>
-
-<section class="slide" style="--col:#22d3ee">
-  <div class="inner">
-    <div class="head"><span class="chip">2 &middot; Module 2</span><span class="modname">Competitive Analysis &amp; Journey Map</span></div>
-    <h2 class="t">👤 User Problem Framing</h2>
-    <div class="g3">
-      <div class="card top"><span class="lbl">Role — Who are you solving for?</span>Frontline regional delivery driver running <strong>40+ stops per shift</strong> on Android mobile devices (<code>UXR-01</code>, <code>UXR-03</code>, <code>UXR-11</code>, <code>UXR-12</code>).</div>
-      <div class="card top"><span class="lbl">Goal — What is this user ultimately trying to achieve?</span>Complete every stop on time and capture clean proof-of-delivery <strong>one-handed</strong>, so dispatch and customers stay updated without extra admin work.</div>
-      <div class="card top"><span class="lbl">Friction — The main barrier (moment of misery) stopping them</span>
-        <p>Standing at a doorstep in the rain tapping through <strong>3 buried screens</strong> (<code>BUG-2055</code>, <code>BUG-2079</code>), while these failures break trust mid-shift:</p>
-        <ul>
-          <li><strong>&gt;40-stop Android crashes</strong> (<code>BUG-2031</code>)</li>
-          <li><strong>Blank offline routes</strong> (<code>BUG-2050</code>)</li>
-          <li><strong>~35% silent POD photo failures</strong> (<code>BUG-2061</code>)</li>
-          <li><strong>8–15 min reroute lag</strong> (<code>BUG-2044</code>)</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#22d3ee">
-  <div class="inner">
-    <div class="head"><span class="chip">2 &middot; Module 2</span><span class="modname">Competitive Analysis &amp; Journey Map</span></div>
-    <div class="g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)">
-      <div class="card">
-        <h3>External tools the user is forced to use</h3>
-        <ul>
-          <li>Printed paper route manifests</li>
-          <li>Morning phone screenshots of the stop list</li>
-          <li>WhatsApp group chats with dispatch</li>
-          <li>Personal phone calls</li>
-          <li>Mental or handwritten notes for closed roads and loading docks</li>
-        </ul>
-      </div>
-      <div>
-        <h3>The process — The 3–5 manual steps they take</h3>
-        <ol class="steps">
-          <li><strong>Prep a backup:</strong> Screenshot the morning stop list on depot Wi-Fi and grab a printed paper manifest before leaving (<code>UXR-06</code>, <code>UXR-12</code>).</li>
-          <li><strong>Monitor WhatsApp:</strong> Watch the WhatsApp group between stops for live reroutes instead of waiting 8–15 min for RouteLogic (<code>UXR-02</code>, <code>BUG-2044</code>).</li>
-          <li><strong>Work around the app:</strong> Text dispatch on WhatsApp or cross off stops on paper at the doorstep whenever 3-screen bloat, offline blanks, or crashes interrupt the shift (<code>UXR-01</code>, <code>UXR-03</code>, <code>UXR-06</code>).</li>
-          <li><strong>Recover lost data:</strong> Retake POD photos up to 3x, or spend 20 minutes on the phone reconstructing lost stops and confirming deliveries (<code>UXR-03</code>, <code>UXR-07</code>, <code>BUG-2061</code>).</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#22d3ee">
-  <div class="inner">
-    <div class="head"><span class="chip">2 &middot; Module 2</span><span class="modname">Competitive Analysis &amp; Journey Map</span></div>
-    <h3>Core frustration — Where the process feels most "broken"</h3>
-    <p class="quote"><strong>Mid-shift trust collapse:</strong> Standing in the rain holding a package, or losing remaining stops after a crash or dead zone, forces drivers to drop RouteLogic and run daily deliveries over WhatsApp, paper, and phone calls.</p>
-    <h3 style="margin-top:26px">The evidence — A quote or behavior from the research</h3>
-    <div class="g3">
-      <div class="card"><strong>5 of 7</strong> focus-group drivers carry paper manifests (<code>UXR-12</code>)</div>
-      <div class="card">Dispatchers call WhatsApp <strong>"the real system"</strong> (<code>UXR-02</code>)</div>
-      <div class="card">Frontline usage sits at <strong>~5%</strong> (<code>UXR-04</code>), putting enterprise renewals at risk (<code>UXR-10</code>)</div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#22d3ee">
-  <div class="inner">
-    <div class="head"><span class="chip">2 &middot; Module 2</span><span class="modname">Competitive Analysis &amp; Journey Map</span></div>
-    <h2 class="t">🛣️ Future-State Journey Summary (Strip &amp; Accelerate)</h2>
-    <div class="g4">
-      <div class="card top">
-        <h3>Shift Start — Depot Launch</h3>
-        <div class="field"><span class="lbl">User Action → Benefit</span>Tap pinned <code>Start Route</code> once → Full 40+ stop manifest caches offline automatically.</div>
-        <div class="field"><span class="lbl">Internal State</span><em>Calm and prepared</em> — trusts the phone will hold the entire route through dead zones.</div>
-        <div class="field"><span class="lbl">Pain Point Addressed</span>Surfaces <code>Start Route</code> from buried menus (<code>BUG-2079</code>, <code>UXR-11</code>) and prevents blank offline stop lists (<code>BUG-2050</code>, <code>UXR-06</code>, <code>UXR-12</code>).</div>
-      </div>
-      <div class="card top">
-        <h3>En Route — Live Reroutes</h3>
-        <div class="field"><span class="lbl">User Action → Benefit</span>Accept instant push reroute in one tap → Route updates with saved dock overrides.</div>
-        <div class="field"><span class="lbl">Internal State</span><em>Focused and synced</em> — stays eyes-on-road without checking chat threads between stops.</div>
-        <div class="field"><span class="lbl">Pain Point Addressed</span>Eliminates 8–15 minute reassignment lag (<code>BUG-2044</code>, <code>UXR-02</code>) and remembers closed roads and loading docks (<code>BUG-2068</code>, <code>UXR-05</code>).</div>
-      </div>
-      <div class="card top">
-        <h3>Doorstep — One-Handed Proof</h3>
-        <div class="field"><span class="lbl">User Action → Benefit</span>Tap <code>Mark Delivered</code> and snap POD → Instant receipt confirms while photo retries in background.</div>
-        <div class="field"><span class="lbl">Internal State</span><em>Confident and fast</em> — finishes doorstep handoff one-handed in seconds, even in rain.</div>
-        <div class="field"><span class="lbl">Pain Point Addressed</span>Replaces 3-screen confirmation clicks (<code>BUG-2055</code>, <code>UXR-01</code>) and stops ~35% silent POD upload failures (<code>BUG-2061</code>, <code>UXR-07</code>).</div>
-      </div>
-      <div class="card top">
-        <h3>Shift Close — Verified Handoff</h3>
-        <div class="field"><span class="lbl">User Action → Benefit</span>Finish final stop on crash-safe app → Dispatch board and enterprise reports update live.</div>
-        <div class="field"><span class="lbl">Internal State</span><em>Relieved and done</em> — clocks out on time with zero end-of-day reconciliation calls.</div>
-        <div class="field"><span class="lbl">Pain Point Addressed</span>Stops mid-route Android crashes past 40 stops (<code>BUG-2031</code>, <code>UXR-03</code>) and 20–60 minute dispatch board lag (<code>BUG-2072</code>, <code>UXR-09</code>, <code>UXR-10</code>).</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#22d3ee">
-  <div class="inner">
-    <div class="head"><span class="chip">2 &middot; Module 2</span><span class="modname">Competitive Analysis &amp; Journey Map</span></div>
-    <h2 class="t">🏆 3 Competitive Advantages Over Manual Workarounds</h2>
-    <div class="g3">
-      <div class="card top"><div class="n">1</div><h3 style="color:var(--fg);text-transform:none;letter-spacing:0;font-size:20px">Zero double-entry, live audit proof</h3><p>One doorstep tap updates dispatchers and enterprise compliance reports automatically — WhatsApp texts and paper lists require manual re-keying and leave audit gaps.</p></div>
-      <div class="card top"><div class="n">2</div><h3 style="color:var(--fg);text-transform:none;letter-spacing:0;font-size:20px">Offline resilience past 40 stops</h3><p>Crash-safe local stop caching and background POD retries survive tunnels and dead zones — morning phone screenshots go stale the instant a dispatcher reroutes a stop.</p></div>
-      <div class="card top"><div class="n">3</div><h3 style="color:var(--fg);text-transform:none;letter-spacing:0;font-size:20px">Frontline speed paired with buyer depth</h3><p>Drivers only see the 5% daily workflow while ops managers keep the deep admin reporting buyers renew for — neither WhatsApp nor leaner rivals deliver both.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#22d3ee">
-  <div class="inner">
-    <div class="head"><span class="chip">2 &middot; Module 2</span><span class="modname">Competitive Analysis &amp; Journey Map</span></div>
-    <figure>
-      <img width="1248" height="722" alt="Screenshot 2026-12-09 at 14 04 57" src="https://github.com/user-attachments/assets/6859cec0-86b8-48eb-9150-0389acc8eb04">
-      <figcaption>Screenshot 2026-12-09 at 14 04 57</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ============ MODULE 4 ============ -->
-<section class="slide cover" style="--col:#60a5fa">
-  <div class="inner">
-    <div class="head"><span class="chip">3 &middot; Module 4</span></div>
-    <div class="num">04</div>
-    <h1>Roadmap, PRD &amp; Prototype</h1>
-    <ul class="agenda">
-      <li>High-level product roadmap</li>
-      <li>Overview</li>
-      <li>Vision</li>
-      <li>Press release</li>
-      <li>Success metrics</li>
-      <li>Must have · Should have · Could have · Won’t have now</li>
-      <li>Stories 1–3</li>
-      <li>Prototype screens</li>
-      <li>Functional requirements</li>
-      <li>Smart behaviors</li>
-      <li>Edge cases</li>
-      <li>Technical constraints and safety</li>
-      <li>Decision log</li>
-      <li>Evaluation criteria</li>
-    </ul>
-  </div>
-</section>
-
-<section class="slide" style="--col:#60a5fa">
-  <div class="inner">
-    <div class="head"><span class="chip">3 &middot; Module 4</span><span class="modname">Roadmap, PRD &amp; Prototype</span></div>
-    <h2 class="t">High-level product roadmap</h2>
-    <figure>
-      <img width="1502" height="717" alt="Screenshot 2026-12-09 at 13 59 20" src="https://github.com/user-attachments/assets/a08c78d7-d7c9-433b-9197-f54895329832">
-      <figcaption>Screenshot 2026-12-09 at 13 59 20</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="slide" style="--col:#60a5fa">
-  <div class="inner">
-    <div class="head"><span class="chip">3 &middot; Module 4</span><span class="modname">Roadmap, PRD &amp; Prototype</span></div>
-    <h2 class="t">Overview</h2>
-    <div class="g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)">
-      <div class="card top"><span class="lbl">Core description</span><p class="big">Let a frontline coordinator open the required checklist from the dispatch workflow, complete and save its items in Velocity, and see when it is ready to submit—without tracking the steps in a spreadsheet.</p></div>
-      <table class="tbl compact">
-        <thead><tr><th style="width:34%">Field</th><th>Detail</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Selected “Now” feature</strong></td><td>B1 · One-Click Compliance Checklist</td></tr>
-          <tr><td><strong>Persona</strong></td><td>Time-pressed fleet coordinator at a regional delivery fleet</td></tr>
-          <tr><td><strong>Moment of misery</strong></td><td>Routine coordination is slowed by administrative complexity, leading coordinators to track or re-enter work outside Velocity.</td></tr>
-          <tr><td><strong>Primary metric</strong></td><td>Daily dispatch workflows completed end-to-end in Velocity</td></tr>
-          <tr><td><strong>Pilot scope</strong></td><td>Four weeks, three accounts</td></tr>
-          <tr><td><strong>Checklist content</strong></td><td>Not provided. Confirm the required items and checklist template with pilot accounts before implementation.</td></tr>
-        </tbody>
+    <div>
+      <h3>What the CSAT heatmap ruled out</h3>
+      <table style="margin-bottom:16px">
+        <tr><th>Feature cluster</th><th>Drivers</th><th>Coordinators</th></tr>
+        <tr><td class="k">Core Dispatch</td><td style="color:#34d399;font-weight:800">4.3</td><td style="color:#34d399;font-weight:800">4.1</td></tr>
+        <tr><td class="k">Compliance</td><td style="color:#fbbf24;font-weight:800">2.8</td><td style="color:#fb7185;font-weight:800">2.2</td></tr>
+        <tr><td class="k">Scheduling</td><td style="color:#fb7185;font-weight:800">1.9</td><td style="color:#fbbf24;font-weight:800">2.6</td></tr>
       </table>
+      <div class="grid g2">
+        <div class="card stat" style="--col:#fb7185;padding:14px 16px"><div class="n" style="font-size:34px">+18 → −12</div><div class="l small">Coordinator NPS</div></div>
+        <div class="card stat" style="--col:#fbbf24;padding:14px 16px"><div class="n" style="font-size:34px">9 → 31<small> min</small></div><div class="l small">Daily workaround time</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot"><span>Key learning: dispatch viewing is liked. The cliff is compliance + handoff, fed by broken driver capture.</span></p>
+</section>
+
+<!-- 7 HYPOTHESIS -->
+<section class="slide" style="--col:#34d399">
+  <div class="kick"><span class="chip">Module 3</span><span class="sub">Hypothesis & success metrics</span></div>
+  <h2>A testable, <em>guarded</em> bet</h2>
+  <p class="quote" style="font-size:17.5px;margin-bottom:22px"><b>I believe</b> eliminating post-assignment compliance and handoff friction for Fleet Coordinators and drivers will replace manual workarounds and stem complexity churn, <b>measured by</b> lifting Shift Handoff completion from 31% to ≥65% and cutting Compliance Check time ≥50% (≤7 min). <b>I will protect</b> Manager Reporting CSAT (≥4.3) and audit completeness (≥99.5%), and decide go/no-go after a 6-week pilot across 6 fleets / 8 depots (≥328 shifts).</p>
+  <table>
+    <tr><th style="width:20%">Type</th><th style="width:36%">Metric</th><th>Baseline → Target</th></tr>
+    <tr><td><span class="tag" style="--tc:#a78bfa">North star</span></td><td class="k">Coordinator NPS & complexity churn</td><td>NPS −12 → ≥+10 · workaround time 31 → ≤15 min/day · churn 4 of 5 → &lt;1 of 5</td></tr>
+    <tr><td><span class="tag" style="--tc:#34d399">Primary</span></td><td class="k">Shift Handoff completion & Compliance Check time</td><td>31% → ≥65% (+34 pts) · 14.6 → ≤7.0 min</td></tr>
+    <tr><td><span class="tag" style="--tc:#fb7185">Guardrails</span></td><td class="k">Manager Reporting CSAT & audit completeness</td><td>Stay ≥4.3 / 5.0 (baseline 4.5) · stay ≥99.5%</td></tr>
+  </table>
+</section>
+
+<!-- 8 ROADMAP -->
+<section class="slide" style="--col:#60a5fa">
+  <div class="kick"><span class="chip">Module 4</span><span class="sub">Roadmap</span></div>
+  <h2 style="margin-bottom:18px">A route-map roadmap: <em>each line ends at its number</em></h2>
+  <table style="margin-bottom:16px">
+    <tr><th style="width:21%">Outcome route</th><th style="width:22%">Now · pilot wks 1–4</th><th style="width:22%">Next · GA wks 5–6+</th><th style="width:17%">Later</th><th>Target</th></tr>
+    <tr><td class="k">R1 · Compliance in minutes</td><td><b>B1</b> One-Click Compliance Checklist</td><td><b>B9</b> Compliance Audit Trail Export</td><td class="muted">No stations planned</td><td><b style="color:#fb923c">≤7.0 min</b><br><span class="small muted">14.6 min today</span></td></tr>
+    <tr><td class="k">R2 · Handoffs that happen</td><td><b style="color:#60a5fa">B3</b> Shift Handoff Wizard<br><b>B5</b> Step Progress Indicator</td><td><b>B2</b> Smart Daily Report Auto-Fill</td><td><b>B4</b> Mobile-First Coordinator Dashboard</td><td><b style="color:#34d399">≥65%</b><br><span class="small muted">31% today</span></td></tr>
+    <tr><td class="k">R3 · Drivers back on the system</td><td><b>T1</b> Driver message log (experiment)</td><td><b>B6</b> Driver Alert Notifications<br><b>B11</b> Offline 1-Tap Delivery Confirmation</td><td><b>B7</b> Contextual AI ETA Display</td><td><b style="color:#a78bfa">≤15 min/day</b><br><span class="small muted">31 min today</span></td></tr>
+  </table>
+  <div class="grid g4" style="gap:12px">
+    <div class="card" style="padding:14px 16px;font-size:14.5px"><h3>Goal</h3>Stop complexity churn: 4 of the last 5 lost accounts left because the product got too complex.</div>
+    <div class="card" style="padding:14px 16px;font-size:14.5px"><h3>Crux</h3>Every stakeholder request shipped, so the Coordinator flow slowed until teams moved to WhatsApp and paper.</div>
+    <div class="card" style="--col:#fb7185;padding:14px 16px;font-size:14.5px"><h3>Hard no</h3>No new manager analytics or training content during the pilot.</div>
+    <div class="card" style="--col:#fb7185;padding:14px 16px;font-size:14.5px"><h3>Cut</h3>B8 Fleet Analytics Manager View and B10 In-App Coordinator Training.</div>
+  </div>
+</section>
+
+<!-- 9 SOLUTION -->
+<section class="slide" style="--col:#60a5fa">
+  <div class="kick"><span class="chip">Module 4</span><span class="sub">PRD · Now feature</span></div>
+  <h2>B3 · Shift Handoff Wizard</h2>
+  <p class="lede" style="margin-bottom:22px">Replace 11.3-minute manual handoffs and WhatsApp threads with an exception-only, async 3-step handoff backed by an immutable audit record. Target: completion 31% → ≥65%, median duration 11.3 → ≤4.5 min.</p>
+  <div class="grid g2" style="gap:22px">
+    <div>
+      <h3>Finalized must-haves</h3>
+      <ol class="steps">
+        <li><b>Auto-populated snapshot:</b> all 18 routes pulled from live route & compliance feeds, zero re-keying</li>
+        <li><b>Exception triage + Audit Guard:</b> each critical hold needs an action note and Carry Over / Escalate; no verbal clearing</li>
+        <li><b>Async sign-off:</b> pre-selects the rostered Shift B lead and locks an immutable, timestamped waybill</li>
+        <li><b>Guided 3-step flow:</b> inline validation, jump links, append-only addenda</li>
+      </ol>
+    </div>
+    <div>
+      <h3 style="--col:#fb7185;color:#fb7185">Deliberately won’t</h3>
+      <div class="card" style="--col:#fb7185;margin-bottom:12px"><b>Live 2-way acceptance & chat.</b> <span class="muted">Shift changeovers rarely overlap cleanly, so waiting for Shift B blocks completion and pushes coordinators back to WhatsApp.</span></div>
+      <div class="card" style="--col:#fb7185"><b>AI-written shift summaries.</b> <span class="muted">They risk hallucinating compliance clearances and would weaken the ≥99.5% audit guardrail.</span></div>
+      <p class="small muted" style="margin-top:12px">Roadmap neighbours: B1 One-Click Compliance Checklist and B5 Step Progress bundle in at GA once B3 clears the gate.</p>
     </div>
   </div>
 </section>
 
+<!-- 10 PROTOTYPE -->
 <section class="slide" style="--col:#60a5fa">
-  <div class="inner">
-    <div class="head"><span class="chip">3 &middot; Module 4</span><span class="modname">Roadmap, PRD &amp; Prototype</span></div>
-    <h2 class="t">Vision</h2>
-    <p class="quote">Give time-pressed fleet coordinators a fast, reliable way to complete compliance checks inside the dispatch workflow instead of using spreadsheet workarounds.</p>
-    <h3 style="margin-top:28px">Press release</h3>
-    <div class="card">
-      <p>Today, frontline fleet coordinators lose time navigating Velocity’s administrative complexity and often track required compliance work outside the product. The One-Click Compliance Checklist brings the agreed checklist into the dispatch workflow, lets coordinators complete and save required items, and prevents an incomplete submission.</p>
-      <p>The prototype demonstrates a pilot-ready experience for three fleet accounts. By keeping coordinators in Velocity and making remaining work visible, the feature aims to reduce administrative friction and support the product hypothesis of a 20% increase in end-to-end daily dispatch workflows—without weakening dispatch accuracy or on-time performance.</p>
+  <div class="kick"><span class="chip">Module 4</span><span class="sub">Interactive prototype</span></div>
+  <h2>Three screens, <em>one handoff</em></h2>
+  <div class="grid g3" style="gap:18px">
+    <div class="card t"><div class="n" style="font-size:13px;font-weight:900;color:var(--col);letter-spacing:.1em;margin-bottom:6px">SCREEN 1</div><h3 style="color:#fff;text-transform:none;letter-spacing:0;font-size:20px">Dispatch board</h3><p class="muted">The shift snapshot is already loaded from live feeds: 15 routes cleared, 2 critical holds, 1 advisory. A fleet-composition bar shows the split, and one primary CTA starts the handoff.</p></div>
+    <div class="card t"><div class="n" style="font-size:13px;font-weight:900;color:var(--col);letter-spacing:.1em;margin-bottom:6px">SCREEN 2</div><h3 style="color:#fff;text-transform:none;letter-spacing:0;font-size:20px">Exception triage & sign-off</h3><p class="muted">Cleared routes collapse; only exceptions need attention. Each critical hold needs an action note and Carry Over / Escalate, Audit Guard blocks verbal clearing, and the Shift B lead is pre-selected.</p></div>
+    <div class="card t"><div class="n" style="font-size:13px;font-weight:900;color:var(--col);letter-spacing:.1em;margin-bottom:6px">SCREEN 3</div><h3 style="color:#fff;text-transform:none;letter-spacing:0;font-size:20px">Signed handoff record</h3><p class="muted">A locked audit ID and timestamp, recorded exception decisions, the handoff queued for Shift B's 14:00 banner, and append-only addenda for late updates.</p></div>
+  </div>
+  <p class="muted" style="margin-top:18px">Three test scenarios built in: <b style="color:#fff">3 exceptions</b> (default), <b style="color:#fff">All clear (0)</b> for 1-click sign-off, and <b style="color:#fff">Stale sync (22 min)</b>.</p>
+  <p class="foot"><span>Live prototype: justynaszczepankowska.github.io/pm-final-project/04-roadmap/prototype.html</span></p>
+</section>
+
+<!-- 11 PROTOTYPE GAPS -->
+<section class="slide" style="--col:#60a5fa">
+  <div class="kick"><span class="chip">Module 4</span><span class="sub">PRD sprint</span></div>
+  <h2>What building the prototype <em>caught in the PRD</em></h2>
+  <div class="grid g3" style="gap:18px">
+    <div class="card t"><h3>1 · Resolution vs. Audit Guard</h3><p>The PRD allowed closing items before sign-off while the guard forbade clearing unverified holds.</p><p style="margin:0"><b>Fix:</b> unverified compliance/POD holds can only be Carried Over or Escalated.</p></div>
+    <div class="card t"><h3>2 · Stale sync (&gt;15 min)</h3><p>There was no rule for whether stale feeds invalidate auto-clearance.</p><p style="margin:0"><b>Fix:</b> pause auto-clearance and stamp a stale-sync warning onto the locked record.</p></div>
+    <div class="card t"><h3>3 · After sign-off & 1-click</h3><p>Screen 1 could re-open a signed handoff, and 0-exception shifts still needed extra clicks.</p><p style="margin:0"><b>Fix:</b> lock it to “View handoff receipt” and pre-select the rostered Shift B lead.</p></div>
+  </div>
+</section>
+
+<!-- 12 EXPERIMENT -->
+<section class="slide" style="--col:#3b82f6">
+  <div class="kick"><span class="chip">Module 5</span><span class="sub">Experimentation plan</span></div>
+  <h2>A 28-day <em>depot-cluster A/B test</em></h2>
+  <div class="grid g4" style="margin-bottom:20px">
+    <div class="card t stat"><div class="n" style="font-size:40px">8</div><div class="l">depots across 6 fleets · 4 Control vs. 4 Variant</div></div>
+    <div class="card t stat"><div class="n" style="font-size:40px">≥328</div><div class="l">shifts (≥164 per arm, ~1.5× cluster design effect)</div></div>
+    <div class="card t stat"><div class="n" style="font-size:40px">+19<small> pts</small></div><div class="l">MDE: 31% → ≥50% viability floor, 80% power, p &lt; 0.05</div></div>
+    <div class="card t stat"><div class="n" style="font-size:40px">28<small> days</small></div><div class="l">4 full weekly shift cycles, weeks 1–4 of the pilot</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card t" style="--col:#94a3b8"><h3>🅰️ Control</h3>Current post-assignment flow: compliance checks (14.6 min) then an unguided handoff (11.3 min median). 69% abandon to WhatsApp and phone reconciliation.</div>
+    <div class="card t"><h3>🅱️ Variant</h3>B3 · Shift Handoff Wizard on the existing live route & compliance feed. Everything else held constant: Dispatch Board, compliance UI, driver app, Manager Reporting, CS cadence, schedules. B1 & B5 held out to isolate B3.</div>
+  </div>
+  <p class="foot"><span>Randomised by depot so Shift A and Shift B leads at one site never land in different arms.</span></p>
+</section>
+
+<!-- 13 DECISION RULES -->
+<section class="slide" style="--col:#3b82f6">
+  <div class="kick"><span class="chip">Module 5</span><span class="sub">Shipping criteria</span></div>
+  <h2>Decision rules, <em>set before launch</em></h2>
+  <div class="rule ok"><span class="ic">✅</span><div><b>Ship (Tier M GA):</b> completion reaches <b>≥65%</b> (+34 pts) with median duration trending to <b>≤4.5 min</b> at p &lt; 0.05, <b>and</b> audit completeness stays <b>≥99.5%</b>, <b>and</b> Manager Reporting CSAT stays <b>≥4.3</b>.</div></div>
+  <div class="rule it"><span class="ic">🔁</span><div><b>Iterate:</b> significant lift landing <b>50–64%</b>, <b>or</b> Dispatch Board CTA clicks <b>&gt;70%</b> with <b>&gt;35%</b> drop-off on Screen 2: refine Audit Guard copy, quick-note chips or stale-sync latency before GA.</div></div>
+  <div class="rule no"><span class="ic">❌</span><div><b>Kill / pivot:</b> completion stays <b>&lt;50%</b> at Day 28, <b>or</b> either guardrail breaches: halt and fix upstream driver capture first (B11 Offline 1-Tap Confirmation, B6 Driver Alerts).</div></div>
+  <div class="card" style="margin-top:6px;border-style:dashed"><b>🚫 No peeking:</b> the primary readout is locked to Day 28. Only automated guardrail circuit-breakers (audit &lt;99.5% or a critical sync outage) are watched continuously.</div>
+</section>
+
+<!-- 14 GTM -->
+<section class="slide" style="--col:#818cf8">
+  <div class="kick"><span class="chip">Module 6</span><span class="sub">Go-to-market</span></div>
+  <h2>Tier M launch: <em>convert habits, not build awareness</em></h2>
+  <div class="grid g3" style="margin-bottom:18px">
+    <div class="card t"><h3>Goal · Engagement</h3>91% of coordinators open the Dispatch Board daily, yet only 31% finish a handoff. The job is moving them from WhatsApp into the product.</div>
+    <div class="card t"><h3>Primary audience</h3>Fleet Coordinators (Shift A & B leads) who assign routes in RouteLogic (71%) but drop off before handoff.</div>
+    <div class="card t"><h3>Champions & buyers</h3>Fleet Ops Managers and CSMs at renewal-sensitive accounts, who need proof their 4.5 / 5.0 reporting is untouched.</div>
+  </div>
+  <h3>Top 3 channels · $0 paid media</h3>
+  <div class="grid g3">
+    <div class="card"><span class="tag" style="--tc:#34d399">Owned</span><p style="margin-top:8px"><b>In-app Dispatch Board prompt</b> at the exact changeover moment people switch to WhatsApp.</p></div>
+    <div class="card"><span class="tag" style="--tc:#34d399">Owned</span><p style="margin-top:8px"><b>CSM rollout kit & Ops Manager email</b> with pilot proof, ahead of go-live at renewal accounts.</p></div>
+    <div class="card"><span class="tag" style="--tc:#fbbf24">Earned</span><p style="margin-top:8px"><b>Pilot-depot peer champions</b> sharing 11.3 → ≤4.5 min results in Ops roundtables and QBRs.</p></div>
+  </div>
+</section>
+
+<!-- 15 GTM EXECUTION -->
+<section class="slide" style="--col:#818cf8">
+  <div class="kick"><span class="chip">Module 6</span><span class="sub">Execution plan</span></div>
+  <h2>Timeline, owners and <em>assets</em></h2>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr;gap:28px">
+    <div>
+      <h3>Phased timeline</h3>
+      <div class="phase"><b>Weeks 1–4 · Pilot / beta</b>8 depots, 6 fleets, 4 vs. 4, ≥328 shifts. Validate ≥65% and ≥99.5% audit completeness; collect champion quotes and edge-case FAQs.</div>
+      <div class="phase"><b>Weeks 5–6 · Launch moment</b>Feature-flag GA; in-app prompt live; CS sends Ops Manager emails and QBR briefs; Support briefed before Day 1.</div>
+      <div class="phase"><b>Weeks 7–10 · Post-launch</b>Weekly cohort reviews (completion, duration, Screen 2 drop-off, guardrails) by veteran vs. new coordinators; formal Day 30 decision.</div>
     </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#60a5fa">
-  <div class="inner">
-    <div class="head"><span class="chip">3 &middot; Module 4</span><span class="modname">Roadmap, PRD &amp; Prototype</span></div>
-    <h2 class="t">Success metrics</h2>
-    <table class="tbl">
-      <thead><tr><th style="width:18%">Type</th><th style="width:40%">Metric</th><th>Target / interpretation</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Primary</strong></td><td>Daily dispatch workflows completed end-to-end in Velocity</td><td>Target a <strong>20% relative increase</strong> over the validated pilot baseline.</td></tr>
-        <tr><td><strong>Leading indicator</strong></td><td>Median completion time for the selected workflow</td><td>Target a <strong>20% decrease</strong> from baseline.</td></tr>
-        <tr><td><strong>Guardrail</strong></td><td>On-time dispatch and workflow error/rework rates</td><td>No material deterioration versus baseline.</td></tr>
-      </tbody>
-    </table>
-    <p class="note" style="margin-top:18px">The 20% targets are hypotheses to validate against a defined baseline, not established results.</p>
-  </div>
-</section>
-
-<section class="slide" style="--col:#60a5fa">
-  <div class="inner">
-    <div class="head"><span class="chip">3 &middot; Module 4</span><span class="modname">Roadmap, PRD &amp; Prototype</span></div>
-    <div class="g4" style="font-size:14px">
-      <div class="card top" style="--col:#34d399"><h3>Must have</h3>
-        <ul>
-          <li>Provide one agreed, account-appropriate checklist template for the pilot.</li>
-          <li>Let the coordinator open the checklist from the relevant dispatch workflow with one clear action.</li>
-          <li>Show each required item and whether it is complete.</li>
-          <li>Let coordinators complete required items and save progress so they can resume.</li>
-          <li>Prevent submission as complete when required items are missing.</li>
-          <li>Clearly identify the remaining required items.</li>
-          <li>Confirm when the checklist is complete and the dispatch workflow is submitted.</li>
-        </ul>
-      </div>
-      <div class="card top" style="--col:#60a5fa"><h3>Should have</h3>
-        <ul>
-          <li>Show checklist progress in the existing step progress indicator.</li>
-          <li>Allow coordinators to correct an item before submission.</li>
-          <li>Capture basic usage events:
-            <ul>
-              <li>Checklist opened</li>
-              <li>Checklist completed</li>
-              <li>Workflow submitted</li>
-            </ul>
-          </li>
-          <li>Provide a simple fallback or support path if an item is unclear or cannot be completed.</li>
-        </ul>
-      </div>
-      <div class="card top" style="--col:#fbbf24"><h3>Could have</h3>
-        <ul>
-          <li>Suggest checklist items using existing dispatch data, with coordinator review.</li>
-          <li>Support multiple checklist templates for different account workflows.</li>
-          <li>Improve visual polish and mobile usability beyond what is necessary for the pilot.</li>
-        </ul>
-      </div>
-      <div class="card top" style="--col:#fb7185"><h3>Won’t have now</h3>
-        <ul>
-          <li>Automatically make compliance or dispatch decisions.</li>
-          <li>AI-generated checklists or automatic completion of compliance items.</li>
-          <li>Custom checklist builders or broad template management.</li>
-          <li>Audit-trail export, advanced reporting, or historical compliance analytics.</li>
-          <li>Integrations, a full mobile-first dashboard, or in-app coordinator training.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#60a5fa">
-  <div class="inner">
-    <div class="head"><span class="chip">3 &middot; Module 4</span><span class="modname">Roadmap, PRD &amp; Prototype</span></div>
-    <div class="g3" style="font-size:15px">
-      <div class="card top">
-        <h3>Story 1: Open the checklist from dispatch</h3>
-        <p><strong>As a</strong> time-pressed fleet coordinator,<br><strong>I want</strong> to open the compliance checklist directly from my dispatch workflow,<br><strong>so that</strong> I do not have to find a separate form or track compliance in a spreadsheet.</p>
-        <span class="lbl">Acceptance criteria</span>
-        <ul>
-          <li>A single <strong>“Compliance Checklist”</strong> entry action is visible in the workflow.</li>
-          <li>Selecting it opens exactly one pilot-approved checklist.</li>
-          <li>No login or external lookup is required.</li>
-        </ul>
-      </div>
-      <div class="card top">
-        <h3>Story 2: Complete and save required items</h3>
-        <p><strong>As a</strong> time-pressed fleet coordinator,<br><strong>I want</strong> to complete and save required checklist items,<br><strong>so that</strong> I can resume the same workflow if I am interrupted.</p>
-        <span class="lbl">Acceptance criteria</span>
-        <ul>
-          <li>Every item can be marked complete or incomplete.</li>
-          <li>Saved progress remains available after leaving and reopening the checklist within the prototype session.</li>
-          <li>The remaining-item count updates immediately.</li>
-        </ul>
-      </div>
-      <div class="card top">
-        <h3>Story 3: Submit only when requirements are complete</h3>
-        <p><strong>As a</strong> time-pressed fleet coordinator,<br><strong>I want</strong> submission to be blocked until every required item is complete,<br><strong>so that</strong> I can file the daily report confidently and without compliance omissions.</p>
-        <span class="lbl">Acceptance criteria</span>
-        <ul>
-          <li>An incomplete checklist shows exactly which items remain.</li>
-          <li>A complete checklist shows a confirmation.</li>
-          <li>The prototype makes no compliance or dispatch decisions.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#60a5fa">
-  <div class="inner">
-    <div class="head"><span class="chip">3 &middot; Module 4</span><span class="modname">Roadmap, PRD &amp; Prototype</span></div>
-    <h2 class="t">Prototype screens</h2>
-    <p class="lede" style="margin-bottom:22px">Build <strong>exactly three screens</strong>.</p>
-    <div class="g3" style="font-size:15px">
-      <div class="card top"><div class="n">SCREEN 1</div><h3>Entry point — Dispatch Workflow</h3>
-        <ul>
-          <li><strong>“Compliance Checklist”</strong> primary button</li>
-          <li>Checklist status label: <strong>Not started</strong>, <strong>In progress</strong>, or <strong>Complete</strong></li>
-          <li>Completed-item count (for example, “2 of 5 complete”)</li>
-          <li>Existing workflow step context</li>
-          <li><strong>“Continue workflow”</strong> secondary action</li>
-        </ul>
-      </div>
-      <div class="card top"><div class="n">SCREEN 2</div><h3>Feature core — Compliance Checklist</h3>
-        <ul>
-          <li>Pilot-approved checklist title</li>
-          <li>Required-item list with checkboxes</li>
-          <li>Progress indicator</li>
-          <li><strong>“Remaining: X”</strong> text</li>
-          <li><strong>“Save &amp; exit”</strong> button</li>
-          <li><strong>“Submit checklist”</strong> button, disabled until all required items are complete</li>
-          <li>Clear inline message listing or highlighting incomplete items</li>
-        </ul>
-      </div>
-      <div class="card top"><div class="n">SCREEN 3</div><h3>Success / Confirmation</h3>
-        <ul>
-          <li><strong>“Checklist complete”</strong> confirmation</li>
-          <li>Date and time, or a prototype placeholder</li>
-          <li>Checklist summary</li>
-          <li>Complete-item count</li>
-          <li><strong>“Return to dispatch”</strong> primary button</li>
-          <li><strong>“Daily report ready”</strong> status</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#60a5fa">
-  <div class="inner">
-    <div class="head"><span class="chip">3 &middot; Module 4</span><span class="modname">Roadmap, PRD &amp; Prototype</span></div>
-    <h2 class="t">Functional requirements</h2>
-    <div class="card" style="font-size:17px">
-      <ul>
-        <li>Load one agreed pilot checklist template at the start of a session.</li>
-        <li>The entry-point button opens the checklist for the active dispatch workflow.</li>
-        <li>Required items have clear complete/incomplete states.</li>
-        <li>Checklist state persists while navigating between the three screens using React <code>useState</code> only.</li>
-        <li>Coordinators can mark items complete or incomplete.</li>
-        <li>Submission is disabled until all required items are complete.</li>
-        <li>Completing every item displays a confirmation and updates the entry-point status to <strong>Complete</strong>.</li>
-        <li>Returning to an incomplete checklist restores the saved item states and remaining count.</li>
+    <div>
+      <h3>Owners</h3>
+      <ul class="small" style="margin-bottom:16px">
+        <li><b>PM (Justyna):</b> GTM plan, launch gates, KPI dashboard</li>
+        <li><b>CS Lead:</b> account rollout, emails, QBR briefs, champions</li>
+        <li><b>Designer:</b> in-app banner, desk card, 90-sec demo</li>
+        <li><b>Eng Lead:</b> feature flags, funnel telemetry, stale-sync alerts</li>
+        <li><b>Support Lead:</b> Audit Guard FAQ, launch-week triage</li>
       </ul>
+      <h3>Assets</h3>
+      <p class="small muted">90-sec walkthrough from the live prototype · 1-page Shift Lead desk card · QBR proof one-pager · CS & Support FAQ · in-app release note. Gap flagged: no video producer, so Design + CS record the demo.</p>
     </div>
   </div>
 </section>
 
-<section class="slide" style="--col:#60a5fa">
-  <div class="inner">
-    <div class="head"><span class="chip">3 &middot; Module 4</span><span class="modname">Roadmap, PRD &amp; Prototype</span></div>
-    <h2 class="t">Smart behaviors</h2>
-    <table class="tbl compact">
-      <thead><tr><th style="width:42%">Situation</th><th>Expected outcome</th></tr></thead>
-      <tbody>
-        <tr><td>Coordinator opens an untouched checklist</td><td>Show all required items unchecked and status <strong>Not started</strong>.</td></tr>
-        <tr><td>Coordinator completes at least one item</td><td>Update progress and set status to <strong>In progress</strong>.</td></tr>
-        <tr><td>Coordinator selects <strong>“Save &amp; exit”</strong></td><td>Preserve item states and return to the dispatch workflow.</td></tr>
-        <tr><td>Coordinator reopens an incomplete checklist</td><td>Restore saved states and show the remaining-item count.</td></tr>
-        <tr><td>A required item is unchecked</td><td>Keep <strong>“Submit checklist”</strong> disabled and identify the item.</td></tr>
-        <tr><td>All required items are checked</td><td>Enable submission and show <strong>“All required items complete.”</strong></td></tr>
-        <tr><td>Coordinator submits a complete checklist</td><td>Display the confirmation screen and mark the workflow checklist <strong>Complete</strong>.</td></tr>
-        <tr><td>Coordinator attempts to confirm with incomplete items</td><td>Do not submit; retain checklist state and show an incomplete-state message.</td></tr>
-        <tr><td>Checklist state is missing or corrupted in prototype memory</td><td>Reset to the agreed default checklist with all items incomplete and status <strong>Not started</strong>. Never infer or fabricate completion.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="slide" style="--col:#60a5fa">
-  <div class="inner">
-    <div class="head"><span class="chip">3 &middot; Module 4</span><span class="modname">Roadmap, PRD &amp; Prototype</span></div>
-    <div class="g2">
-      <div class="card top"><h3>Edge cases</h3>
-        <ul>
-          <li>Coordinator leaves and reopens an incomplete checklist: restore saved progress.</li>
-          <li>Coordinator marks a required item complete, then reverses it: submission becomes disabled again.</li>
-          <li>Coordinator attempts to submit while an item remains: block submission and highlight the remaining item.</li>
-          <li>No checklist state exists: initialize one agreed template with all items incomplete.</li>
-          <li>Coordinator enters from an existing workflow: reflect that workflow’s checklist status.</li>
-          <li>No page reload or persistence beyond React memory is required.</li>
-        </ul>
-      </div>
-      <div class="card top" style="--col:#fb7185"><h3>Technical constraints and safety</h3>
-        <ul>
-          <li>No external APIs or network requests.</li>
-          <li>No authentication or login.</li>
-          <li>Use React <code>useState</code> only for state management.</li>
-          <li>Use static pilot data; do not generate checklist content dynamically.</li>
-          <li>Do not use AI to complete, validate, or invent compliance items.</li>
-          <li>Keep the implementation to exactly three screens.</li>
-          <li>Do not build an audit system or export feature.</li>
-          <li>Never mark an item complete, imply compliance, or infer a successful dispatch unless the coordinator has interacted with that item or the user explicitly set it in the demo state.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#60a5fa">
-  <div class="inner">
-    <div class="head"><span class="chip">3 &middot; Module 4</span><span class="modname">Roadmap, PRD &amp; Prototype</span></div>
-    <div class="g2">
-      <div class="card top"><h3>Decision log</h3>
-        <ul>
-          <li><strong>Protect the 20% primary-metric hypothesis:</strong> Keep the checklist inside the dispatch workflow instead of isolating it as a separate administrative screen.</li>
-          <li><strong>Protect first-sprint scope:</strong> Exclude template customization and AI automation because they do not prove whether an in-product checklist improves end-to-end dispatch completion.</li>
-        </ul>
-      </div>
-      <div class="card top"><h3>Evaluation criteria</h3>
-        <ul>
-          <li><strong>Checklist accuracy:</strong> 100% of required-item states match the user’s direct selections; no fabricated completions or premature submissions.</li>
-          <li><strong>Time on task:</strong> In three pilot usability sessions, coordinators complete the core checklist and return to the dispatch workflow in <strong>60 seconds or less</strong>, measured after the baseline workflow position is established.</li>
-          <li><strong>Safety trigger:</strong> 100% of incomplete-submission attempts are blocked and identify at least one remaining required item; zero false-success confirmations are acceptable.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MODULE 5 ============ -->
-<section class="slide cover" style="--col:#3b82f6">
-  <div class="inner">
-    <div class="head"><span class="chip">4 &middot; Module 5</span></div>
-    <div class="num">05</div>
-    <h1>Experimentation Plan</h1>
-    <ul class="agenda">
-      <li>🧪 Overview — Unified Pilot Charter</li>
-      <li>⚙️ Parameters</li>
-      <li>🅰️ Control (4 Depots)</li>
-      <li>🅱️ Variant (4 Depots)</li>
-      <li>🔒 Held Constant (Isolation Check)</li>
-      <li>💡 Hypothesis</li>
-      <li>🚦 Unified Shipping Criteria &amp; Decision Rule (aligned with M3 &amp; M6)</li>
-    </ul>
-  </div>
-</section>
-
-<section class="slide" style="--col:#3b82f6">
-  <div class="inner">
-    <div class="head"><span class="chip">4 &middot; Module 5</span><span class="modname">Experimentation Plan</span></div>
-    <h2 class="t">🧪 Overview — Unified Pilot Charter</h2>
-    <p class="big">Before committing Next-lane engineering (<strong>B6, B11, B9, B2</strong>), we run a <strong>28-day depot-cluster A/B test</strong> across <strong>8 enterprise depots</strong> (6 regional fleet accounts, <strong>4 Control vs. 4 Variant</strong>) — forming <strong>Weeks 1–4</strong> of the 6-week pilot charter from Module 3 (Weeks 5–6 cover readout, champion packaging, and Tier M GA activation).</p>
-    <div class="card top" style="margin-top:18px"><p><strong>Why cluster randomization:</strong> Randomizing at the depot level prevents Shift A and Shift B leads at the same site from landing in different arms. To account for intra-depot correlation, we size for <strong>≥164 shifts per arm (≥328 shifts total)</strong> — absorbing a <strong>~1.5× cluster design effect</strong> above the unclustered requirement (105 shifts/arm) to detect our <strong>+19 pt minimum viability floor (31% → ≥50%)</strong> at 80% power (p &lt; 0.05) with cluster-adjusted standard errors.</p></div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#3b82f6">
-  <div class="inner">
-    <div class="head"><span class="chip">4 &middot; Module 5</span><span class="modname">Experimentation Plan</span></div>
-    <h2 class="t">⚙️ Parameters</h2>
-    <table class="tbl compact" style="font-size:14px">
-      <thead><tr><th style="width:26%">Parameter</th><th>Decision</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Feature under test</strong></td><td><strong>B3 · Shift Handoff Wizard</strong> (async 3-step exception-only handoff with Audit Guard &amp; immutable waybill receipt)</td></tr>
-        <tr><td><strong>Persona</strong></td><td>Fleet Coordinators (Shift A &amp; Shift B dispatch leads) at regional enterprise logistics fleets (40+ stops/day)</td></tr>
-        <tr><td><strong>Expected outcome</strong></td><td>Coordinators complete shift handoffs inside RouteLogic rather than abandoning to WhatsApp threads and 20-minute phone reconciliations</td></tr>
-        <tr><td><strong>Primary success metric</strong></td><td>Shift Handoff completion rate (% of shifts with a completed, signed in-app handoff before shift close)</td></tr>
-        <tr><td><strong>Baseline rate</strong></td><td><strong>31%</strong> of shifts completed in-app (69% abandon after route assignment; median duration 11.3 min vs. 4.5 min benchmark)</td></tr>
-        <tr><td><strong>Guardrail metric</strong></td><td>Compliance audit record completeness (zero unverified holds verbally bypassed)</td></tr>
-        <tr><td><strong>Guardrail boundary</strong></td><td>Must not drop below <strong>99.5%</strong> (max −0.5 pt drop from ~100% baseline)</td></tr>
-        <tr><td><strong>Second guardrail</strong></td><td>Manager Financial Reporting CSAT — must stay <strong>≥4.3 / 5.0</strong> (baseline 4.5 / 5.0; max −0.2 pt drop)</td></tr>
-        <tr><td><strong>Minimum Detectable Effect (MDE)</strong></td><td><strong>+19 percentage points</strong> (31% → ≥50% unified viability floor aligned with M3 kill gate; GA scale target remains ≥65%)</td></tr>
-        <tr><td><strong>Sample size per arm</strong></td><td><strong>≥164 shifts per arm</strong> (≥328 shifts total across 8 depots: 4 Control vs. 4 Variant; cluster-adjusted SEs at 80% power, p &lt; 0.05)</td></tr>
-        <tr><td><strong>Traffic split</strong></td><td><strong>50 / 50</strong> randomized by depot cluster (4 Control depots / 4 Variant depots across 6 fleet accounts)</td></tr>
-        <tr><td><strong>Test duration</strong></td><td><strong>28 days</strong> (4 full weekly shift cycles) inside the 6-week pilot window — covers weekday spikes, weekend rotations, and shift handovers</td></tr>
-        <tr><td><strong>Significance threshold</strong></td><td><strong>p &lt; 0.05</strong> (95% confidence, cluster-adjusted)</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="slide" style="--col:#3b82f6">
-  <div class="inner">
-    <div class="head"><span class="chip">4 &middot; Module 5</span><span class="modname">Experimentation Plan</span></div>
-    <div class="g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)">
-      <div class="card top" style="--col:#94a3b8">
-        <h3>🅰️ Control (4 Depots)</h3>
-        <p>Current RouteLogic post-assignment workflow. After assigning routes (<strong>71%</strong>), Fleet Coordinators complete existing compliance checks (<strong>14.6 min</strong> vs. 3.0 min benchmark) and attempt an unguided shift handoff (<strong>11.3 min</strong> median) — resulting in <strong>69% abandonment</strong> and heavy reliance on WhatsApp groups ("the real system") and 20-minute phone reconciliations (<strong>31 min/day</strong> of manual workarounds).</p>
-      </div>
-      <div class="card top">
-        <h3>🅱️ Variant (4 Depots)</h3>
-        <p><strong>B3 · Shift Handoff Wizard</strong> running directly on the existing live route and compliance API feed (3-screen clickable workflow):</p>
-        <ol class="steps" style="font-size:14.5px;margin:0">
-          <li><strong>Dispatch Board Entry:</strong> Shift changeover stage with proportional fleet-composition bar (cleared / critical holds / advisory) and a single primary handoff CTA that locks to <code>View handoff receipt</code> post-sign-off.</li>
-          <li><strong>Exception Triage &amp; Sign-Off Workbench:</strong>
-            <ul style="margin-top:6px">
-              <li>Auto-populated 18-route snapshot with cleared routes collapsed</li>
-              <li>Exception-only ledger requiring an action note (≥8 chars) and a <strong>Carry Over / Escalate</strong> decision per critical hold</li>
-              <li><strong>Audit Guard</strong> blocking verbal resolution of unverified compliance/POD holds</li>
-              <li>Stale-sync (&gt;15 min) warning state</li>
-              <li>Roster-preselected Shift B lead</li>
-            </ul>
-          </li>
-          <li style="margin-bottom:0"><strong>Signed Handoff Record (Waybill Receipt):</strong> One-way async sign-off generating an immutable timestamped audit seal, recorded exception decisions, and append-only post-sign-off addenda (no live 2-way chat required).</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#3b82f6">
-  <div class="inner">
-    <div class="head"><span class="chip">4 &middot; Module 5</span><span class="modname">Experimentation Plan</span></div>
-    <h2 class="t">🔒 Held Constant (Isolation Check)</h2>
-    <p class="big">B3 runs standalone on the existing compliance API feed — both Control and Variant depots run the exact same:</p>
-    <div class="g3" style="margin:18px 0 22px">
-      <div class="card">Dispatch Board version</div>
-      <div class="card">Existing compliance UI</div>
-      <div class="card">Driver mobile app</div>
-      <div class="card">Manager Financial Reporting module</div>
-      <div class="card">CS support cadence</div>
-      <div class="card">Shift schedules</div>
-    </div>
-    <p class="callout">Holding <strong>B1 (One-Click Compliance UI)</strong> and <strong>B5 (Step Progress)</strong> out of the 28-day test isolates B3's standalone handoff impact cleanly; B1 and B5 bundle into full rollout once B3 clears the gate to cut upstream compliance time (<strong>14.6 min → ≤7.0 min</strong>).</p>
-  </div>
-</section>
-
-<section class="slide" style="--col:#3b82f6">
-  <div class="inner">
-    <div class="head"><span class="chip">4 &middot; Module 5</span><span class="modname">Experimentation Plan</span></div>
-    <h2 class="t">🚦 Unified Shipping Criteria &amp; Decision Rule (aligned with M3 &amp; M6)</h2>
-    <div class="rules">
-      <div class="rule ok"><div class="ic">✅</div><div><strong>Ship (Proceed to Tier M GA):</strong> Shift Handoff completion reaches <strong>≥65%</strong> (<code>+34 pts</code>) with median duration trending toward <strong>≤4.5 min</strong> at p &lt; 0.05 (cluster-adjusted) <strong>AND</strong> Compliance audit completeness stays <strong>≥99.5%</strong> <strong>AND</strong> Manager Financial Reporting CSAT stays <strong>≥4.3 / 5.0</strong> after 28 days.</div></div>
-      <div class="rule it"><div class="ic">🔁</div><div><strong>Iterate:</strong> Statistically significant lift landing <strong>50%–64%</strong> (<code>+19 to +33 pts</code>), <strong>OR</strong> high Dispatch Board CTA clicks (<code>&gt;70%</code>) paired with <code>&gt;35%</code> Screen 2 (Exception Triage) drop-off — refine Audit Guard copy, quick-note chips, or stale-sync (<code>&gt;15 min</code>) latency before GA.</div></div>
-      <div class="rule no"><div class="ic">❌</div><div><strong>Kill / Pivot:</strong> Completion stays <strong>&lt;50%</strong> after Day 28 (exact match to M3 kill gate), <strong>OR</strong> either guardrail breaches its floor (<code>&lt;99.5%</code> audit completeness or <code>&lt;4.3</code> Manager CSAT) — halt rollout and pivot to fixing upstream driver capture reliability (<code>B11</code> / <code>B6</code>) first.</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MODULE 6 ============ -->
-<section class="slide cover" style="--col:#818cf8">
-  <div class="inner">
-    <div class="head"><span class="chip">5 &middot; Module 6</span></div>
-    <div class="num">06</div>
-    <h1>GTM Launch Plan &amp; Success Dashboard</h1>
-    <ul class="agenda">
-      <li>GTM Strategy &amp; Success Dashboard</li>
-      <li>Goal &amp; audience</li>
-      <li>Launch tier</li>
-      <li>Channels</li>
-      <li>Enablement &amp; assets</li>
-      <li>Ownership, budget &amp; timeline</li>
-      <li>Success metrics</li>
-    </ul>
-  </div>
-</section>
-
+<!-- 16 DASHBOARD -->
 <section class="slide" style="--col:#818cf8">
-  <div class="inner">
-    <div class="head"><span class="chip">5 &middot; Module 6</span><span class="modname">GTM Launch Plan &amp; Success Dashboard</span></div>
-    <h2 class="t">GTM Strategy &amp; Success Dashboard</h2>
-    <p class="lede" style="margin-bottom:22px">GTM Launch Plan · RouteLogic (B2B)</p>
-    <div class="g3">
-      <div class="card top"><span class="lbl">Feature</span><p>Drive pilot adoption and validate whether reducing administrative friction improves end-to-end completion of the selected dispatch workflow—not merely clicks on the checklist.</p></div>
-      <div class="card top"><span class="lbl">Goal</span><p class="big"><strong>Engagement</strong></p></div>
-      <div class="card top"><span class="lbl">Launch tier</span><p class="big"><strong>M, Targeted</strong></p></div>
-    </div>
-  </div>
+  <div class="kick"><span class="chip">Module 6</span><span class="sub">Success dashboard</span></div>
+  <h2>What we watch <em>after launch</em></h2>
+  <table style="margin-bottom:16px">
+    <tr><th style="width:30%">KPI</th><th style="width:20%">Role</th><th style="width:17%">Baseline</th><th style="width:15%">Target</th><th>Window</th></tr>
+    <tr><td class="k">Shift Handoff completion</td><td>Primary · engagement</td><td>31%</td><td><b>≥65%</b></td><td>Weekly, 30 days post-GA</td></tr>
+    <tr><td class="k">Median handoff duration</td><td>Primary · speed</td><td>11.3 min</td><td><b>≤4.5 min</b></td><td>Weekly, 30 days post-GA</td></tr>
+    <tr><td class="k">Dual-shift account adoption</td><td>Breadth</td><td>0%</td><td><b>≥80%</b></td><td>30 days post-GA</td></tr>
+    <tr><td class="k">Audit completeness</td><td>Guardrail</td><td>~100%</td><td><b>≥99.5%</b></td><td>Continuous</td></tr>
+    <tr><td class="k">Manager Reporting CSAT</td><td>Guardrail</td><td>4.5 / 5.0</td><td><b>≥4.3</b></td><td>30 & 60 days</td></tr>
+    <tr><td class="k">Daily workaround time</td><td>Lagging</td><td>31 min</td><td><b>≤15 min</b></td><td>60–90 days</td></tr>
+    <tr><td class="k">Coordinator NPS</td><td>North star</td><td>−12</td><td><b>≥+10</b></td><td>60–90 days</td></tr>
+  </table>
+  <div class="card" style="--col:#fb7185"><b style="color:#fb7185">⚠️ Bad signal:</b> CTA clicks &gt;70% but &gt;35% abandon on Screen 2 means demand is there and Audit Guard friction or stale sync is blocking sign-off. <b>Fix the UX and sync, not the comms.</b></div>
 </section>
 
-<section class="slide" style="--col:#818cf8">
-  <div class="inner">
-    <div class="head"><span class="chip">5 &middot; Module 6</span><span class="modname">GTM Launch Plan &amp; Success Dashboard</span></div>
-    <h2 class="t">Goal &amp; audience</h2>
-    <div class="g2">
-      <div class="card top"><span class="lbl">Goal</span><p class="big"><strong>Engagement,</strong> Drive pilot adoption and validate whether reducing administrative friction improves end-to-end completion of the selected dispatch workflow—not merely clicks on the checklist.</p></div>
-      <div class="card top"><span class="lbl">Audience</span><p class="big"><strong>Frontline fleet coordinators</strong></p><p>Time-pressed coordinators at three pilot accounts who manage regional daily dispatch and currently face administrative steps or spreadsheet workarounds. Recruit active workflow users, including people who can describe where they pause or leave Velocity.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#818cf8">
-  <div class="inner">
-    <div class="head"><span class="chip">5 &middot; Module 6</span><span class="modname">GTM Launch Plan &amp; Success Dashboard</span></div>
-    <h2 class="t">Launch tier</h2>
-    <div class="g2" style="grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);align-items:center">
-      <div class="card top" style="text-align:center"><div style="font-size:96px;font-weight:900;line-height:1;color:var(--col)">M</div><p class="big" style="margin-top:8px"><strong>M, Targeted.</strong></p></div>
-      <div>
-        <p class="big">M Targeted, account-led pilot. Three accounts and four weeks call for coordinated customer communication, enablement, and measurement—not a broad market campaign.</p>
-        <p class="note">Tier label is a planning recommendation; confirm against your course/team tier definitions.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#818cf8">
-  <div class="inner">
-    <div class="head"><span class="chip">5 &middot; Module 6</span><span class="modname">GTM Launch Plan &amp; Success Dashboard</span></div>
-    <h2 class="t">Channels</h2>
-    <div class="g3">
-      <div class="card top"><div class="n">1 · Owned</div><h3 style="color:var(--fg);text-transform:none;letter-spacing:0;font-size:19px">In-product workflow + account email</h3><p>Surface the entry action in the selected dispatch workflow. Use account email to explain pilot participation, timing, and where to get help.</p></div>
-      <div class="card top"><div class="n">2 · Paid</div><h3 style="color:var(--fg);text-transform:none;letter-spacing:0;font-size:19px">Account champion briefing</h3><p>Have the account lead confirm the approved checklist and workflow fit, then invite coordinators and relay feedback during the pilot.</p></div>
-      <div class="card top"><div class="n">3 · Paid</div><p>A closed, three-account workflow test is not designed to prove broad-market demand. Avoid paid promotion until product impact and safe scope are validated.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#818cf8">
-  <div class="inner">
-    <div class="head"><span class="chip">5 &middot; Module 6</span><span class="modname">GTM Launch Plan &amp; Success Dashboard</span></div>
-    <h2 class="t">Ownership, budget &amp; timeline</h2>
-    <table class="tbl compact" style="font-size:14.5px">
-      <thead><tr><th style="width:24%">Ownership</th><th>Responsibility</th><th style="width:26%">Budget</th></tr></thead>
-      <tbody>
-        <tr><td>PM / Product</td><td>Own scope, pilot plan, decision criteria, and weekly review.</td><td>Internal time</td></tr>
-        <tr><td>Engineering</td><td>Workflow entry, save/resume, validation, submission state, and event instrumentation.</td><td>Internal capacity; estimate needed</td></tr>
-        <tr><td>Design / Research</td><td>Coordinator-ready flow, quick-start, and usability sessions.</td><td>Internal capacity; estimate needed</td></tr>
-        <tr><td>Customer Success / Account leads</td><td>Recruit three accounts, confirm checklist/workflow, coordinate feedback.</td><td>Internal time</td></tr>
-        <tr><td>Support / Operations</td><td>Prepare escalation path and clarify unresolved checklist items.</td><td>Internal time</td></tr>
-        <tr><td>Analytics</td><td>Baseline, event definitions, cohort reporting, guardrail comparison.</td><td>Internal capacity; estimate needed</td></tr>
-      </tbody>
-    </table>
-    <div class="g2" style="margin-top:18px">
-      <div class="card"><span class="lbl">Enablement &amp; assets</span><p class="muted">what teams need + assets to build…</p></div>
-      <div class="card"><span class="lbl">Timeline</span><p class="muted">phased timeline…</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#818cf8">
-  <div class="inner">
-    <div class="head"><span class="chip">5 &middot; Module 6</span><span class="modname">GTM Launch Plan &amp; Success Dashboard</span></div>
-    <h2 class="t">Success metrics</h2>
-    <div class="g2">
-      <div class="card top"><span class="lbl">Primary</span><p class="big">End-to-end daily dispatch workflows completed in Velocity: target a <strong>20% relative increase</strong> versus a validated baseline, using the same workflow definition and denominator.</p></div>
-      <div class="card top"><span class="lbl">Speed</span><p class="big">Median completion time for the selected workflow: target a <strong>20% decrease</strong> versus baseline.</p></div>
-      <div class="card top"><span class="lbl">Adoption</span><p>Pilot coordinator adoption: percentage of participating coordinators who complete the selected workflow in Velocity during the pilot. Establish the baseline and a success threshold before launch.</p></div>
-      <div class="card top" style="--col:#fb7185"><span class="lbl">Guardrails</span><p>Track on-time dispatch and workflow errors/rework as guardrails; success on the primary metrics shouldn’t come at their expense.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" style="--col:#818cf8">
-  <div class="inner">
-    <div class="head"><span class="chip">5 &middot; Module 6</span><span class="modname">GTM Launch Plan &amp; Success Dashboard</span></div>
-    <div class="g2">
-      <div class="card top" style="--col:#fb7185"><h3>⚠️ Bad signal</h3><p class="big">Checklist use rises, but end-to-end workflow completion does not improve — the checklist may be getting used without addressing the workflow’s main friction.</p><p>Recheck that it is integrated into the selected workflow and investigate remaining workarounds before expanding.</p></div>
-      <div class="card top" style="--col:#fbbf24"><h3>🔁 Likely post-launch decision</h3><p class="big"><strong>Iterate before broader rollout.</strong></p><p>Use the four-week, three-account pilot to identify workflow gaps and validate the checklist content with each account. Expand only if end-to-end completion improves against the agreed baseline without material deterioration in dispatch timing or errors. Treat the 20% targets as hypotheses to test, not guaranteed outcomes.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ INSIGHTS ============ -->
-<section class="slide cover" style="--col:#fb7185">
-  <div class="inner">
-    <div class="head"><span class="chip">Module 6</span></div>
-    <h1>Individual Insights</h1>
-    <p class="lede">Where the work was hardest, the moment my thinking changed, and what I learned.</p>
-  </div>
-</section>
-
+<!-- 17 INSIGHTS -->
 <section class="slide" style="--col:#fb7185">
-  <div class="inner">
-    <div class="head"><span class="chip">Module 6</span><span class="modname">Individual Insights</span></div>
-    <div class="g2">
-      <div class="card top" style="--col:#22d3ee"><h3>Friction points</h3><p style="font-size:16.5px">The hardest part was stopping the product concept from drifting as it grew. I started with Guided Daily Dispatch Completion, but the prototype and PRD began putting a lot of weight on the One-Click Compliance Checklist too. I had to make it clear that the checklist only supports the main goal when it sits inside the chosen end-to-end dispatch workflow, not when it stands alone. I also had to keep what we assumed apart from what we had actually shown. The checklist content still needs sign-off from the account, and the 20% improvement targets can't count as success criteria until we've confirmed a baseline to measure them against.</p></div>
-      <div class="card top" style="--col:#a78bfa"><h3>Aha moment</h3><p style="font-size:16.5px">My biggest "aha" moment came when I saw that the checklist itself isn't what we're trying to achieve. What we want is more daily dispatch workflows finished end-to-end in Velocity. Seeing it that way changed how I approached the product, the prototype, the metrics and the launch plan. The checklist has to fit how the workflow actually runs. We should judge it by whether coordinators can get through that workflow without falling back on workarounds.</p></div>
-    </div>
+  <div class="kick"><span class="chip">Individual insights</span><span class="sub">Where it was hardest, and what changed</span></div>
+  <div class="grid g2" style="gap:22px">
+    <div class="card t" style="--col:#22d3ee;font-size:15.5px"><h3>Friction points</h3><p>The hardest part was stopping the product concept from drifting as it grew. I started with Guided Daily Dispatch Completion, but the prototype and PRD began putting a lot of weight on the One-Click Compliance Checklist too. I had to make it clear that the checklist only supports the main goal when it sits inside the chosen end-to-end dispatch workflow, not when it stands alone. I also had to keep what we assumed apart from what we had actually shown. The checklist content still needs sign-off from the account, and the 20% improvement targets can't count as success criteria until we've confirmed a baseline to measure them against.</p></div>
+    <div class="card t" style="--col:#a78bfa;font-size:15.5px"><h3>Aha moment</h3><p>My biggest "aha" moment came when I saw that the checklist itself isn't what we're trying to achieve. What we want is more daily dispatch workflows finished end-to-end in Velocity. Seeing it that way changed how I approached the product, the prototype, the metrics and the launch plan. The checklist has to fit how the workflow actually runs. We should judge it by whether coordinators can get through that workflow without falling back on workarounds.</p></div>
   </div>
 </section>
 
+<!-- 18 LEARNINGS -->
 <section class="slide" style="--col:#fbbf24">
-  <div class="inner">
-    <div class="head"><span class="chip">Module 6</span><span class="modname">Individual Insights</span></div>
-    <h2 class="t">Key learnings</h2>
-    <div class="g2">
-      <div class="card top"><div class="n">01</div><p>We should judge a feature by whether it changes the user and business outcome it was built for, and usage numbers alone can't show that. Checklist opens and completions are useful signals. They don't show that more dispatch workflows are actually being finished in Velocity.</p></div>
-      <div class="card top"><div class="n">02</div><p>A clearly defined user problem gives a product plan a firmer footing than a general promise to make work "faster and easier." The workflow, the audience and the friction should be specific enough that we can test them.</p></div>
-      <div class="card top"><div class="n">03</div><p>Building a prototype can expose what the requirements missed. In this project, saving and resuming progress, flagging missing items, and preventing incomplete submissions all turned out to be key parts of the experience.</p></div>
-      <div class="card top"><div class="n">04</div><p>Being ready to launch means being upfront about what we still don't know, like approved checklist content, baseline definitions, named owners and capacity. Presenting assumptions as if they were settled facts doesn't make a product ready.</p></div>
-    </div>
+  <div class="kick"><span class="chip">Individual insights</span><span class="sub">Key learnings</span></div>
+  <h2>What I’ll take <em>into my next product</em></h2>
+  <div class="grid g2" style="gap:16px">
+    <div class="card t"><h3>01 · Outcomes over usage</h3>We should judge a feature by whether it changes the user and business outcome it was built for, and usage numbers alone can't show that. Checklist opens and completions are useful signals. They don't show that more dispatch workflows are actually being finished in Velocity.</div>
+    <div class="card t"><h3>02 · Specific beats broad</h3>A clearly defined user problem gives a product plan a firmer footing than a general promise to make work "faster and easier." The workflow, the audience and the friction should be specific enough that we can test them.</div>
+    <div class="card t"><h3>03 · Prototypes expose gaps</h3>Building a prototype can expose what the requirements missed. In this project, saving and resuming progress, flagging missing items, and preventing incomplete submissions all turned out to be key parts of the experience.</div>
+    <div class="card t"><h3>04 · Honest launch readiness</h3>Being ready to launch means being upfront about what we still don't know, like approved checklist content, baseline definitions, named owners and capacity. Presenting assumptions as if they were settled facts doesn't make a product ready.</div>
   </div>
 </section>
 
-</div>
-
-<nav class="nav">
-  <div class="foot">Justyna Szczepankowska &middot; Product Management Foundations &middot; Final Project</div>
-  <div class="ctrl">
-    <button id="prev" aria-label="Previous slide">&larr;</button>
-    <span id="count">1 / 1</span>
-    <button id="next" aria-label="Next slide">&rarr;</button>
+<!-- 19 CLOSE -->
+<section class="slide title" style="--col:#fb7185">
+  <span class="badge">Thank you</span>
+  <h1 style="font-size:64px">From WhatsApp back<br><span>to RouteLogic.</span></h1>
+  <p class="lede">31% → ≥65% handoff completion · 31 → ≤15 min/day of workarounds · audit and reporting protected.</p>
+  <div class="grid g3" style="margin-top:28px;width:100%">
+    <div class="card"><h3>Project site</h3><a style="color:#fff" href="https://justynaszczepankowska.github.io/pm-final-project/">justynaszczepankowska.github.io/pm-final-project</a></div>
+    <div class="card"><h3>Live B3 prototype</h3><a style="color:#fff" href="https://justynaszczepankowska.github.io/pm-final-project/04-roadmap/prototype.html">…/04-roadmap/prototype.html</a></div>
+    <div class="card"><h3>Repo</h3><a style="color:#fff" href="https://github.com/justynaszczepankowska/pm-final-project">github.com/justynaszczepankowska/pm-final-project</a></div>
   </div>
-</nav>
+  <p class="muted small" style="margin-top:22px">Justyna Szczepankowska · Product Management Foundations · Final Project</p>
+</section>
 
+</div></div>
+<div class="nav"><button id="prev" aria-label="Previous">&larr;</button><span id="count"></span><button id="next" aria-label="Next">&rarr;</button></div>
 <script>
 (function(){
-  var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var bar=document.getElementById('bar'),count=document.getElementById('count');
-  var i=0;
-  function go(n){
-    n=Math.max(0,Math.min(slides.length-1,n));
-    slides[i].classList.remove('active');
-    i=n;
-    var s=slides[i];
-    s.classList.add('active');
-    s.scrollTop=0;
-    var c=s.style.getPropertyValue('--col')||'#fb7185';
-    document.documentElement.style.setProperty('--col',c);
-    count.textContent=(i+1)+' / '+slides.length;
-    bar.style.width=((i+1)/slides.length*100)+'%';
-    try{history.replaceState(null,'','#'+(i+1));}catch(e){}
-  }
-  document.getElementById('prev').onclick=function(){go(i-1)};
-  document.getElementById('next').onclick=function(){go(i+1)};
-  document.addEventListener('keydown',function(e){
-    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(i+1);}
-    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();go(i-1);}
-    else if(e.key==='Home'){go(0);}
-    else if(e.key==='End'){go(slides.length-1);}
-  });
-  var x0=null;
-  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-  document.addEventListener('touchend',function(e){
-    if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;
-    if(Math.abs(dx)>50)go(dx<0?i+1:i-1);x0=null;
-  });
-  var h=parseInt((location.hash||'').slice(1),10);
-  slides[0].classList.add('active');
-  go(isNaN(h)?0:h-1);
+  var slides=[].slice.call(document.querySelectorAll('.slide')),stage=document.getElementById('stage'),i=0;
+  function fit(){var s=Math.min(window.innerWidth/1280,window.innerHeight/720);stage.style.transform='scale('+s+')';}
+  function go(n){n=Math.max(0,Math.min(slides.length-1,n));slides[i].classList.remove('active');i=n;slides[i].classList.add('active');
+    var c=slides[i].style.getPropertyValue('--col')||'#fb7185';var bar=document.getElementById('bar');bar.style.background=c;bar.style.width=((i+1)/slides.length*100)+'%';
+    document.getElementById('count').textContent=(i+1)+' / '+slides.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+  document.getElementById('prev').onclick=function(){go(i-1)};document.getElementById('next').onclick=function(){go(i+1)};
+  document.addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
+  var x0=null;document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?i+1:i-1);x0=null});
+  window.addEventListener('resize',fit);fit();
+  var h=parseInt((location.hash||'').slice(1),10);slides[0].classList.add('active');go(isNaN(h)?0:h-1);
 })();
 </script>
 </body>
